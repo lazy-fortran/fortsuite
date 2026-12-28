@@ -41,7 +41,9 @@ A pass holds until ffc changes. After each run fo names the programs that fail n
 
 Programs that LFortran does not test with gfortran are right if they end without an error. A program that has to stop with an error, such as one with `dg-shouldfail`, is right if it does.
 
-[exceptions.txt](exceptions.txt) lists programs with which ffc shall not do what the suite expects, each with the reason. Such a case fails as soon as its entry is no longer needed. Everything else that is not right is a defect of ffc and stands in [results](results).
+[exceptions.txt](exceptions.txt) lists programs with which ffc shall not do what the suite expects, each with the reason. Such a case fails as soon as its entry is no longer needed. `varies: ` in front of the reason stands for cases that chance decides, such as the order of threads. Everything else that is not right is a defect of ffc and stands in [results](results).
+
+Numbers may differ in their last two digits, and lines of several threads or of C and Fortran may come in another order. Where the output of gfortran itself changes when its variables get other first values, it does not count.
 
 ## Licences
 

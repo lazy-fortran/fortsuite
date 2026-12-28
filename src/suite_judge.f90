@@ -1,9 +1,10 @@
 module suite_judge
     !! One program of a suite with ffc and with gfortran. What gfortran says is kept in build/gfortran, so only the first run is slow.
+    use, intrinsic :: iso_fortran_env, only: real128
     use fortstd_hash, only: sha256_string
     use fortstd_string, only: string_list_t, split, starts_with, ends_with, contains_str, to_lower
     use fortstd_system, only: file_exists
-    use suite_cases, only: case_t, list_cases, read_case
+    use suite_cases, only: case_t, list_cases, read_case, absolute, variable
     use test_tools, only: begin, finish, fail, read_file, write_file, make_folder, run, run_t, number, work
     implicit none
     private
@@ -52,12 +53,13 @@ contains
         call write_file(VERDICT_FOLDER // suite // '/' // name, trim(VERDICTS(verdict)) // TAB // reason // LINE_END)
         call find_exception(suite // '/' // name, decision)
         if (verdict /= RIGHT .and. decision == '') call fail(trim(VERDICTS(verdict)) // ': ' // reason)
-        if (verdict == RIGHT .and. decision /= '') call fail('is right now, so exceptions.txt need not name it')
+        if (verdict == RIGHT .and. decision /= '' .and. .not. starts_with(decision, 'varies: ')) call fail('is right now, so exceptions.txt need not name it')
         call finish(trim(VERDICTS(verdict)) // ' ' // decision)
     end subroutine test_suite
 
     subroutine find_exception(name, decision)
-        !! Why ffc shall not do what the suite expects, from a line `SUITE/NAME REASON`. Empty if it shall.
+        !! Why ffc shall not do what the suite expects, from a line `SUITE/NAME REASON`. Empty if it shall. `varies: ` begins the
+        !! reason if chance decides whether the case is right.
         character(*), intent(in) :: name
         character(len=:), allocatable, intent(out) :: decision
         type(string_list_t) :: lines
@@ -126,11 +128,129 @@ contains
             verdict = WRONG
             reason = 'status ' // number(done%status) // ' instead of ' // number(expected%status) // ' ' // &
                 first_line(done%error(last_start(done%error):)) // ' ' // difference(done%output, expected%text)
-        else if (done%output /= expected%text) then
+        else if (done%output == expected%text) then
+            return
+        else if (is_unordered(this) .and. has_same_lines(done%output, expected%text)) then
+            return
+        else if (.not. varies(this, expected, done%output)) then 
             verdict = OTHER_OUTPUT
             reason = difference(done%output, expected%text)
         end if
     end subroutine judge
+
+    logical function is_unordered(this)
+        !! C and Fortran have buffers of their own, and threads print when they are ready.
+        type(case_t), intent(in) :: this
+        integer :: i
+        is_unordered = contains_str(joined(this%options), '-fopenmp')
+        do i = 1, this%files%n
+            if (ends_with(this%files%items(i)%s, '.c')) is_unordered = .true.
+        end do
+    end function is_unordered
+
+    logical function varies(this, expected, got)
+        !! Whether gfortran prints something else too, wherever `got` is different: times, numbers of processes, folders and
+        !! variables without a value. These get one here.
+        type(case_t), intent(in) :: this
+        type(answer_t), intent(in) :: expected
+        character(*), intent(in) :: got
+        character(len=:), allocatable :: folder
+        type(string_list_t) :: a, b, c
+        type(run_t) :: done
+        integer :: i
+        varies = .false.
+        folder = work // '/again'
+        call make_folder(folder)
+        done = run('gfortran -w -O2 -finit-integer=77 -finit-real=inf -finit-character=66 -finit-derived' // joined(this%options) // &
+            ' -o a' // files_of(this, folder, expected%is_reversed), folder=folder, seconds=50)
+        if (done%status /= 0) return
+        done = run(LIMIT // folder // '/a', folder=folder, seconds=SECONDS)
+        a = split(expected%text, LINE_END)
+        b = split(done%output, LINE_END)
+        c = split(got, LINE_END)
+        if (a%n /= b%n .or. a%n /= c%n) return
+        do i = 1, a%n
+            if (.not. words_vary(a%items(i)%s, b%items(i)%s, c%items(i)%s)) return
+        end do
+        varies = .true.
+    end function varies
+
+    logical function words_vary(a, b, got)
+        !! Each word of `got` is that of `a`, or `a` and `b` differ there.
+        character(*), intent(in) :: a, b, got
+        type(string_list_t) :: words(3)
+        integer :: i
+        words_vary = got == a
+        if (words_vary) return
+        words = [split(squeezed(a), ' '), split(squeezed(b), ' '), split(squeezed(got), ' ')]
+        words_vary = a /= b
+        if (.not. words_vary .and. abs(len_trim(got) - len_trim(a)) > 2) return    ! integers of another kind
+        if (any(words%n /= words(1)%n)) return
+        words_vary = .true.
+        do i = 1, words(1)%n
+            if (are_close(words(3)%items(i)%s, words(1)%items(i)%s)) cycle
+            if (words(1)%items(i)%s == words(2)%items(i)%s) words_vary = .false.
+        end do
+    end function words_vary
+
+    pure logical function are_close(a, b)
+        !! The same number up to the last two of its digits. Elementary functions of gfortran are not rounded correctly.
+        character(*), intent(in) :: a, b
+        integer :: i, first, digits
+        real(real128) :: x, y
+        integer :: status(2)
+        are_close = a == b
+        if (are_close .or. scan(b, '.') == 0 .or. scan(b, '123456789') == 0) return
+        if (verify(a, '0123456789+-.E') > 0 .or. verify(b, '0123456789+-.E') > 0) return
+        digits = 0
+        first = scan(b, '123456789')
+        do i = first, len(b)
+            if (scan(b(i:i), 'E+-') > 0) exit
+            if (b(i:i) /= '.') digits = digits + 1
+        end do
+        if (digits < 7 .or. abs(len(a) - len(b)) > 1) return        ! as many digits, so the same kind
+        read (a, *, iostat=status(1)) x
+        read (b, *, iostat=status(2)) y
+        if (any(status /= 0)) return
+        are_close = abs(x - y) <= abs(y) * 10.0_real128**(3 - digits)
+    end function are_close
+
+    pure function squeezed(line) result(text)
+        !! One blank between the words.
+        character(*), intent(in) :: line
+        character(len=:), allocatable :: text
+        integer :: i
+        text = ''
+        do i = 1, len(line)
+            if (scan(line(i:i), ' (),') == 0) then           ! complex numbers become two
+                text = text // line(i:i)
+            else if (len(text) > 0) then
+                if (text(len(text):) /= ' ') text = text // ' '
+            end if
+        end do
+        text = trim(text)
+    end function squeezed
+
+    logical function has_same_lines(a, b)
+        !! In any order.
+        character(*), intent(in) :: a, b
+        type(string_list_t) :: lines, others
+        logical, allocatable :: is_taken(:)
+        integer :: i, k
+        lines = split(a, LINE_END)
+        others = split(b, LINE_END)
+        has_same_lines = .false.
+        if (lines%n /= others%n) return
+        allocate (is_taken(others%n), source=.false.)
+        do i = 1, lines%n
+            do k = 1, others%n
+                if (.not. is_taken(k) .and. lines%items(i)%s == others%items(k)%s) exit
+            end do
+            if (k > others%n) return
+            is_taken(k) = .true.
+        end do
+        has_same_lines = .true.
+    end function has_same_lines
 
     subroutine ask_gfortran(this, answer)
         type(case_t), intent(in) :: this
@@ -278,26 +398,6 @@ contains
             text = text // ' ' // list%items(i)%s
         end do
     end function joined
-
-    function absolute(path) result(name)
-        character(*), intent(in) :: path
-        character(len=:), allocatable :: name
-        name = path
-        if (.not. starts_with(path, '/')) name = variable('PWD', '.') // '/' // path
-    end function absolute
-
-    function variable(name, default) result(value)
-        !! Of the environment.
-        character(*), intent(in) :: name, default
-        character(len=:), allocatable :: value
-        integer :: length, status
-        call get_environment_variable(name, length=length, status=status)
-        value = default
-        if (status /= 0 .or. length == 0) return
-        deallocate (value)
-        allocate (character(len=length) :: value)
-        call get_environment_variable(name, value)
-    end function variable
 
     pure function first_line(text) result(line)
         character(*), intent(in) :: text

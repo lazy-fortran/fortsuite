@@ -1,9 +1,6 @@
-arrays/control_flow_associate_construct	other output
+classes/operands_of_an_operator_of_a_type_once	accepts invalid
 formats/io_implied_do_print_5	other output
-older_features/alternate_return	rejected
-older_features/alternate_return_2	rejected
 older_features/identifier_goto	rejected
 procedures/keyword_arguments_2	no judge
 procedures/arrays_with_value_are_copies	accepts invalid
 real_numbers/if_inside_do_loop	other output
-real_numbers/intrinsics_timing	other output

@@ -1,10 +1,36 @@
 # SUITE/NAME REASON: programs with which ffc shall not do what the suite expects. The reason is a decision, not a defect
+fortfront/procedures/arrays_with_value_are_copies gfortran rejects arrays with VALUE, which Fortran 2008 allows
+lfortran/array_08_transfer prints a character without a value
+lfortran/arrays_12 gfortran prints wrong numbers for spread of a named constant
+lfortran/bindc_04 varies: C and Fortran print addresses
+lfortran/bindc_05 varies: C prints an address
+lfortran/bindc_07 varies: C prints addresses
+lfortran/compiler_version_01 prints the version of the compiler
+lfortran/compiler_version_02 prints the version of the compiler
 lfortran/dict_test_01 internal types and functions _lfortran_... of LFortran, which are no Fortran
 lfortran/dict_test_01_ internal types and functions _lfortran_... of LFortran, which are no Fortran
 lfortran/dict_test_02_ internal types and functions _lfortran_... of LFortran, which are no Fortran
 lfortran/dict_test_04_ internal types and functions _lfortran_... of LFortran, which are no Fortran
 lfortran/dict_test_07_ internal types and functions _lfortran_... of LFortran, which are no Fortran
 lfortran/dict_test_13_ internal types and functions _lfortran_... of LFortran, which are no Fortran
+lfortran/infer_walrus_01 := declares a variable in the language of LFortran, which is no Fortran
+lfortran/infer_walrus_02 := declares a variable in the language of LFortran, which is no Fortran
+lfortran/infer_walrus_03 := declares a variable in the language of LFortran, which is no Fortran
+lfortran/infer_walrus_array_01 := declares a variable in the language of LFortran, which is no Fortran
+lfortran/infer_walrus_array_02 := declares a variable in the language of LFortran, which is no Fortran
+lfortran/infer_walrus_array_03 := declares a variable in the language of LFortran, which is no Fortran
+lfortran/infer_walrus_loop_01 := declares a variable in the language of LFortran, which is no Fortran
+lfortran/infer_walrus_loop_02 := declares a variable in the language of LFortran, which is no Fortran
+lfortran/infer_walrus_shadow_01 := declares a variable in the language of LFortran, which is no Fortran
+lfortran/infer_walrus_shadow_02 := declares a variable in the language of LFortran, which is no Fortran
+lfortran/infer_walrus_shadow_03 := declares a variable in the language of LFortran, which is no Fortran
+lfortran/infer_walrus_string_01 := declares a variable in the language of LFortran, which is no Fortran
+lfortran/infer_walrus_struct_01 := declares a variable in the language of LFortran, which is no Fortran
+lfortran/infer_walrus_struct_02 := declares a variable in the language of LFortran, which is no Fortran
+lfortran/infer_walrus_struct_03 := declares a variable in the language of LFortran, which is no Fortran
+lfortran/infer_walrus_struct_04 := declares a variable in the language of LFortran, which is no Fortran
+lfortran/intrinsics_362 asks whether an array of size 0 is contiguous, which the standard leaves open
+lfortran/intrinsics_400 prints the version of the compiler
 lfortran/list_of_lists_test internal types and functions _lfortran_... of LFortran, which are no Fortran
 lfortran/list_of_tuples_test internal types and functions _lfortran_... of LFortran, which are no Fortran
 lfortran/list_test_01 internal types and functions _lfortran_... of LFortran, which are no Fortran
@@ -15,10 +41,37 @@ lfortran/list_test_04_ internal types and functions _lfortran_... of LFortran, w
 lfortran/list_test_06_ internal types and functions _lfortran_... of LFortran, which are no Fortran
 lfortran/list_test_08_ internal types and functions _lfortran_... of LFortran, which are no Fortran
 lfortran/list_test_09_ internal types and functions _lfortran_... of LFortran, which are no Fortran
+lfortran/matmul_01 varies: prints times
+lfortran/openmp_04 varies: the threads print in a new order in each run
+lfortran/openmp_05 varies: the threads print in a new order in each run
+lfortran/openmp_116 'ab'& and &'cd' in the next line: gfortran joins them to one text, but each is a complete lexical token
+lfortran/openmp_18 varies: prints times
+lfortran/openmp_27 varies: the threads print in a new order in each run
+lfortran/openmp_30 varies: the threads print in a new order in each run
+lfortran/openmp_33 varies: the threads print in a new order in each run
+lfortran/openmp_34 varies: the threads print in a new order in each run
+lfortran/openmp_40 varies: the threads print in a new order in each run
+lfortran/openmp_41 varies: the threads print in a new order in each run
+lfortran/openmp_50 varies: prints private variables without a value
+lfortran/openmp_51 varies: the threads print in a new order in each run
+lfortran/openmp_55 varies: the threads print in a new order in each run
+lfortran/openmp_56 varies: the threads print in a new order in each run
+lfortran/openmp_64 varies: the threads print in a new order in each run
+lfortran/openmp_65 varies: the threads print in a new order in each run
+lfortran/openmp_67 varies: the threads print in a new order in each run
+lfortran/openmp_68 varies: the threads print in a new order in each run
+lfortran/openmp_assumed_len_char_02 expects that gfortran fails, and ffc copies the array correctly
+lfortran/openmp_bindc_01 varies: the threads print in a new order in each run
+lfortran/opt_level_03 prints an element behind the end of its array
+lfortran/save_41 gfortran gives the arguments wrong bounds, as the comment in the file says
+lfortran/separate_compilation_35 prints the version of the compiler
 lfortran/set_test_01 internal types and functions _lfortran_... of LFortran, which are no Fortran
+lfortran/subroutines_11 prints random numbers
+lfortran/system_clock_04 varies: prints times
+lfortran/system_clock_05 varies: prints times
 lfortran/test_ord internal types and functions _lfortran_... of LFortran, which are no Fortran
-lfortran/test_rep_02 internal types and functions _lfortran_... of LFortran, which are no Fortran
 lfortran/test_rep internal types and functions _lfortran_... of LFortran, which are no Fortran
+lfortran/test_rep_02 internal types and functions _lfortran_... of LFortran, which are no Fortran
 lfortran/test_str internal types and functions _lfortran_... of LFortran, which are no Fortran
 lfortran/tuple_test_01_ internal types and functions _lfortran_... of LFortran, which are no Fortran
 lfortran/tuple_test_02_ internal types and functions _lfortran_... of LFortran, which are no Fortran
@@ -29,5 +82,3 @@ lfortran/tuple_test_nested_ internal types and functions _lfortran_... of LFortr
 lfortran/union_test_01 internal types and functions _lfortran_... of LFortran, which are no Fortran
 lfortran/union_test_02 internal types and functions _lfortran_... of LFortran, which are no Fortran
 lfortran/union_test_03 internal types and functions _lfortran_... of LFortran, which are no Fortran
-lfortran/cmd_03 prints the name of its folder, which is new for each run
-fortfront/procedures/arrays_with_value_are_copies gfortran rejects arrays with VALUE, which Fortran 2008 allows

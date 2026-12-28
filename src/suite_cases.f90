@@ -7,7 +7,7 @@ module suite_cases
     use test_tools, only: read_file, read_blocks, block_t, files_in, fail, number
     implicit none
     private
-    public :: list_cases, read_case
+    public :: list_cases, read_case, absolute, variable
 
     character(*), parameter :: LINE_END = new_line('a')
     character(*), parameter :: ENDINGS(8) = [character(len=4) :: '.f90', '.F90', '.f', '.F', '.f03', '.f08', '.f95', '.for']
@@ -297,7 +297,7 @@ contains
                 if (value == '--fixed-form') call this%options%push('-ffixed-form')
                 if (value == '--openmp') call this%options%push('-fopenmp')
             case ('INCLUDE_PATH')
-                call this%options%push('-I' // value)
+                call this%options%push('-I' // absolute(LFORTRAN // '/' // value))
             end select
         end do
         if (.not. (is_by_gfortran .or. is_by_lfortran)) return
@@ -313,9 +313,76 @@ contains
             file = file // value
         end if
         call this%files%push(file)
+        call sort_by_use(this%files)
         call this%options%push('-fcoarray=single')
         this%name = name
     end subroutine read_call
+
+    subroutine sort_by_use(files)
+        !! A file with modules stands before those that use them. CMake finds this order itself.
+        type(string_list_t), intent(inout) :: files
+        type(string_list_t) :: sorted
+        type(string_list_t), allocatable :: given(:), needed(:)
+        logical, allocatable :: is_done(:)
+        integer :: i, k, round
+        if (files%n < 2) return
+        allocate (given(files%n), needed(files%n), is_done(files%n))
+        is_done = .false.
+        do i = 1, files%n
+            call find_modules(LFORTRAN // '/' // files%items(i)%s, given(i), needed(i))
+        end do
+        do round = 1, files%n
+            do i = 1, files%n
+                if (is_done(i)) cycle
+                if (round < files%n .and. any([(.not. is_done(k) .and. k /= i .and. share(needed(i), given(k)), k=1, files%n)])) cycle
+                is_done(i) = .true.
+                call sorted%push(files%items(i)%s)
+            end do
+        end do
+        files = sorted
+    end subroutine sort_by_use
+
+    subroutine find_modules(name, given, needed)
+        !! A submodule is `parent:name`, and its parents are needed.
+        character(*), intent(in) :: name
+        type(string_list_t), intent(out) :: given, needed
+        type(string_list_t) :: lines, words
+        character(len=:), allocatable :: text, line
+        integer :: i, open, close, colon
+        if (.not. is_fortran(name) .or. .not. file_exists(name)) return
+        call read_file(name, text)
+        lines = split(text, LINE_END)
+        do i = 1, lines%n
+            line = to_lower(adjustl(lines%items(i)%s))
+            if (starts_with(line, 'submodule')) then
+                open = index(line, '(')
+                close = index(line, ')')
+                if (close < open .or. open == 0) cycle
+                colon = index(line(:close), ':')
+                call needed%push(line(open + 1:close - 1))
+                if (colon == 0) colon = close
+                call given%push(line(open + 1:colon - 1) // ':' // trim(adjustl(line(close + 1:))))
+            else if (starts_with(line, 'module ') .or. starts_with(line, 'use ') .or. starts_with(line, 'use,')) then
+                if (index(line, '::') > 0) line = 'use ' // adjustl(line(index(line, '::') + 2:))
+                line = line // ','
+                call words_of(line(index(line, ' '):index(line, ',') - 1), words)
+                if (words%n == 0) cycle
+                if (starts_with(line, 'use')) call needed%push(words%items(1)%s)
+                if (starts_with(line, 'module') .and. words%n == 1) call given%push(words%items(1)%s)
+            end if
+        end do
+    end subroutine find_modules
+
+    logical function share(a, b)
+        type(string_list_t), intent(in) :: a, b
+        integer :: i, k
+        share = .false.
+        do i = 1, a%n
+            do k = 1, b%n
+                if (a%items(i)%s == b%items(k)%s) share = .true.
+            end do
+        end do
+    end function share
 
     pure function without_comment(line) result(part)
         character(*), intent(in) :: line
@@ -343,5 +410,25 @@ contains
             if (len_trim(parts%items(i)%s) > 0) call words%push(trim(parts%items(i)%s))
         end do
     end subroutine words_of
+
+    function absolute(path) result(name)
+        character(*), intent(in) :: path
+        character(len=:), allocatable :: name
+        name = path
+        if (.not. starts_with(path, '/')) name = variable('PWD', '.') // '/' // path
+    end function absolute
+
+    function variable(name, default) result(value)
+        !! Of the environment.
+        character(*), intent(in) :: name, default
+        character(len=:), allocatable :: value
+        integer :: length, status
+        call get_environment_variable(name, length=length, status=status)
+        value = default
+        if (status /= 0 .or. length == 0) return
+        deallocate (value)
+        allocate (character(len=length) :: value)
+        call get_environment_variable(name, value)
+    end function variable
 
 end module suite_cases

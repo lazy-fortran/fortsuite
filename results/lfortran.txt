@@ -1,0 +1,690 @@
+pause_01	rejected
+ilp64_assign_01	rejected
+fixed_form_format_01	wrong
+fixed_form_line_length_01	rejected
+fixed_form_line_length_02	wrong
+fixed_form_forall_01	rejected
+hollerith_01	wrong
+hollerith_02	wrong
+fixed_form_function_byte_01	rejected
+fixed_form_function_name_01	rejected
+fixed_form_function_name_04	rejected
+fixed_form_attr_stmt_01	rejected
+fixed_form_named_construct_01	rejected
+fixed_form_named_construct_02	rejected
+include_01	broken
+include_03	broken
+include_09	broken
+include_04	broken
+include_05	broken
+include_06	broken
+include_07	broken
+include_08	broken
+value_attribute_02	wrong
+value_attribute_03	wrong
+value_attribute_07	wrong
+conditional_expr_07	rejected
+conditional_arg_01	rejected
+conditional_arg_02	rejected
+conditional_arg_03	rejected
+string_concat_evaluation_02	wrong
+string_section_zero_len_02	wrong
+string_trim_assign_01	wrong
+function_result_preparation_06	wrong
+data_02	wrong
+data_component_01	rejected
+minmax_03	wrong
+minmax_04	wrong
+implied_do_real_bound_01	rejected
+subroutines_10	rejected
+subroutines_11	other output
+subroutines_13	other output
+functions_09	other output
+functions_10	other output
+functions_28	other output
+assumed_length_return_01	rejected
+assumed_length_return_02	rejected
+functions_52	rejected
+array_08_transfer	other output
+block_data_06	rejected
+byte_type_02	rejected
+character_reshape_05	rejected
+character_reshape_06	rejected
+arrays_126	rejected
+arrays_139	other output
+optional_procedure_dummy_02	broken
+assumed_rank_37	wrong
+select_rank_52	broken
+select_rank_55	broken
+select_rank_56	wrong
+pointer_section_07	wrong
+pointer_function_result_05	wrong
+pointer_function_result_06	wrong
+arrays_constructor_01	other output
+arrays_12	other output
+gpu_erfc_scaled_01	other output
+gpu_erfc_scaled_02	other output
+intrinsic_reduce_01	rejected
+intrinsic_reduce_derived_type_01	rejected
+intrinsic_reduce_02	rejected
+reserved_03	rejected
+namelist_51	wrong
+namelist_53	wrong
+namelist_56	wrong
+namelist_60	wrong
+namelist_stride_01	wrong
+read_list_directed_array_error_01	wrong
+read_list_directed_null_01	wrong
+read_list_directed_complex_array_unit_01	wrong
+read_list_directed_string_error_01	wrong
+real16_parameter_matmul_01	other output
+complex16_param_fold_02	other output
+complex16_tanh_overflow_01	wrong
+format_79	wrong
+format_82	wrong
+format_83	wrong
+format_111	wrong
+format_leading_zero	wrong
+format_decimal_comma_01	wrong
+submodule_01	rejected
+c_sizeof_07	wrong
+submodule_52	wrong
+submodule_64a	broken
+submodule_68a	broken
+submodule_70	broken
+submodule_71a	broken
+procedure_pointer_25	rejected
+procedure_pointer_29	rejected
+procedure_pointer_30	rejected
+procedure_pointer_33	rejected
+bindc_assumed_rank_03	broken
+intrinsics_04	other output
+intrinsics_04s	other output
+intrinsics_18c	other output
+intrinsics_19c	other output
+intrinsics_24	other output
+intrinsics_29	other output
+intrinsics_39	other output
+intrinsics_74	other output
+intrinsics_110	rejected
+intrinsics_111	rejected
+intrinsics_112	rejected
+intrinsics_117	other output
+intrinsics_125	other output
+intrinsics_126	other output
+intrinsics_151	wrong
+intrinsics_152	wrong
+intrinsics_153	other output
+intrinsics_166	wrong
+intrinsics_168	wrong
+intrinsics_171	rejected
+intrinsics_192	other output
+intrinsics_196	other output
+intrinsics_197	other output
+intrinsics_203	other output
+intrinsics_204	wrong
+intrinsics_205	other output
+intrinsics_207	other output
+intrinsics_209	other output
+intrinsics_210	other output
+intrinsics_211	other output
+intrinsics_212	other output
+intrinsics_214	other output
+intrinsics_215	other output
+intrinsics_216	other output
+intrinsics_235	broken
+intrinsics_239	other output
+intrinsics_erfc_scaled_01	other output
+intrinsics_264	other output
+intrinsics_265	other output
+intrinsics_266	other output
+intrinsics_295	other output
+intrinsics_309	other output
+intrinsics_319	other output
+intrinsics_338	other output
+intrinsics_352	other output
+intrinsics_353	other output
+intrinsics_358	other output
+intrinsics_361	rejected
+intrinsics_389	other output
+intrinsics_loc_01	broken
+intrinsics_400	other output
+intrinsics_421	wrong
+intrinsics_430	wrong
+intrinsics_437	other output
+intrinsics_463	other output
+intrinsics_484	other output
+intrinsics_491	other output
+intrinsics_507	rejected
+intrinsics_515	wrong
+intrinsics_520	rejected
+trig_degree_reduction_01	wrong
+trig_halfrev_reduction_01	wrong
+real16_gamma_02	wrong
+real16_log_gamma_negzero_01	wrong
+real16_intrinsics_rounding_01	wrong
+real16_intrinsics_rounding_02	wrong
+real16_intrinsics_rounding_03	wrong
+bessel_array_01	rejected
+intrinsics_atan_01	rejected
+intrinsics_atan_03	wrong
+intrinsics_tokenize_01	rejected
+storage_size_04	rejected
+same_type_as_kind_01	wrong
+parameter_10	rejected
+parameter_13	rejected
+parameter_43	rejected
+modules_45	wrong
+modules_51	rejected
+bindc3	other output
+bindc4	other output
+bindc_struct_return_01	wrong
+bindc_optional_rank_forward_01	wrong
+bindc_optional_type_star_rank_01	wrong
+bindc_char_assumed_len_02	broken
+bindc_char_deferred_len_01	broken
+bindc_char_assumed_len_03	broken
+assumed_type_10	wrong
+assumed_type_bindc_desc_01	broken
+assumed_type_bindc_desc_02	broken
+test_c_long_double	broken
+test_c_long_double_02	broken
+bindc_02	other output
+bindc_03	other output
+bindc_04	other output
+bindc_05	other output
+bindc_06	wrong
+bindc_07	other output
+bindc_62	wrong
+bindc_67	broken
+bindc_68	broken
+bindc_69	broken
+bindc_70	broken
+bindc_71	broken
+bindc_76	rejected
+bindc_77	rejected
+bindc_internal_01	broken
+bindc_14	broken
+bindc_15	rejected
+bindc_17	broken
+bindc_38	broken
+bindc_39	broken
+bindc_47	broken
+bindc_iso_fb_01	wrong
+bindc_iso_fb_02	broken
+bindc_iso_fb_04	broken
+bindc_iso_fb_05	broken
+bindc_iso_fb_06	wrong
+bindc_iso_fb_09	broken
+bindc_iso_fb_10	broken
+bindc_iso_fb_11	broken
+bindc_iso_fb_12	broken
+bindc_iso_fb_13	broken
+bindc_iso_fb_15	broken
+bindc_iso_fb_16	wrong
+bindc_iso_fb_17	wrong
+bindc_iso_fb_lbound_zero_01	broken
+bindc_iso_fb_select_part_01	broken
+bindc_cfi_alloc_copyback_03	broken
+bindc_cfi_alloc_copyback_04	broken
+bindc_cfi_alloc_copyback_05	broken
+select_type_05	other output
+select_type_10	rejected
+select_type_58	wrong
+select_type_67	wrong
+select_type_70	wrong
+where_08	other output
+where_28	wrong
+where_29	wrong
+forall_construct_01	rejected
+forall_construct_02	rejected
+forall_construct_04	rejected
+forall_construct_05	rejected
+forall_index_01	rejected
+forall_array_constructor_01	rejected
+forall_08	rejected
+forall_09	rejected
+forall_10	rejected
+forall_11	rejected
+forall_12	rejected
+interface_17	wrong
+implicit_interface_38	rejected
+implicit_interface_83	rejected
+implicit_interface_117	rejected
+implicit_interface_118	rejected
+implicit_interface_120	rejected
+implicit_interface_127	wrong
+implicit_interface_128	wrong
+implicit_interface_129	wrong
+implicit_interface_131	rejected
+implicit_typing_16	rejected
+implicit_typing_34	rejected
+entry_result_type_01	rejected
+implicit_typing_31	wrong
+generic_interface_dummy_procedure_08	wrong
+generic_interface_distinguishable_02	rejected
+operator_overloading_46	wrong
+operator_type_bound_priority_01	wrong
+complex_25	wrong
+complex4_c_abi_01	other output
+complex_div_test	other output
+complex_pow_test	other output
+logical_to_integer_cast	rejected
+logical3	rejected
+logical4	rejected
+logical_casting_01	rejected
+pdt_15	no judge
+derived_types_09	broken
+derived_types_224	wrong
+derived_types_242	wrong
+derived_types_270	rejected
+derived_types_271	rejected
+c_ptr_param_array_01	rejected
+derived_types_private_component_02	rejected
+defined_assignment_04	wrong
+defined_assignment_10	wrong
+defined_assignment_11	wrong
+defined_assignment_12	rejected
+defined_assignment_14	rejected
+generic_pass_01	rejected
+type_bound_private_03	rejected
+type_bound_private_04	rejected
+type_bound_private_06	rejected
+type_bound_private_07	rejected
+type_bound_private_08	rejected
+type_bound_private_09	rejected
+type_bound_private_11	rejected
+line_continuation_02	other output
+line_continuation_03	other output
+line_continuation_04	wrong
+line_continuation_08	wrong
+program_01	other output
+program_07	rejected
+allocate_source_function_01	wrong
+allocate_source_poly_scalar_01	wrong
+allocate_75	wrong
+allocate_83	wrong
+allocate_84	wrong
+allocate_85	wrong
+allocate_86	wrong
+realloc_lhs_character_01	wrong
+realloc_lhs_30	wrong
+associate_78	wrong
+associate_58	accepts invalid
+associate_61	wrong
+real4_constant_fold_01	wrong
+string_54	wrong
+string_68	wrong
+string_74	wrong
+string_93	wrong
+callback_07	broken
+callback_09	wrong
+recursion_08	rejected
+host_assoc_06	rejected
+host_assoc_17	wrong
+host_assoc_18	wrong
+file_19	other output
+file_27	wrong
+file_38	other output
+file_45	wrong
+file_54	wrong
+file_69	other output
+file_76	wrong
+file_76_fail	wrong
+file_78	wrong
+file_open_10	wrong
+file_open_17	wrong
+file_stream_read_ahead_02	wrong
+inquire_02	wrong
+inquire_11	wrong
+inquire_14	wrong
+inquire_named_pipe_01	wrong
+inquire_20	wrong
+inquire_21	wrong
+inquire_26	wrong
+inquire_recl_01	wrong
+inquire_pad_preconnected_01	wrong
+backspace_iomsg_01	wrong
+backspace_unformatted_01	wrong
+test_endfile_02	wrong
+test_endfile_03	wrong
+iomsg_component_01	wrong
+class_88	rejected
+class_127	broken
+class_168	rejected
+class_172	rejected
+class_187	rejected
+class_intent_out_reset_03	broken
+class_procedure_nopass_02	rejected
+class_pointer_assoc_leak_01	rejected
+test_ieee_fma	wrong
+test_ieee_int	rejected
+test_ieee_real	rejected
+test_ieee_nan_value	wrong
+test_ieee_support_array_02	rejected
+test_ieee_support_02	wrong
+test_ieee_selected_real_kind_01	rejected
+cpu_time_01	other output
+system_clock_01	other output
+system_clock_02	wrong
+system_clock_04	other output
+system_clock_05	wrong
+system_clock_06	wrong
+cmd_01	other output
+cmd_02	other output
+getcwd_01	wrong
+read_comma_field_01	wrong
+read_comma_field_02	wrong
+associate_component_array_01	wrong
+getcwd_02	wrong
+getpid_02	other output
+getpid_03	broken
+rewind_01	wrong
+rewind_03	wrong
+flush_05	wrong
+flush_06	wrong
+assign_to3	other output
+template_04	rejected
+template_07	rejected
+template_travel_02	rejected
+template_triple	rejected
+template_array_01	rejected
+template_array_03	rejected
+template_sort_01	rejected
+template_instantiate_rename_01	rejected
+template_instantiate_rename_04	broken
+template_instantiate_rename_05	broken
+template_instantiate_rename_06	broken
+template_host_var_07	broken
+template_struct_ctor_import_01	broken
+template_local_type_02	broken
+template_operator_mod_01	broken
+template_operator_mod_02	broken
+implied_do_loops26	wrong
+implied_do_loops57	wrong
+external_dummy_interface_01	rejected
+mangle_underscore_external_06	broken
+external_39	rejected
+external_41	broken
+external_42	broken
+external_43	rejected
+external_45	rejected
+external_string_arg_03	other output
+string_arg_hidden_length_03	wrong
+finalization_11	other output
+finalization_59	other output
+read_02	other output
+read_39	wrong
+read_64	wrong
+read_109	wrong
+read_142	wrong
+read_140	wrong
+read_vector_subscript_01	wrong
+read_implied_do_bounds_02	wrong
+read_component_of_array_01	wrong
+read_error_01	wrong
+read_error_record_01	wrong
+read_nonadvance_size_01	wrong
+read_nonadvance_eor_04	wrong
+read_pad_no_group_01	wrong
+read_crlf_01	wrong
+read_real_hex_01	wrong
+read_unformatted_record_01	wrong
+read_formatted_array_loop_01	wrong
+write_direct_record_01	wrong
+write_11	other output
+write_internal_iostat_02	wrong
+dtio_write_14	wrong
+dtio_read_05	wrong
+do_loop_14	wrong
+procedure_52	wrong
+procedure_56	broken
+procedure_60	rejected
+allocate_char_neg_len_01	wrong
+dealloc_05	wrong
+common_03	other output
+common_64	broken
+common_65	broken
+statement_08	rejected
+data_implied_do_21	rejected
+data_implied_do_17	rejected
+data_large_saved_01	broken
+data_large_module_02	wrong
+save_41	wrong
+save_43	other output
+save_58	wrong
+entry_05	rejected
+entry_statement_function_01	rejected
+entry_10	rejected
+entry_15	rejected
+entry_21	rejected
+entry_27	rejected
+entry_28	rejected
+entry_result_storage_02	rejected
+entry_result_storage_03	wrong
+character_10	broken
+character_11	broken
+c_ptr_04	other output
+c_ptr_07	other output
+implicit_argument_casting_storage_01	wrong
+cpp_pre_12	other output
+cpp_pre_140	wrong
+cpp_pre_181	broken
+cpp_pre_185	other output
+cpp_pre_175	broken
+optional_string_arg_01	wrong
+mangle_underscore_11	broken
+matmul_01	other output
+matmul_02	other output
+matmul_18	wrong
+array_size_assumed_size_01	wrong
+array_size_kind_01	wrong
+legacy_array_sections_11	broken
+legacy_array_sections_18	rejected
+do_concurrent_08	wrong
+do_concurrent_09	wrong
+do_concurrent_10	wrong
+transfer_02	rejected
+transfer_source_rank_01	wrong
+transfer_51	rejected
+transfer_53	rejected
+present_07	wrong
+pointer_intent_in_02	wrong
+sequence_assoc_07	wrong
+allocatable_polymorphic_mold_02	wrong
+allocatable_polymorphic_mold_06	wrong
+allocatable_polymorphic_assign_10	rejected
+allocatable_polymorphic_source_01	wrong
+openmp_bindc_01	other output
+openmp_host_assoc_02	wrong
+openmp_04	other output
+openmp_05	other output
+openmp_14	wrong
+openmp_15	wrong
+openmp_16	wrong
+openmp_18	other output
+openmp_27	other output
+openmp_30	other output
+openmp_33	other output
+openmp_34	other output
+openmp_40	other output
+openmp_41	other output
+openmp_47	wrong
+openmp_48	wrong
+openmp_50	other output
+openmp_51	other output
+openmp_55	other output
+openmp_56	wrong
+openmp_59	wrong
+openmp_60	other output
+openmp_63	other output
+openmp_64	other output
+openmp_65	other output
+openmp_67	other output
+openmp_68	other output
+openmp_69	wrong
+openmp_86	wrong
+openmp_87	wrong
+openmp_100	wrong
+openmp_108	rejected
+openmp_116	rejected
+openmp_125	wrong
+openmp_127	wrong
+openmp_128	wrong
+openmp_130	wrong
+openmp_133	wrong
+openmp_134	wrong
+openmp_fixed_private	wrong
+openmp_if_01	wrong
+openmp_task_if_01	wrong
+openmp_use_assoc_01	wrong
+openmp_host_assoc_scalar_01	wrong
+openmp_assumed_len_char_01	wrong
+openmp_assumed_len_char_02	wrong
+openmp_private_allocatable_01	wrong
+openmp_default_private_01	wrong
+openmp_default_firstprivate_01	wrong
+openmp_threadprivate_tls	wrong
+openmp_threadprivate_05	wrong
+openmp_threadprivate_06	wrong
+openmp_threadprivate_07	wrong
+openmp_threadprivate_08	wrong
+openmp_threadprivate_09	wrong
+openmp_threadprivate_10	wrong
+openmp_do_private_01	wrong
+openmp_do_private_02	wrong
+openmp_do_private_03	wrong
+openmp_single_private_01	wrong
+openmp_sections_firstprivate_01	wrong
+openmp_max_active_levels_01	wrong
+openmp_schedule_static_chunk_01	other output
+openmp_places_01	rejected
+openmp_proc_ptr_component_01	wrong
+openmp_proc_ptr_component_02	wrong
+openmp_implicit_typing_01	wrong
+openmp_fixed_form_01	wrong
+openmp_fixed_form_02	wrong
+openmp_forall_01	rejected
+openmp_private_class_pointer_01	wrong
+nullify_07	wrong
+contig_stmt_02	wrong
+contiguous_dummy_01	wrong
+compiler_version_01	other output
+compiler_version_02	other output
+compiler_version_03	rejected
+compiler_version_04	rejected
+compiler_options_01	rejected
+structure_constructor_args_05	rejected
+structure_constructor_args_06	rejected
+structure_constructor_args_12	wrong
+structure_constructor_args_14	rejected
+structure_constructor_args_20	rejected
+structure_constructor_args_22	wrong
+structure_constructor_args_23	no judge
+structure_constructor_args_24	no judge
+structure_constructor_args_28	wrong
+structure_constructor_args_31	rejected
+structure_constructor_args_34	rejected
+logical_xor_01	rejected
+allocatable_component_arg_07	wrong
+elemental_optional_array_02	wrong
+elemental_optional_array_03	wrong
+separate_compilation_09	wrong
+separate_compilation_25	rejected
+separate_compilation_35	other output
+read_real_field_01	wrong
+formatted_read_08	wrong
+formatted_read_pipe_01	wrong
+formatted_read_10	wrong
+formatted_read_11	wrong
+list_test_01	rejected
+list_of_lists_test	rejected
+set_test_01	rejected
+dict_test_01	rejected
+list_of_tuples_test	rejected
+list_test_01_	rejected
+list_test_02_	rejected
+list_test_03_	rejected
+list_test_04_	rejected
+list_test_06_	rejected
+list_test_08_	rejected
+list_test_09_	rejected
+tuple_test_01_	rejected
+tuple_test_02_	rejected
+tuple_test_03_	rejected
+tuple_test_04_	rejected
+tuple_test_concat_	rejected
+tuple_test_nested_	rejected
+dict_test_01_	rejected
+dict_test_02_	rejected
+dict_test_04_	rejected
+dict_test_07_	rejected
+dict_test_13_	rejected
+union_test_01	rejected
+union_test_02	rejected
+union_test_03	rejected
+test_unsigned	rejected
+test_str	rejected
+test_ord	rejected
+test_rep	rejected
+test_rep_02	rejected
+write_after_read_01	wrong
+write_after_read_02	wrong
+write_unformatted_mixed_01	wrong
+write_implied_do_6	wrong
+read_implied_do_5	wrong
+infer_walrus_loop_01	rejected
+infer_walrus_loop_02	rejected
+infer_walrus_01	rejected
+infer_walrus_02	rejected
+infer_walrus_03	rejected
+infer_walrus_string_01	rejected
+infer_walrus_array_01	rejected
+infer_walrus_array_02	rejected
+infer_walrus_array_03	rejected
+infer_walrus_struct_01	rejected
+infer_walrus_struct_02	rejected
+infer_walrus_struct_03	rejected
+infer_walrus_struct_04	rejected
+infer_walrus_shadow_01	rejected
+infer_walrus_shadow_02	rejected
+infer_walrus_shadow_03	rejected
+assumed_type_02	wrong
+allocatable_oob_01	wrong
+date_and_time_02	wrong
+read_direct_record_end_01	wrong
+gpu_metal_693	rejected
+gpu_metal_573	rejected
+real128_arith_05	other output
+real128_intrinsic_math_01	wrong
+real128_intrinsic_math_03	rejected
+real80_literal_01	wrong
+complex10_intrinsic_math_02	wrong
+real10_modulo_scalar_fold_01	other output
+real10_integer_power_scalar_fold_01	other output
+real10_int_modulo_cmplx_fold_01	other output
+real10_out_of_range_degrees_powi_fold_01	wrong
+real10_ieee_support_01	wrong
+allocatable_function_result_01	wrong
+derived_type_constructor_scope_01	wrong
+preprocessor_define_equals	broken
+display_data_01	broken
+access_stmt_02	rejected
+optional_26	rejected
+associate_73	wrong
+associate_74	rejected
+intrinsics_fp_subnormal_01	wrong
+intrinsics_spacing_nearest_01	wrong
+select_type_ptr_func_arg_01	wrong
+allocate_source_poly_to_mono_01	no judge
+integer8_smallest_01	rejected
+integer_kind_16_01	rejected
+integer_kind_16_03	wrong
+monolithic_multi_file_03	broken
+monolithic_static_lib_01	broken
+opt_level_03	other output
+directive_no_arg_check_01	rejected
+directive_no_arg_check_02	rejected
+directive_no_arg_check_03	rejected
+directive_ignore_tkr_01	rejected
+directive_ignore_tkr_02	broken

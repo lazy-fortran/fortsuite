@@ -1,0 +1,26 @@
+# NAME URL COMMIT LICENCE LICENCE_FILE [FOLDERS that are fetched]
+gcc https://github.com/gcc-mirror/gcc.git 07578858f45e65f982c9c67c4246dda251c040e4 GPL-3.0-or-later COPYING3 /gcc/testsuite/gfortran.dg/ /libgomp/testsuite/libgomp.fortran/ /COPYING3 /README
+lfortran https://github.com/lfortran/lfortran.git 5acc1e301882cb881fa82c36d3e29b1251ac7f75 BSD-3-Clause LICENSE /integration_tests/ /LICENSE
+assert https://github.com/BerkeleyLab/assert.git 1eb0cb9ce1421c76b6ab977370b6339918f20918 BSD-3-Clause LICENSE.txt
+dftatom https://github.com/certik/dftatom.git 9b678177f67e350b8a32e08cb61f51e6e708e87a MIT LICENSE
+fastGPT https://github.com/certik/fastGPT.git d3eef520c1be8e2db98a3c2189740af1ae7c3e06 MIT LICENSE
+featom https://github.com/atomic-solvers/featom.git 87872a3266ceeee61a7244e6ecd134dc3bda790f MIT LICENSE
+fiats https://github.com/BerkeleyLab/fiats.git d6f9d93f952acb4b5d5865e6b79369c477d3a291 BSD-3-Clause LICENSE.txt
+formal https://github.com/BerkeleyLab/formal.git d60710a33a0c2a3a0e4e9450000ad1a6782a394a BSD-3-Clause LICENSE.txt
+fortran-primes https://github.com/jinangshah21/fortran-primes.git 923b468f79eee1ff07b77d9def67249f4d2efa21 MIT LICENSE
+fortran-regex https://github.com/perazz/fortran-regex.git 96ab33fe003862a28cec91ddd170ac0e86c26c87 MIT LICENSE
+fortran-shlex https://github.com/perazz/fortran-shlex.git e20b6f86c82e33fae78b54b074bab5369efde6a3 MIT LICENSE
+fpm https://github.com/fortran-lang/fpm.git 90bb83a70e9bcf04d941fb43cca014ae1c0fc5ea MIT LICENSE
+jonquil https://github.com/jinangshah21/jonquil.git 8aad5a901810bd669e851eead633c0df2bb7b423 Apache-2.0_OR_MIT LICENSE-MIT
+julienne https://github.com/BerkeleyLab/julienne.git 632dbbe876fc2567f27a2c906429a3b596b6fd63 BSD-3-Clause LICENSE.txt
+lapack https://github.com/Reference-LAPACK/lapack.git 6ec7f2bc4ecf4c4a93496aa2fa519575bc0e39ca BSD-3-Clause LICENSE
+M_CLI2 https://github.com/jinangshah21/M_CLI2.git 108f0b5598df2bd8ec7a2dffe56017d58520fdfc Unlicense LICENSE
+minpack https://github.com/fortran-lang/minpack.git c0b5aea9fcd2b83865af921a7a7e881904f8d3c2 MIT_AND_Minpack LICENSE.txt
+M_intrinsics https://github.com/urbanjost/M_intrinsics.git 6f7a80a2920b9f276069a7c31606f03482afd611 MIT LICENSE
+neural-fortran https://github.com/modern-fortran/neural-fortran.git 5e4940ff2850c9b039f8dd77982715bced8f3ce5 MIT LICENSE
+numerical-methods https://github.com/Pranavchiku/numerical-methods-fortran.git a252989e64b3f8d5d2f930dca18411c104ea85f8 GPL-2.0-only LICENSE
+prima https://github.com/libprima/prima.git fa3a46e209f5e5266eb9f18f20cee193beb87d56 BSD-3-Clause LICENCE.txt
+smart-pointers https://github.com/certik/smart-pointers.git 95de5105c6a469b64feb39e999567f5e2fcdd033 BSD-3-Clause LICENSE
+splpak https://github.com/Pranavchiku/splpak.git 460bd22f4ac716e5266412e8ed35ce07aa664f08 Apache-2.0 LICENSE
+stdlib https://github.com/fortran-lang/stdlib.git bdbdac690b50703fad74c665b7804b8a7e61a3e6 MIT LICENSE
+toml-f https://github.com/toml-f/toml-f.git 27abd768e79c7c790ffa58fe5ccfb105ba00883d Apache-2.0_OR_MIT LICENSE-MIT

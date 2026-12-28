@@ -1,0 +1,24 @@
+# NAME COMMANDS: run by sh in a copy of the sources, with the compilers $FC and $CC. All have to succeed
+assert fpm test --compiler $FC --flag "-cpp -ffree-line-length-none -DASSERTIONS -DASSERT_PARALLEL_CALLBACKS"
+dftatom make -f Makefile.manual F90=$FC F90FLAGS=-I../../src && make -f Makefile.manual quicktest
+fastGPT cmake -S . -B b -DFASTGPT_BLAS=OpenBLAS -DCMAKE_Fortran_COMPILER=$FC && cmake --build b -j2
+featom fpm test --compiler $FC --flag "-cpp -ffree-line-length-none"
+fiats fpm test --compiler $FC --flag "-cpp -ffree-line-length-none -fcoarray=single"
+formal fpm test --compiler $FC --flag "-cpp -ffree-line-length-none -fcoarray=single"
+fortran-primes FC=$FC ./build_and_run.sh
+fortran-regex fpm test --compiler $FC
+fortran-shlex fpm test --compiler $FC
+fpm fpm test --compiler $FC --flag "-cpp -ffree-line-length-none"
+jonquil fpm test --compiler $FC --flag "-cpp -ffree-line-length-none"
+julienne fpm test --compiler $FC --flag "-cpp -ffree-line-length-none -fcoarray=single"
+lapack cmake -S . -B b -DCMAKE_Fortran_COMPILER=$FC -DCMAKE_C_COMPILER=$CC -DBUILD_TESTING=ON && cmake --build b -j16 && ctest --test-dir b -j16 --timeout 60
+M_CLI2 fpm test --compiler $FC
+minpack fpm test --compiler $FC
+M_intrinsics fpm build --compiler $FC --flag -cpp
+neural-fortran fpm test --compiler $FC --flag "-cpp -ffree-line-length-none"
+numerical-methods make FC=$FC && for t in test_*.exe; do ./$t || exit 1; done
+prima cmake -S . -B b -DCMAKE_Fortran_COMPILER=$FC -DCMAKE_C_COMPILER=$CC && cmake --build b -j2 --target examples && ctest --test-dir b -j8 -R example --timeout 60
+smart-pointers fpm test --compiler $FC --flag "-cpp -ffree-line-length-none"
+splpak fpm test --compiler $FC --flag "-cpp -DREAL32"
+stdlib cmake -S . -B b -DCMAKE_Fortran_COMPILER=$FC -DCMAKE_C_COMPILER=$CC -DCMAKE_MAXIMUM_RANK=4 -DBUILD_EXAMPLE=OFF && cmake --build b -j12 && ctest --test-dir b -j12 --timeout 60
+toml-f fpm test --compiler $FC --flag "-cpp -ffree-line-length-none"

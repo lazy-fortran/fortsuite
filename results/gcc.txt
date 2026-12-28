@@ -1,0 +1,1916 @@
+ISO_Fortran_binding_1.f90	broken
+ISO_Fortran_binding_10.f90	broken
+ISO_Fortran_binding_11.f90	broken
+ISO_Fortran_binding_12.f90	broken
+ISO_Fortran_binding_15.f90	broken
+ISO_Fortran_binding_16.f90	broken
+ISO_Fortran_binding_17.f90	broken
+ISO_Fortran_binding_18.f90	broken
+ISO_Fortran_binding_3.f90	broken
+ISO_Fortran_binding_5.f90	wrong
+ISO_Fortran_binding_7.f90	wrong
+ISO_Fortran_binding_8.f90	broken
+ISO_Fortran_binding_9.f90	broken
+PR100136.f90	wrong
+PR100906.f90	broken
+PR100911.f90	broken
+PR100914.f90	broken
+PR100915.f90	broken
+PR49268.f90	rejected
+PR94104a.f90	accepts invalid
+PR94104b.f90	accepts invalid
+PR94110.f90	accepts invalid
+PR94289.f90	wrong
+PR94327.f90	broken
+PR94331.f90	broken
+abstract_type_5.f03	accepts invalid
+abstract_type_9.f90	accepts invalid
+actual_array_subref.f90	wrong
+actual_array_vect_1.f90	accepts invalid
+actual_procedure_2.f	accepts invalid
+all_bounds_1.f90	wrong
+alloc_comp_constraint_2.f90	accepts invalid
+alloc_comp_constructor_1.f90	wrong
+alloc_comp_constructor_5.f90	wrong
+alloc_comp_constructor_6.f90	wrong
+alloc_comp_init_expr.f03	accepts invalid
+allocatable_function_2.f90	other line
+allocate_alloc_opt_11.f90	accepts invalid
+allocate_alloc_opt_15.f90	other output
+allocate_alloc_opt_9.f90	accepts invalid
+allocate_assumed_charlen_2.f90	accepts invalid
+allocate_assumed_charlen_5.f90	accepts invalid
+allocate_deferred_char_scalar_1.f03	wrong
+allocate_derived_1.f90	accepts invalid
+allocate_error_2.f90	accepts invalid
+allocate_error_4.f90	accepts invalid
+allocate_error_5.f90	wrong
+allocate_error_6.f90	wrong
+allocate_error_8.f90	accepts invalid
+allocate_stat_2.f90	accepts invalid
+allocate_with_mold_5.f90	accepts invalid
+allocate_with_source_23.f03	wrong
+allocate_with_source_29.f90	accepts invalid
+allocate_with_source_30.f90	wrong
+allocate_with_typespec_3.f90	accepts invalid
+allocate_with_typespec_5.f90	accepts invalid
+altreturn_1.f90	rejected
+altreturn_10.f90	other line
+altreturn_3.f90	rejected
+altreturn_4.f90	rejected
+altreturn_5.f90	rejected
+altreturn_6.f90	rejected
+altreturn_7.f90	rejected
+altreturn_9_0.f90	rejected
+altreturn_9_1.f90	rejected
+ambiguous_specific_1.f90	accepts invalid
+analyzer/malloc-example.f90	rejected
+analyzer/malloc.f90	rejected
+analyzer/pr93405.f90	rejected
+argument_checking_13.f90	accepts invalid
+argument_checking_14.f90	accepts invalid
+argument_checking_15.f90	accepts invalid
+argument_checking_19.f90	accepts invalid
+argument_checking_2.f90	accepts invalid
+argument_checking_20.f90	accepts invalid
+argument_checking_22.f90	accepts invalid
+argument_checking_24.f90	accepts invalid
+argument_checking_7.f90	accepts invalid
+argument_checking_9.f90	accepts invalid
+arithmetic_overflow_2.f90	accepts invalid
+array_constructor_2.f90	accepts invalid
+array_constructor_22.f90	rejected
+array_constructor_30.f03	accepts invalid
+array_constructor_38.f90	accepts invalid
+array_constructor_type_13.f90	accepts invalid
+array_constructor_type_18.f03	accepts invalid
+arrayio_0.f90	accepts invalid
+assign_10.f90	wrong
+assign_3.f90	accepts invalid
+assignment_2.f90	other line
+associate_32.f03	wrong
+associate_39.f90	other line
+associate_4.f08	other line
+associate_42.f90	rejected
+associate_56.f90	accepts invalid
+associate_76.f90	accepts invalid
+associated_7.f90	accepts invalid
+associated_target_1.f90	accepts invalid
+assumed_charlen_function_1.f90	other line
+assumed_charlen_function_3.f90	rejected
+assumed_charlen_function_5.f90	rejected
+assumed_charlen_function_7.f90	accepts invalid
+assumed_dummy_2.f90	accepts invalid
+assumed_rank_1.f90	broken
+assumed_rank_11.f90	accepts invalid
+assumed_rank_15.f90	other line
+assumed_rank_22.f90	wrong
+assumed_rank_8.f90	broken
+assumed_rank_9.f90	broken
+assumed_size_2.f90	accepts invalid
+assumed_size_dt_dummy.f90	accepts invalid
+assumed_size_refs_2.f90	accepts invalid
+assumed_size_refs_4.f90	accepts invalid
+assumed_type_13.f90	wrong
+assumed_type_2a.f90	wrong
+assumed_type_6.f90	accepts invalid
+assumed_type_7.f90	accepts invalid
+assumed_type_8.f90	accepts invalid
+assumed_type_9.f90	wrong
+asynchronous_1.f90	accepts invalid
+asynchronous_3.f03	accepts invalid
+atan2_1.f90	wrong
+auto_char_len_1.f90	rejected
+auto_char_len_2.f90	rejected
+auto_char_len_4.f90	accepts invalid
+auto_save_2.f90	wrong
+automatic_1.f90	wrong
+automatic_repeat.f90	accepts invalid
+automatic_save.f90	accepts invalid
+backslash_3.f	wrong
+backspace_5.f	wrong
+backspace_6.f	wrong
+bessel_3.f90	accepts invalid
+bessel_5_redux.f90	accepts invalid
+bind-c-contiguous-1.f90	broken
+bind-c-contiguous-3.f90	broken
+bind-c-contiguous-4.f90	broken
+bind-c-contiguous-5.f90	broken
+bind_c_18.f90	accepts invalid
+bind_c_array_params.f03	accepts invalid
+bind_c_array_params_3.f90	broken
+bind_c_bool_1.f90	accepts invalid
+bind_c_char_4.f90	wrong
+bind_c_char_5.f90	wrong
+bind_c_char_8.f90	accepts invalid
+bind_c_coms.f90	wrong
+bind_c_contiguous.f90	accepts invalid
+bind_c_dts.f90	broken
+bind_c_dts_3.f03	accepts invalid
+bind_c_module_proc.f90	rejected
+bind_c_procs_4.f90	accepts invalid
+bind_c_usage_12.f03	accepts invalid
+bind_c_usage_16.f03	broken
+bind_c_usage_17.f90	broken
+bind_c_usage_2.f03	accepts invalid
+bind_c_usage_22.f90	accepts invalid
+bind_c_usage_23.f90	accepts invalid
+bind_c_usage_28.f90	accepts invalid
+bind_c_usage_3.f03	accepts invalid
+bind_c_usage_30.f90	accepts invalid
+bind_c_usage_31.f90	accepts invalid
+bind_c_usage_34.f90	accepts invalid
+bind_c_usage_5.f03	accepts invalid
+bind_c_usage_6.f03	other line
+bind_c_usage_7.f03	accepts invalid
+bind_c_usage_9.f03	accepts invalid
+bind_c_vars.f90	broken
+binding_label_tests_10_main.f03	broken
+binding_label_tests_11_main.f03	broken
+binding_label_tests_12.f03	broken
+binding_label_tests_13_main.f03	broken
+binding_label_tests_15.f03	accepts invalid
+binding_label_tests_17.f90	accepts invalid
+binding_label_tests_19.f90	rejected
+binding_label_tests_21.f90	accepts invalid
+binding_label_tests_27.f90	accepts invalid
+binding_label_tests_28.f90	accepts invalid
+binding_label_tests_29.f90	accepts invalid
+binding_label_tests_30.f90	accepts invalid
+binding_label_tests_34.f90	accepts invalid
+binding_label_tests_4.f03	accepts invalid
+binding_label_tests_6.f03	accepts invalid
+binding_label_tests_7.f03	accepts invalid
+binding_label_tests_8.f03	accepts invalid
+block_1.f08	wrong
+block_2.f08	rejected
+block_6.f08	wrong
+block_8.f08	rejected
+block_name_1.f90	rejected
+block_name_2.f90	other line
+blockdata_4.f90	accepts invalid
+blockdata_5.f90	accepts invalid
+blockdata_6.f90	accepts invalid
+bom_UTF-32.f90	rejected
+bom_UTF16-BE.f90	rejected
+bom_UTF16-LE.f90	rejected
+bom_error.f90	other line
+bound_simplification_4.f90	wrong
+bound_simplification_5.f90	wrong
+bounds_check_11.f90	wrong
+bounds_check_17.f90	wrong
+bounds_check_18.f90	accepts invalid
+bounds_check_7.f90	wrong
+bounds_check_fail_1.f90	wrong
+bounds_check_fail_2.f90	wrong
+bounds_check_fail_3.f90	wrong
+bounds_check_fail_4.f90	wrong
+bounds_check_fail_5.f90	other output
+bounds_check_fail_6.f90	wrong
+bounds_check_strlen_2.f90	wrong
+bounds_check_strlen_3.f90	wrong
+bounds_check_strlen_4.f90	wrong
+bounds_check_strlen_5.f90	wrong
+bounds_check_strlen_7.f90	rejected
+bounds_temporaries_1.f90	accepts invalid
+boz_10.f90	accepts invalid
+boz_12.f90	rejected
+boz_13.f90	wrong
+boz_14.f90	wrong
+boz_6.f90	rejected
+boz_8.f90	accepts invalid
+boz_complex_2.f90	rejected
+boz_complex_3.f90	rejected
+boz_float_2.f90	rejected
+boz_float_3.f90	rejected
+boz_iand_2.f90	rejected
+btest_1.f90	accepts invalid
+byte_3.f	rejected
+c-interop/allocatable-dummy.f90	broken
+c-interop/allocate-errors.f90	broken
+c-interop/allocate.f90	broken
+c-interop/assumed-type-dummy.f90	accepts invalid
+c-interop/c1255-2.f90	accepts invalid
+c-interop/c1255a.f90	accepts invalid
+c-interop/c407c-1.f90	accepts invalid
+c-interop/c516.f90	accepts invalid
+c-interop/c524a.f90	accepts invalid
+c-interop/c535b-3.f90	accepts invalid
+c-interop/c535c-1.f90	accepts invalid
+c-interop/c535c-2.f90	accepts invalid
+c-interop/c535c-3.f90	accepts invalid
+c-interop/c535c-4.f90	accepts invalid
+c-interop/cf-descriptor-1.f90	broken
+c-interop/cf-descriptor-2.f90	broken
+c-interop/cf-descriptor-3.f90	broken
+c-interop/cf-descriptor-4.f90	broken
+c-interop/cf-descriptor-5.f90	broken
+c-interop/cf-descriptor-6.f90	broken
+c-interop/cf-descriptor-7.f90	broken
+c-interop/cf-descriptor-8.f90	broken
+c-interop/cf-out-descriptor-1.f90	broken
+c-interop/cf-out-descriptor-2.f90	broken
+c-interop/cf-out-descriptor-3.f90	broken
+c-interop/cf-out-descriptor-4.f90	broken
+c-interop/cf-out-descriptor-5.f90	wrong
+c-interop/cf-out-descriptor-6.f90	broken
+c-interop/contiguous-1.f90	broken
+c-interop/contiguous-2.f90	broken
+c-interop/contiguous-3.f90	wrong
+c-interop/deferred-character-1.f90	accepts invalid
+c-interop/establish-errors.f90	broken
+c-interop/establish.f90	broken
+c-interop/fc-descriptor-1.f90	broken
+c-interop/fc-descriptor-2.f90	broken
+c-interop/fc-descriptor-3.f90	wrong
+c-interop/fc-descriptor-4.f90	wrong
+c-interop/fc-descriptor-5.f90	wrong
+c-interop/fc-descriptor-6.f90	wrong
+c-interop/fc-descriptor-7.f90	broken
+c-interop/fc-out-descriptor-1.f90	broken
+c-interop/fc-out-descriptor-2.f90	broken
+c-interop/fc-out-descriptor-3.f90	broken
+c-interop/fc-out-descriptor-4.f90	broken
+c-interop/fc-out-descriptor-5.f90	wrong
+c-interop/fc-out-descriptor-6.f90	wrong
+c-interop/fc-out-descriptor-7.f90	broken
+c-interop/pr103287-1.f90	accepts invalid
+c-interop/pr103287-2.f90	accepts invalid
+c-interop/section-1.f90	broken
+c-interop/section-1p.f90	broken
+c-interop/section-2.f90	broken
+c-interop/section-2p.f90	broken
+c-interop/section-3.f90	broken
+c-interop/section-3p.f90	broken
+c-interop/section-4.f90	broken
+c-interop/section-errors.f90	broken
+c-interop/select-errors.f90	broken
+c-interop/select.f90	broken
+c-interop/setpointer-errors.f90	broken
+c-interop/setpointer.f90	broken
+c-interop/tkr.f90	other line
+c-interop/typecodes-array-basic.f90	wrong
+c-interop/typecodes-array-char.f90	wrong
+c-interop/typecodes-array-float128.f90	wrong
+c-interop/typecodes-array-int128.f90	rejected
+c-interop/typecodes-array-longdouble.f90	wrong
+c-interop/typecodes-scalar-basic.f90	wrong
+c-interop/typecodes-scalar-float128.f90	wrong
+c-interop/typecodes-scalar-int128.f90	rejected
+c-interop/typecodes-scalar-longdouble.f90	wrong
+c_by_val_1.f	other line
+c_by_val_4.f	rejected
+c_by_val_5.f90	rejected
+c_char_tests_5.f90	wrong
+c_f_pointer_shape_test.f90	broken
+c_f_pointer_shape_tests_7.f90	wrong
+c_f_pointer_shape_tests_9.f90	accepts invalid
+c_f_pointer_tests_5.f90	accepts invalid
+c_f_pointer_tests_7.f90	accepts invalid
+c_f_pointer_tests_9.f90	other line
+c_funloc_tests_10.f90	wrong
+c_funloc_tests_4.f03	other output
+c_funloc_tests_5.f03	accepts invalid
+c_funptr_1.f90	broken
+c_kind_int128_test2.f03	rejected
+c_kind_params.f90	broken
+c_loc_test_19.f90	accepts invalid
+c_loc_test_21.f90	accepts invalid
+c_loc_tests_10.f03	accepts invalid
+c_loc_tests_11.f03	accepts invalid
+c_loc_tests_15.f90	accepts invalid
+c_loc_tests_16.f90	broken
+c_loc_tests_4.f03	accepts invalid
+c_ptr_tests_5.f03	accepts invalid
+c_sizeof_2.f90	accepts invalid
+c_sizeof_7.f90	accepts invalid
+char_array_constructor_5.f90	rejected
+char_bounds_check_fail_1.f90	wrong
+char_conversion.f90	accepts invalid
+char_expr_3.f90	wrong
+char_length_3.f90	rejected
+char_pointer_assign_2.f90	accepts invalid
+char_pointer_assign_4.f90	wrong
+char_pointer_assign_5.f90	wrong
+char_pointer_assign_7.f90	accepts invalid
+char_result_1.f90	wrong
+char_result_13.f90	wrong
+char_result_14.f90	wrong
+char_result_18.f90	accepts invalid
+char_result_19.f90	broken
+char_result_2.f90	wrong
+char_result_3.f90	wrong
+char_result_8.f90	wrong
+charlen_18.f90	rejected
+check_bits_3.f90	accepts invalid
+chmod_1.f90	wrong
+chmod_2.f90	wrong
+chmod_3.f90	wrong
+class_30.f90	accepts invalid
+class_4b.f03	broken
+class_4c.f03	broken
+class_52.f90	accepts invalid
+class_66.f90	rejected
+class_78.f90	wrong
+class_allocate_2.f03	accepts invalid
+class_allocate_25.f90	rejected
+class_array_19.f90	accepts invalid
+class_assign_4.f90	rejected
+class_dummy_5.f90	accepts invalid
+class_dummy_6.f90	wrong
+class_result_1.f03	other output
+class_transformational_1.f90	rejected
+coarray/add_sources/submodule_1_sub.f90	broken
+coarray/alloc_comp_1.f90	wrong
+coarray/atomic_1.f90	rejected
+coarray/codimension_2a.f90	broken
+coarray/codimension_2b.f90	broken
+coarray/codimension_3.f90	wrong
+coarray/coindexed_3.f08	rejected
+coarray/coindexed_4.f08	accepts invalid
+coarray/coindexed_5.f90	rejected
+coarray/data_1.f90	accepts invalid
+coarray/dummy_1.f90	wrong
+coarray/fail_image_2.f08	wrong
+coarray/image_index_1.f90	wrong
+coarray/image_index_3.f90	wrong
+coarray/image_status_2.f08	wrong
+coarray/move_alloc_1.f90	wrong
+coarray/poly_run_1.f90	wrong
+coarray/poly_run_2.f90	wrong
+coarray/poly_run_3.f90	wrong
+coarray/scalar_alloc_1.f90	wrong
+coarray/select_type_2.f90	accepts invalid
+coarray/subobject_1.f90	wrong
+coarray/team_allocated_coarrays.f90	wrong
+coarray/this_image_1.f90	wrong
+coarray_13.f90	wrong
+coarray_14.f90	accepts invalid
+coarray_16.f90	wrong
+coarray_17.f90	accepts invalid
+coarray_18.f90	accepts invalid
+coarray_22.f90	accepts invalid
+coarray_24.f90	accepts invalid
+coarray_26.f90	accepts invalid
+coarray_27.f90	accepts invalid
+coarray_28.f90	accepts invalid
+coarray_33.f90	accepts invalid
+coarray_34.f90	accepts invalid
+coarray_36.f	rejected
+coarray_48.f90	accepts invalid
+coarray_50.f90	accepts invalid
+coarray_6.f90	accepts invalid
+coarray_allocate_11.f90	accepts invalid
+coarray_allocate_12.f90	accepts invalid
+coarray_args_1.f90	accepts invalid
+coarray_atomic_2.f90	accepts invalid
+coarray_atomic_3.f90	other line
+coarray_collectives_10.f90	accepts invalid
+coarray_collectives_13.f90	accepts invalid
+coarray_collectives_14.f90	accepts invalid
+coarray_collectives_2.f90	accepts invalid
+coarray_collectives_8.f90	accepts invalid
+coarray_critical_2.f90	accepts invalid
+coarray_critical_3.f90	wrong
+coarray_event_2.f08	accepts invalid
+coarray_image_status_1.f08	wrong
+coarray_lock_1.f90	accepts invalid
+coarray_lock_4.f90	accepts invalid
+coarray_lock_5.f90	accepts invalid
+coarray_ptr_comp_3.f08	accepts invalid
+coarray_subobject_1.f90	accepts invalid
+coarray_sync.f90	accepts invalid
+common_10.f90	accepts invalid
+common_11.f90	accepts invalid
+common_13.f90	accepts invalid
+common_15.f90	accepts invalid
+common_20.f90	accepts invalid
+common_29.f90	accepts invalid
+common_3.f90	other line
+common_30.f90	accepts invalid
+common_31.f90	accepts invalid
+common_7.f90	accepts invalid
+common_8.f90	accepts invalid
+common_9.f90	accepts invalid
+common_align_2.f90	wrong
+common_equivalence_2.f	accepts invalid
+common_equivalence_3.f	accepts invalid
+common_errors_1.f90	accepts invalid
+compiler-directive_1.f90	accepts invalid
+complex_intrinsic_4.f90	accepts invalid
+complex_intrinsic_6.f90	accepts invalid
+conditional_9.f90	accepts invalid
+conflicts_2.f90	accepts invalid
+constructor_4.f90	accepts invalid
+constructor_7.f90	accepts invalid
+constructor_9.f90	other line
+contains.f90	other line
+contains_empty_1.f03	other line
+contiguous_11.f90	accepts invalid
+contiguous_12.f90	accepts invalid
+contiguous_4.f90	accepts invalid
+contiguous_7.f90	accepts invalid
+continuation_13.f90	wrong
+continuation_2.f90	other line
+cr_lf.f90	wrong
+cray_pointers_10.f90	rejected
+cray_pointers_3.f90	accepts invalid
+cray_pointers_4.f90	accepts invalid
+cray_pointers_5.f90	rejected
+cray_pointers_7.f90	broken
+cray_pointers_8.f90	broken
+cshift_bounds_2.f90	wrong
+cshift_bounds_3.f90	wrong
+cshift_bounds_4.f90	wrong
+d_lines_1.f	broken
+d_lines_2.f	broken
+d_lines_3.f	broken
+d_lines_5.f	broken
+data_array_2.f90	accepts invalid
+data_array_3.f90	accepts invalid
+data_array_7.f90	rejected
+data_bounds_1.f90	accepts invalid
+data_bounds_2.f90	accepts invalid
+data_char_1.f90	rejected
+data_char_5.f90	accepts invalid
+data_char_6.f90	accepts invalid
+data_constraints_2.f90	accepts invalid
+data_initialized_4.f90	rejected
+data_pointer_2.f90	accepts invalid
+data_substring.f90	accepts invalid
+data_vector_section.f90	wrong
+date_and_time_2.f90	accepts invalid
+dec-comparison-character_3.f90	accepts invalid
+dec-comparison-complex_1.f90	rejected
+dec-comparison-complex_2.f90	rejected
+dec-comparison-complex_3.f90	other line
+dec-comparison-int_3.f90	accepts invalid
+dec-comparison-real_3.f90	accepts invalid
+dec_bitwise_ops_1.f90	rejected
+dec_bitwise_ops_2.f90	rejected
+dec_bitwise_ops_3.f90	rejected
+dec_d_lines_1.f	broken
+dec_d_lines_2.f	broken
+dec_d_lines_3.f	broken
+dec_exp_1.f90	rejected
+dec_exp_4.f90	rejected
+dec_exp_5.f90	wrong
+dec_init_1.f90	rejected
+dec_init_2.f90	rejected
+dec_init_3.f90	rejected
+dec_init_4.f90	rejected
+dec_intrinsic_ints.f90	rejected
+dec_io_1.f90	rejected
+dec_io_2.f90	rejected
+dec_io_2a.f90	rejected
+dec_io_4.f90	other line
+dec_io_5.f90	rejected
+dec_io_6.f90	rejected
+dec_io_7.f90	rejected
+dec_logical_xor_1.f90	rejected
+dec_logical_xor_2.f90	rejected
+dec_math_6.f90	accepts invalid
+dec_static_1.f90	wrong
+dec_static_2.f90	wrong
+dec_static_3.f90	accepts invalid
+dec_static_4.f90	other line
+dec_structure_1.f90	rejected
+dec_structure_10.f90	rejected
+dec_structure_11.f90	other line
+dec_structure_12.f90	rejected
+dec_structure_13.f90	rejected
+dec_structure_14.f90	rejected
+dec_structure_16.f90	rejected
+dec_structure_17.f90	other line
+dec_structure_18.f90	rejected
+dec_structure_19.f90	rejected
+dec_structure_2.f90	rejected
+dec_structure_20.f90	other line
+dec_structure_22.f90	rejected
+dec_structure_23.f90	other line
+dec_structure_25.f90	rejected
+dec_structure_26.f90	rejected
+dec_structure_27.f90	rejected
+dec_structure_28.f90	other line
+dec_structure_3.f90	rejected
+dec_structure_4.f90	rejected
+dec_structure_5.f90	rejected
+dec_structure_6.f90	rejected
+dec_structure_7.f90	rejected
+dec_structure_8.f90	other line
+dec_structure_9.f90	rejected
+dec_type_print.f90	rejected
+dec_type_print_3.f90	rejected
+dec_union_1.f90	rejected
+dec_union_10.f90	rejected
+dec_union_11.f90	rejected
+dec_union_12.f90	rejected
+dec_union_2.f90	rejected
+dec_union_3.f90	rejected
+dec_union_4.f90	rejected
+dec_union_5.f90	rejected
+dec_union_6.f90	rejected
+dec_union_7.f90	other line
+dec_union_8.f90	rejected
+dec_union_9.f90	rejected
+default_initialization_1.f90	accepts invalid
+deferred_character_18.f90	accepts invalid
+defined_operators_1.f90	other line
+dependency_23.f90	rejected
+dependency_24.f90	rejected
+dependency_57.f90	rejected
+dependency_60.f90	rejected
+der_charlen_1.f90	accepts invalid
+derived_recursion.f90	broken
+derived_result_2.f90	accepts invalid
+dev_null.F90	wrong
+dim_range_1.f90	accepts invalid
+direct_io_7.f90	wrong
+directive_unroll_5.f90	accepts invalid
+do_2.f90	other line
+do_4.f	accepts invalid
+do_check_11.f90	wrong
+do_check_12.f90	wrong
+do_check_13.f90	accepts invalid
+do_check_16.f90	accepts invalid
+do_check_2.f90	wrong
+do_check_3.f90	wrong
+do_check_4.f90	wrong
+do_concurrent_1.f90	other line
+do_concurrent_11.f90	wrong
+do_concurrent_12.f90	accepts invalid
+do_concurrent_13.f90	rejected
+do_concurrent_14.f90	wrong
+do_concurrent_9.f90	accepts invalid
+do_concurrent_assoc_default_none.f90	accepts invalid
+do_concurrent_typespec_1.f90	rejected
+do_iterator_2.f90	rejected
+do_subscript_6.f90	accepts invalid
+dollar_edit_descriptor_4.f	wrong
+dollar_sym_1.f90	accepts invalid
+dollar_sym_3.f	accepts invalid
+dtio_10.f90	wrong
+dtio_18.f90	other line
+dtio_21.f90	other line
+dtio_25.f90	wrong
+dtio_26.f03	wrong
+dtio_27.f90	rejected
+dtio_30.f03	rejected
+dtio_7.f90	wrong
+dummy_derived_typed.f90	other line
+dummy_optional_arg.f90	accepts invalid
+dummy_procedure_5.f90	accepts invalid
+dummy_procedure_6.f90	accepts invalid
+dummy_procedure_9.f90	accepts invalid
+dup_save_2.f90	accepts invalid
+duplicate_labels_2.f	broken
+duplicate_type_2.f90	other line
+elemental_args_check_6.f90	accepts invalid
+elemental_args_check_7.f90	other line
+elemental_bind_c.f90	accepts invalid
+elemental_dependency_5.f90	wrong
+elemental_intrinsic_1.f03	accepts invalid
+elemental_non_intrinsic_dummy_1.f90	accepts invalid
+elemental_optional_args_1.f90	rejected
+elemental_pointer_1.f90	other line
+elemental_subroutine_5.f90	accepts invalid
+empty_derived_type_2.f90	accepts invalid
+end_subroutine_2.f90	other line
+endfile_2.f90	wrong
+endfile_3.f90	wrong
+endfile_4.f90	wrong
+entry_17.f90	rejected
+entry_22.f90	accepts invalid
+entry_24.f90	other line
+entry_25.f90	accepts invalid
+entry_26.f90	rejected
+entry_27.f90	rejected
+entry_4.f90	other line
+entry_7.f90	other line
+entry_array_specs_1.f90	accepts invalid
+entry_array_specs_2.f	rejected
+entry_dummy_ref_1.f90	accepts invalid
+entry_dummy_ref_2.f90	accepts invalid
+entry_dummy_ref_3.f90	rejected
+eor_handling_2.f90	rejected
+eoshift_7.f90	accepts invalid
+eoshift_8.f90	accepts invalid
+eoshift_bounds_1.f90	wrong
+equiv_1.f90	other line
+equiv_constraint_1.f90	accepts invalid
+equiv_constraint_2.f90	accepts invalid
+equiv_constraint_3.f90	accepts invalid
+equiv_constraint_5.f90	accepts invalid
+equiv_constraint_6.f90	accepts invalid
+equiv_constraint_7.f90	accepts invalid
+equiv_constraint_8.f90	accepts invalid
+equiv_constraint_9.f90	accepts invalid
+equiv_constraint_bind_c.f90	accepts invalid
+equiv_pure.f90	accepts invalid
+error_recovery_3.f90	other line
+error_recovery_4.f90	accepts invalid
+error_stop_4.f90	accepts invalid
+execute_command_line_2.f90	wrong
+execute_command_line_3.f90	wrong
+exit_5.f03	accepts invalid
+extends_10.f03	accepts invalid
+extends_15.f90	other line
+extends_5.f03	accepts invalid
+external_implicit_none.f90	other line
+external_initializer.f90	accepts invalid
+external_procedures_1.f90	other line
+f2003_inquire_1.f03	wrong
+f2003_io_7.f03	wrong
+f2003_io_8.f03	accepts invalid
+f202y/generic_assumed_rank_3.f90	rejected
+f2c_4.f90	broken
+f2c_5.f90	broken
+f_c_string1.f90	rejected
+f_c_string2.f90	rejected
+feed_1.f90	rejected
+feed_2.f90	rejected
+fgetc_1.f90	wrong
+fgetc_2.f90	wrong
+filename_null.f90	wrong
+fimplicit_none_1.f90	accepts invalid
+finalize_22.f90	accepts invalid
+finalize_38a.f90	wrong
+finalize_41.f90	other output
+finalize_51.f90	other output
+fmt_error.f90	accepts invalid
+fmt_error_10.f	wrong
+fmt_error_2.f90	accepts invalid
+fmt_error_3.f90	accepts invalid
+fmt_error_4.f90	other output
+fmt_error_6.f90	accepts invalid
+fmt_error_7.f	accepts invalid
+fmt_error_8.f	accepts invalid
+fmt_error_9.f	wrong
+fmt_f_default_field_width_1.f90	wrong
+fmt_f_default_field_width_2.f90	wrong
+fmt_fw_d.f90	rejected
+fmt_g0_3.f08	accepts invalid
+fmt_g0_6.f08	wrong
+fmt_g_default_field_width_1.f90	wrong
+fmt_g_default_field_width_2.f90	wrong
+fmt_i_default_field_width_1.f90	wrong
+fmt_i_default_field_width_2.f90	wrong
+fmt_missing_period_1.f	accepts invalid
+fmt_nonchar_2.f90	wrong
+fmt_nonchar_3.f90	accepts invalid
+fmt_read_2.f90	accepts invalid
+fmt_read_4.f90	accepts invalid
+fmt_t_4.f90	wrong
+fmt_t_9.f	rejected
+fmt_zero_digits.f90	wrong
+fmt_zero_width.f90	wrong
+forall_11.f90	accepts invalid
+forall_12.f90	rejected
+forall_13.f90	wrong
+forall_19.f90	rejected
+forall_2.f90	accepts invalid
+forall_5.f90	accepts invalid
+func_decl_2.f90	other line
+func_decl_3.f90	accepts invalid
+func_decl_4.f90	other line
+func_result_7.f90	other line
+function_kinds_2.f90	accepts invalid
+function_reference_1.f90	accepts invalid
+g77/19990218-0.f	accepts invalid
+g77/19990218-1.f	accepts invalid
+g77/19990905-1.f	accepts invalid
+g77/970625-2.f	other line
+g77/980616-0.f	other line
+g77/ffixed-line-length-0.f	rejected
+g77/ffixed-line-length-132.f	rejected
+g77/ffixed-line-length-none.f	rejected
+g77/strlen0.f	rejected
+gamma_1.f90	rejected
+gamma_3.f90	other line
+generic_11.f90	accepts invalid
+generic_14.f90	other line
+generic_26.f90	accepts invalid
+generic_27.f90	wrong
+generic_32.f90	accepts invalid
+generic_34.f90	other line
+generic_36-2.f90	accepts invalid
+generic_7.f90	other line
+generic_9.f90	accepts invalid
+generic_actual_arg.f90	accepts invalid
+global_vars_c_init.f90	wrong
+global_vars_f90_init.f90	broken
+goacc/acc_on_device-1.f95	accepts invalid
+goacc/array-reduction.f90	accepts invalid
+goacc/array-with-dt-6.f90	accepts invalid
+goacc/assumed.f95	accepts invalid
+goacc/asyncwait-1.f95	accepts invalid
+goacc/asyncwait-2.f95	accepts invalid
+goacc/asyncwait-3.f95	accepts invalid
+goacc/asyncwait-4.f95	accepts invalid
+goacc/atomic.f90	accepts invalid
+goacc/branch.f95	other line
+goacc/cache-1.f95	rejected
+goacc/cache-2.f95	rejected
+goacc/coarray.f95	accepts invalid
+goacc/coarray_2.f90	accepts invalid
+goacc/coindexed-1.f90	accepts invalid
+goacc/combined-directives-3.f90	accepts invalid
+goacc/common-block-1.f90	accepts invalid
+goacc/common-block-2.f90	accepts invalid
+goacc/compute_construct-clauses.f95	accepts invalid
+goacc/continuation-free-form.f95	accepts invalid
+goacc/cray-2.f95	accepts invalid
+goacc/cray.f95	accepts invalid
+goacc/critical.f95	accepts invalid
+goacc/data-clauses.f95	accepts invalid
+goacc/declare-1.f95	accepts invalid
+goacc/declare-2.f95	accepts invalid
+goacc/deep-copy-2.f90	accepts invalid
+goacc/default-2.f	accepts invalid
+goacc/default-3.f95	accepts invalid
+goacc/derived-types-3.f90	accepts invalid
+goacc/derived-types.f90	accepts invalid
+goacc/enter-exit-data.f95	accepts invalid
+goacc/firstprivate-1.f95	accepts invalid
+goacc/fixed-2.f	accepts invalid
+goacc/host_data-error.f90	accepts invalid
+goacc/if.f95	accepts invalid
+goacc/list.f95	accepts invalid
+goacc/literal.f95	accepts invalid
+goacc/loop-1-2.f95	accepts invalid
+goacc/loop-1.f95	accepts invalid
+goacc/loop-2-kernels-nested.f95	accepts invalid
+goacc/loop-2-kernels-tile.f95	accepts invalid
+goacc/loop-2-kernels.f95	accepts invalid
+goacc/loop-2-parallel-3.f95	accepts invalid
+goacc/loop-2-parallel-nested.f95	accepts invalid
+goacc/loop-2-parallel-tile.f95	accepts invalid
+goacc/loop-2-parallel.f95	accepts invalid
+goacc/loop-2-serial-3.f95	accepts invalid
+goacc/loop-2-serial-nested.f95	accepts invalid
+goacc/loop-2-serial-tile.f95	accepts invalid
+goacc/loop-2-serial.f95	accepts invalid
+goacc/loop-4.f95	accepts invalid
+goacc/loop-7.f95	accepts invalid
+goacc/mapping-tests-1.f90	accepts invalid
+goacc/mapping-tests-2.f90	accepts invalid
+goacc/mapping-tests-4.f90	accepts invalid
+goacc/mapping-tests-5.f90	accepts invalid
+goacc/multi-clause.f90	accepts invalid
+goacc/nested-parallelism.f90	accepts invalid
+goacc/nested-reductions-1-routine.f90	accepts invalid
+goacc/nested-reductions-2-routine.f90	accepts invalid
+goacc/nesting-fail-1.f95	accepts invalid
+goacc/orphan-reductions-1.f90	accepts invalid
+goacc/orphan-reductions-2.f90	accepts invalid
+goacc/parallel-dims-2.f90	accepts invalid
+goacc/parameter-3.f90	accepts invalid
+goacc/pr109622-5.f90	accepts invalid
+goacc/pr109622-6.f90	accepts invalid
+goacc/pr71704.f90	rejected
+goacc/pr72715.f90	accepts invalid
+goacc/pr77371-2.f90	accepts invalid
+goacc/pr78260.f90	accepts invalid
+goacc/pr85701.f90	accepts invalid
+goacc/pr85702.f90	accepts invalid
+goacc/pr92793-1.f90	accepts invalid
+goacc/pr94120-1.f90	accepts invalid
+goacc/pr94120-2.f90	accepts invalid
+goacc/pr94120-3.f90	accepts invalid
+goacc/pure-elemental-procedures-2.f90	accepts invalid
+goacc/pure-elemental-procedures.f95	other line
+goacc/reduction-3.f95	accepts invalid
+goacc/reduction.f95	accepts invalid
+goacc/ref_inquiry.f90	accepts invalid
+goacc/routine-1.f90	accepts invalid
+goacc/routine-2.f90	accepts invalid
+goacc/routine-4.f90	accepts invalid
+goacc/routine-5.f90	accepts invalid
+goacc/routine-8.f90	accepts invalid
+goacc/routine-external-level-of-parallelism-2-parallel.f	accepts invalid
+goacc/routine-external-level-of-parallelism-2-serial.f	accepts invalid
+goacc/routine-intrinsic-2.f	accepts invalid
+goacc/routine-module-2.f90	broken
+goacc/routine-module-3.f90	broken
+goacc/routine-multiple-directives-2.f90	accepts invalid
+goacc/routine-multiple-lop-clauses-1.f90	accepts invalid
+goacc/self.f95	accepts invalid
+goacc/sentinel-free-form.f95	accepts invalid
+goacc/several-directives.f95	accepts invalid
+goacc/sie.f95	accepts invalid
+goacc/strided-alloc-ptr.f90	accepts invalid
+goacc/subarrays.f95	accepts invalid
+goacc/substring.f90	accepts invalid
+goacc/tile-1.f90	accepts invalid
+goacc/tile-2.f90	accepts invalid
+goacc/tile-4.f90	accepts invalid
+goacc/unexpected-end.f90	accepts invalid
+goacc/update-if_present-2.f90	accepts invalid
+goacc/update.f95	accepts invalid
+goacc/warn_truncated.f90	accepts invalid
+gomp/52-deps.f90	accepts invalid
+gomp/adjust-args-1.f90	accepts invalid
+gomp/adjust-args-11.f90	other line
+gomp/adjust-args-14.f90	accepts invalid
+gomp/adjust-args-15.f90	accepts invalid
+gomp/adjust-args-2.f90	accepts invalid
+gomp/adjust-args-2a.f90	accepts invalid
+gomp/adjust-args-3.f90	accepts invalid
+gomp/adjust-args-4.f90	rejected
+gomp/adjust-args-5.f90	rejected
+gomp/adjust-args-6.f90	accepts invalid
+gomp/affinity-clause-2.f90	accepts invalid
+gomp/affinity-clause-4.f90	accepts invalid
+gomp/affinity-clause-6.f90	accepts invalid
+gomp/affinity-clause-7.f90	accepts invalid
+gomp/all-memory-1.f90	accepts invalid
+gomp/all-memory-2.f90	accepts invalid
+gomp/allocatable_components_1.f90	accepts invalid
+gomp/allocate-11.f90	accepts invalid
+gomp/allocate-12.f90	accepts invalid
+gomp/allocate-14.f90	accepts invalid
+gomp/allocate-15.f90	accepts invalid
+gomp/allocate-16.f90	accepts invalid
+gomp/allocate-2.f90	accepts invalid
+gomp/allocate-3.f90	accepts invalid
+gomp/allocate-4.f90	accepts invalid
+gomp/allocate-6.f90	accepts invalid
+gomp/allocate-7.f90	accepts invalid
+gomp/allocate-9.f90	accepts invalid
+gomp/allocate-static-2.f90	accepts invalid
+gomp/allocate-static-3.f90	accepts invalid
+gomp/allocators-2.f90	accepts invalid
+gomp/allocators-3.f90	accepts invalid
+gomp/allocators-4.f90	accepts invalid
+gomp/append_args-1.f90	accepts invalid
+gomp/append_args-2.f90	accepts invalid
+gomp/appendix-a/a.22.4.f90	accepts invalid
+gomp/appendix-a/a.22.5.f90	accepts invalid
+gomp/appendix-a/a.23.4.f90	accepts invalid
+gomp/appendix-a/a.23.5.f90	accepts invalid
+gomp/appendix-a/a.24.1.f90	accepts invalid
+gomp/appendix-a/a.31.3.f90	accepts invalid
+gomp/appendix-a/a.35.1.f90	accepts invalid
+gomp/appendix-a/a.35.3.f90	accepts invalid
+gomp/appendix-a/a.35.4.f90	accepts invalid
+gomp/appendix-a/a.35.5.f90	accepts invalid
+gomp/appendix-a/a.35.6.f90	accepts invalid
+gomp/appendix-a/a.6.2.f90	accepts invalid
+gomp/associate1.f90	accepts invalid
+gomp/associate2.f90	accepts invalid
+gomp/assume-2.f90	accepts invalid
+gomp/assume-5.f90	accepts invalid
+gomp/assume-6.f90	accepts invalid
+gomp/assumes-1.f90	accepts invalid
+gomp/assumes-2.f90	accepts invalid
+gomp/atomic-12.f90	rejected
+gomp/atomic-15.f90	accepts invalid
+gomp/atomic-18.f90	other line
+gomp/atomic-2.f90	accepts invalid
+gomp/atomic-22.f90	accepts invalid
+gomp/atomic-24.f90	accepts invalid
+gomp/atomic-25.f90	rejected
+gomp/atomic-26.f90	accepts invalid
+gomp/atomic-27.f90	accepts invalid
+gomp/atomic-28.f90	accepts invalid
+gomp/block-1.f90	accepts invalid
+gomp/c_ptr_tests_21.f90	accepts invalid
+gomp/cancel-1.f90	accepts invalid
+gomp/cancel-2.f90	accepts invalid
+gomp/cancel-4.f90	accepts invalid
+gomp/canonical-loop-2.f90	accepts invalid
+gomp/class-firstprivate-1.f90	accepts invalid
+gomp/class-firstprivate-2.f90	accepts invalid
+gomp/class-firstprivate-3.f90	accepts invalid
+gomp/class-firstprivate-4.f90	accepts invalid
+gomp/collapse2.f90	accepts invalid
+gomp/copyprivate-2.f90	accepts invalid
+gomp/crayptr1.f90	accepts invalid
+gomp/crayptr2.f90	accepts invalid
+gomp/crayptr3.f90	accepts invalid
+gomp/crayptr5.f90	rejected
+gomp/declare-simd-1.f90	accepts invalid
+gomp/declare-simd-5.f90	accepts invalid
+gomp/declare-target-2.f90	accepts invalid
+gomp/declare-target-5.f90	accepts invalid
+gomp/declare-target-6.f90	accepts invalid
+gomp/declare-target-indirect-1.f90	accepts invalid
+gomp/declare-variant-17.f90	accepts invalid
+gomp/declare-variant-18.f90	accepts invalid
+gomp/declare-variant-19.f90	accepts invalid
+gomp/declare-variant-2.f90	accepts invalid
+gomp/declare-variant-20.f90	accepts invalid
+gomp/declare-variant-22.f90	accepts invalid
+gomp/declare-variant-2a.f90	accepts invalid
+gomp/declare-variant-6.f90	accepts invalid
+gomp/declare-variant-7.f90	accepts invalid
+gomp/declare-variant-any.f90	other line
+gomp/declare-variant-duplicates.f90	accepts invalid
+gomp/declare-variant-mod-2-use.f90	broken
+gomp/declare-variant-mod-2.f90	broken
+gomp/declare-variant-no-score.f90	accepts invalid
+gomp/defaultmap-1.f90	accepts invalid
+gomp/defaultmap-10.f90	accepts invalid
+gomp/defaultmap-2.f90	accepts invalid
+gomp/depend-1.f90	accepts invalid
+gomp/depend-iterator-2.f90	accepts invalid
+gomp/depend-iterator-3.f90	accepts invalid
+gomp/depobj-2.f90	accepts invalid
+gomp/dispatch-11.f90	accepts invalid
+gomp/dispatch-12.f90	accepts invalid
+gomp/dispatch-2.f90	accepts invalid
+gomp/dispatch-6.f90	accepts invalid
+gomp/dispatch-9.f90	accepts invalid
+gomp/doacross-5.f90	accepts invalid
+gomp/doacross-6.f90	accepts invalid
+gomp/dyn_groupprivate-1.f90	accepts invalid
+gomp/dyn_groupprivate-2.f90	accepts invalid
+gomp/error-1.f90	other line
+gomp/error-3.f90	other line
+gomp/flush-2.f90	accepts invalid
+gomp/groupprivate-1.f90	accepts invalid
+gomp/groupprivate-2.f90	accepts invalid
+gomp/groupprivate-3.f90	accepts invalid
+gomp/groupprivate-4.f90	accepts invalid
+gomp/groupprivate-5.f90	accepts invalid
+gomp/groupprivate-6.f90	accepts invalid
+gomp/groupprivate-7.f90	accepts invalid
+gomp/imperfect-gotos.f90	accepts invalid
+gomp/imperfect-invalid-scope.f90	accepts invalid
+gomp/imperfect1.f90	accepts invalid
+gomp/imperfect2.f90	accepts invalid
+gomp/imperfect3.f90	accepts invalid
+gomp/imperfect4.f90	accepts invalid
+gomp/imperfect5.f90	accepts invalid
+gomp/include_1.f	rejected
+gomp/include_2.f90	rejected
+gomp/inner-loops-2.f90	accepts invalid
+gomp/intentin1.f90	accepts invalid
+gomp/interop-1.f90	accepts invalid
+gomp/interop-2.f90	accepts invalid
+gomp/interop-3.f90	accepts invalid
+gomp/lastprivate-conditional-1.f90	accepts invalid
+gomp/linear-1.f90	accepts invalid
+gomp/linear-3.f90	accepts invalid
+gomp/linear-5.f90	accepts invalid
+gomp/linear-6.f90	accepts invalid
+gomp/linear-7.f90	accepts invalid
+gomp/linear-8.f90	accepts invalid
+gomp/loop-2.f90	accepts invalid
+gomp/loop-4.f90	accepts invalid
+gomp/loop-exit.f90	accepts invalid
+gomp/map-1.f90	accepts invalid
+gomp/map-4.f90	accepts invalid
+gomp/map-8.f90	accepts invalid
+gomp/masked-2.f90	accepts invalid
+gomp/masked-3.f90	accepts invalid
+gomp/masked-combined-2.f90	accepts invalid
+gomp/metadirective-1.f90	accepts invalid
+gomp/metadirective-10.f90	accepts invalid
+gomp/metadirective-11.f90	accepts invalid
+gomp/metadirective-8.f90	accepts invalid
+gomp/metadirective-9.f90	accepts invalid
+gomp/metadirective-no-score.f90	accepts invalid
+gomp/nesting-2.f90	accepts invalid
+gomp/nesting-3.f90	accepts invalid
+gomp/non-rectangular-loop.f90	accepts invalid
+gomp/nontemporal-2.f90	accepts invalid
+gomp/nothing-2.f90	accepts invalid
+gomp/nowait-1.f90	accepts invalid
+gomp/nowait-4.f90	accepts invalid
+gomp/nowait-6.f90	accepts invalid
+gomp/nowait-8.f90	accepts invalid
+gomp/omp_atomic1.f90	accepts invalid
+gomp/omp_clauses1.f90	accepts invalid
+gomp/omp_do1.f90	accepts invalid
+gomp/omp_do_concurrent.f90	accepts invalid
+gomp/omp_threadprivate1.f90	accepts invalid
+gomp/omp_threadprivate2.f90	accepts invalid
+gomp/openmp-simd-4.f90	accepts invalid
+gomp/openmp-simd-7.f90	accepts invalid
+gomp/openmp-simd-8.f90	accepts invalid
+gomp/order-2.f90	accepts invalid
+gomp/order-3.f90	accepts invalid
+gomp/order-4.f90	accepts invalid
+gomp/order-6.f90	accepts invalid
+gomp/order-8.f90	accepts invalid
+gomp/order-9.f90	accepts invalid
+gomp/parallel-master-2.f90	accepts invalid
+gomp/polymorphic-mapping-3.f90	accepts invalid
+gomp/polymorphic-mapping-4.f90	accepts invalid
+gomp/polymorphic-mapping-5.f90	accepts invalid
+gomp/polymorphic-mapping.f90	accepts invalid
+gomp/pr102430.f90	accepts invalid
+gomp/pr104131.f90	accepts invalid
+gomp/pr104428.f90	accepts invalid
+gomp/pr104827.f90	accepts invalid
+gomp/pr107214-2.f90	accepts invalid
+gomp/pr107214-3.f90	accepts invalid
+gomp/pr107214-5.f90	accepts invalid
+gomp/pr107214-6.f90	accepts invalid
+gomp/pr107214-8.f90	accepts invalid
+gomp/pr107214.f90	accepts invalid
+gomp/pr115103.f90	accepts invalid
+gomp/pr118965-1.f90	accepts invalid
+gomp/pr118965-2.f90	accepts invalid
+gomp/pr120180-2.f90	accepts invalid
+gomp/pr29759.f90	other line
+gomp/pr33439.f90	accepts invalid
+gomp/pr35786-1.f90	other line
+gomp/pr35786-2.f90	rejected
+gomp/pr39152.f90	rejected
+gomp/pr40878-1.f90	accepts invalid
+gomp/pr41344.f	accepts invalid
+gomp/pr43711.f90	accepts invalid
+gomp/pr44036-1.f90	accepts invalid
+gomp/pr44036-3.f90	accepts invalid
+gomp/pr44085.f90	accepts invalid
+gomp/pr44536.f90	accepts invalid
+gomp/pr44847.f90	accepts invalid
+gomp/pr45595.f90	accepts invalid
+gomp/pr59467.f90	accepts invalid
+gomp/pr67500.f90	accepts invalid
+gomp/pr72716.f90	accepts invalid
+gomp/pr78260.f90	accepts invalid
+gomp/pr78866-1.f90	accepts invalid
+gomp/pr78866-2.f90	accepts invalid
+gomp/pr79154-1.f90	rejected
+gomp/pr79154-2.f90	other line
+gomp/pr79154-simd.f90	accepts invalid
+gomp/pr84116.f90	accepts invalid
+gomp/pr94672.f90	accepts invalid
+gomp/pr95163.f90	accepts invalid
+gomp/pr99226.f90	accepts invalid
+gomp/proc_ptr_2.f90	accepts invalid
+gomp/pure-1.f90	accepts invalid
+gomp/pure-2.f90	accepts invalid
+gomp/pure-3.f90	accepts invalid
+gomp/pure-4.f90	accepts invalid
+gomp/reduction-task-1.f90	accepts invalid
+gomp/reduction-task-2.f90	accepts invalid
+gomp/reduction-task-2a.f90	accepts invalid
+gomp/reduction1.f90	accepts invalid
+gomp/reduction3.f90	accepts invalid
+gomp/reduction4.f90	accepts invalid
+gomp/reduction5.f90	accepts invalid
+gomp/reduction6.f90	accepts invalid
+gomp/reduction7.f90	accepts invalid
+gomp/ref_inquiry.f90	accepts invalid
+gomp/requires-11.f90	accepts invalid
+gomp/requires-2.f90	accepts invalid
+gomp/requires-3.f90	accepts invalid
+gomp/requires-4.f90	accepts invalid
+gomp/requires-5.f90	accepts invalid
+gomp/requires-6.f90	accepts invalid
+gomp/requires-7.f90	accepts invalid
+gomp/requires-8.f90	accepts invalid
+gomp/requires-self-maps-aux.f90	broken
+gomp/requires-self-maps.f90	broken
+gomp/scan-1.f90	accepts invalid
+gomp/scan-6.f90	accepts invalid
+gomp/scan-7.f90	accepts invalid
+gomp/scan-8.f90	accepts invalid
+gomp/scan-9.f90	accepts invalid
+gomp/schedule-modifiers-2.f90	accepts invalid
+gomp/scope-5.f90	accepts invalid
+gomp/sharing-1.f90	accepts invalid
+gomp/sharing-2.f90	accepts invalid
+gomp/sharing-3.f90	accepts invalid
+gomp/strictly-structured-block-2.f90	accepts invalid
+gomp/strictly-structured-block-4.f90	accepts invalid
+gomp/strictly-structured-block-5.f90	other line
+gomp/substring.f90	accepts invalid
+gomp/target-data-2.f90	accepts invalid
+gomp/target-device-1.f90	accepts invalid
+gomp/target-device-ancestor-1.f90	accepts invalid
+gomp/target-device-ancestor-2.f90	accepts invalid
+gomp/target-device-ancestor-2a.f90	accepts invalid
+gomp/target-device-ancestor-3.f90	accepts invalid
+gomp/target-device-type-1.f90	accepts invalid
+gomp/target-has-device-addr-1.f90	accepts invalid
+gomp/task-detach-1.f90	accepts invalid
+gomp/taskloop-2.f90	accepts invalid
+gomp/taskwait-depend-nowait-1.f90	accepts invalid
+gomp/teams-3.f90	accepts invalid
+gomp/teams-5.f90	accepts invalid
+gomp/teams-6.f90	accepts invalid
+gomp/tile-10.f90	accepts invalid
+gomp/tile-3.f90	accepts invalid
+gomp/tile-4.f90	accepts invalid
+gomp/tile-6.f90	accepts invalid
+gomp/tile-7.f90	accepts invalid
+gomp/tile-8.f90	accepts invalid
+gomp/tile-imperfect-nest-2.f90	accepts invalid
+gomp/tile-inner-loops-8.f90	accepts invalid
+gomp/tile-non-rectangular-2.f90	accepts invalid
+gomp/tile-non-rectangular-3.f90	accepts invalid
+gomp/tile-unroll-2.f90	accepts invalid
+gomp/udr1.f90	accepts invalid
+gomp/udr2.f90	accepts invalid
+gomp/udr3.f90	accepts invalid
+gomp/udr4.f90	accepts invalid
+gomp/udr5.f90	accepts invalid
+gomp/udr6.f90	accepts invalid
+gomp/udr7.f90	accepts invalid
+gomp/udr8.f90	accepts invalid
+gomp/unexpected-end.f90	accepts invalid
+gomp/unroll-10.f90	accepts invalid
+gomp/unroll-11.f90	accepts invalid
+gomp/unroll-inner-loop-2.f90	accepts invalid
+gomp/unroll-non-rect-2.f90	accepts invalid
+gomp/unroll-simd-2.f90	no judge
+gomp/unroll-simd-3.f90	accepts invalid
+gomp/workshare-59.f90	accepts invalid
+gomp/workshare1.f90	accepts invalid
+goto_3.f90	accepts invalid
+graphite/pr68279.f90	rejected
+graphite/pr68565.f90	other output
+hollerith.f90	rejected
+hollerith4.f90	wrong
+hollerith6.f90	wrong
+hollerith7.f90	accepts invalid
+hollerith8.f90	wrong
+hollerith_legacy.f90	rejected
+host_assoc_call_2.f90	other line
+host_assoc_types_1.f90	accepts invalid
+host_assoc_variable_1.f90	rejected
+iall_iany_iparity_2.f90	accepts invalid
+ibclr_1.f90	accepts invalid
+ibits_1.f90	accepts invalid
+ibset_1.f90	accepts invalid
+ichar_1.f90	accepts invalid
+ieee/comparisons_3.F90	wrong
+ieee/ieee_1.F90	wrong
+ieee/ieee_7.f90	rejected
+ieee/ieee_8.f90	rejected
+ieee/large_3.F90	wrong
+ieee/minmax_1.f90	rejected
+ieee/minmax_2.f90	rejected
+ieee/minmax_3.f90	rejected
+ieee/minmax_4.f90	rejected
+ieee/signaling_1.f90	broken
+ieee/signaling_2.f90	broken
+illegal_boz_arg_2.f90	accepts invalid
+illegal_boz_arg_3.f90	accepts invalid
+implicit_4.f90	accepts invalid
+implicit_pure_5.f90	broken
+implied_shape_1.f08	rejected
+import8.f90	accepts invalid
+impure_constructor_1.f90	accepts invalid
+impure_spec_expr_1.f90	accepts invalid
+include_10.f	rejected
+include_12.f	rejected
+include_13.f90	rejected
+include_23.f90	broken
+include_24.f90	accepts invalid
+include_9.f90	accepts invalid
+init_flag_10.f90	wrong
+init_flag_15.f03	wrong
+init_flag_2.f90	wrong
+init_flag_3.f90	wrong
+init_flag_4.f90	wrong
+init_flag_5.f90	wrong
+init_flag_6.f90	wrong
+init_flag_7.f90	wrong
+init_flag_9.f90	wrong
+initialization_13.f90	accepts invalid
+initialization_17.f90	accepts invalid
+initialization_20.f90	accepts invalid
+initialization_24.f90	accepts invalid
+initialization_3.f90	accepts invalid
+initialization_30.f90	accepts invalid
+initialization_7.f90	accepts invalid
+initialization_8.f90	accepts invalid
+initialization_9.f90	accepts invalid
+inline_matmul_15.f90	wrong
+inline_sum_bounds_check_1.f90	wrong
+inline_sum_bounds_check_2.f90	wrong
+inquire_10.f90	wrong
+inquire_5.f90	wrong
+inquire_6.f90	wrong
+inquire_7.f90	wrong
+inquire_8.f90	accepts invalid
+inquire_internal.f90	wrong
+inquire_iolength.f90	accepts invalid
+inquire_recl_f2018.f90	wrong
+inquiry_type_ref_1.f08	rejected
+inquiry_type_ref_2.f90	accepts invalid
+int_conv_2.f90	accepts invalid
+int_range_io_1.f90	rejected
+integer_exponentiation_5.F90	rejected
+integer_exponentiation_6.F90	rejected
+interface_15.f90	accepts invalid
+interface_20.f90	accepts invalid
+interface_21.f90	accepts invalid
+interface_24.f90	other line
+interface_26.f90	accepts invalid
+interface_3.f90	accepts invalid
+interface_30.f90	accepts invalid
+interface_33.f90	other line
+interface_37.f90	accepts invalid
+interface_38.f90	other line
+interface_42.f90	accepts invalid
+interface_46.f90	accepts invalid
+interface_5.f90	accepts invalid
+interface_51.f90	accepts invalid
+interface_52.f90	accepts invalid
+interface_6.f90	accepts invalid
+interface_7.f90	accepts invalid
+interface_abstract_4.f90	accepts invalid
+interface_assignment_1.f90	wrong
+interface_derived_type_1.f90	accepts invalid
+interface_operator_1.f90	accepts invalid
+interface_operator_2.f90	accepts invalid
+internal_dummy_1.f90	accepts invalid
+internal_io_unf.f90	accepts invalid
+internal_readwrite_2.f90	wrong
+interop_params.f03	accepts invalid
+intrinsic_argument_conformance_1.f90	accepts invalid
+intrinsic_intent_1.f03	accepts invalid
+intrinsic_short-long.f90	accepts invalid
+intrinsic_signal.f90	rejected
+intrinsic_std_4.f90	other output
+intrinsic_std_5.f03	accepts invalid
+invalid_contains_1.f90	accepts invalid
+invalid_contains_2.f90	accepts invalid
+invalid_interface_assignment.f90	accepts invalid
+invalid_name.f90	accepts invalid
+invalid_procedure_name.f90	accepts invalid
+io_constraints_12.f90	accepts invalid
+io_constraints_4.f90	other line
+io_constraints_5.f90	accepts invalid
+io_invalid_1.f90	accepts invalid
+io_real_boz2.f90	wrong
+io_real_boz_4.f90	wrong
+io_real_boz_5.f90	wrong
+iomsg_1.f90	wrong
+iostat_2.f90	wrong
+iostat_3.f90	accepts invalid
+iostat_4.f90	wrong
+iostat_5.f90	wrong
+is_contiguous_1.f90	wrong
+is_contiguous_3.f90	wrong
+is_contiguous_5.f90	rejected
+is_iostat_end_eor_2.f90	accepts invalid
+ishft_3.f90	accepts invalid
+iso_c_binding_char_1.f90	accepts invalid
+iso_c_binding_class.f03	accepts invalid
+iso_c_binding_compiler_2.f90	accepts invalid
+iso_c_binding_init_expr.f03	accepts invalid
+iso_c_binding_param_2.f90	rejected
+iso_fortran_binding_uint8_array.f90	broken
+iso_fortran_env_4.f90	accepts invalid
+iso_fortran_env_6.f90	accepts invalid
+iso_fortran_env_8.f90	wrong
+iso_fortran_env_9.f90	accepts invalid
+label_1.f90	accepts invalid
+large_unit_1.f90	other output
+large_unit_2.f90	wrong
+line_length_1.f	rejected
+line_length_4.f90	rejected
+line_length_5.f90	accepts invalid
+list_read_11.f90	wrong
+literal_character_constant_1_z.F	wrong
+logint_1.f	rejected
+logint_3.f	rejected
+lto/pr126170_1.f90	broken
+lto/pr47839_1.f90	broken
+malloc_free_1.f90	rejected
+mapping_1.f90	rejected
+mapping_2.f90	rejected
+masklr_3.f90	accepts invalid
+matmul_15.f90	wrong
+matmul_5.f90	wrong
+matmul_bounds_1.f90	accepts invalid
+matmul_bounds_10.f90	wrong
+matmul_bounds_11.f90	wrong
+matmul_bounds_14.f	wrong
+matmul_bounds_15.f	wrong
+matmul_bounds_16.f	wrong
+matmul_bounds_2.f90	wrong
+matmul_bounds_3.f90	wrong
+matmul_bounds_4.f90	wrong
+matmul_bounds_5.f90	wrong
+matmul_bounds_7.f90	wrong
+matmul_bounds_8.f90	wrong
+matmul_bounds_9.f90	wrong
+maxloc_bounds_1.f90	wrong
+maxloc_bounds_2.f90	wrong
+maxloc_bounds_3.f90	wrong
+maxloc_bounds_4.f90	wrong
+maxloc_bounds_5.f90	wrong
+maxloc_bounds_6.f90	wrong
+maxloc_bounds_7.f90	wrong
+maxloc_bounds_8.f90	wrong
+maxloc_shape_1.f90	accepts invalid
+maxval_maxloc_conformance_1.f90	accepts invalid
+merge_1.f90	wrong
+merge_char_2.f90	accepts invalid
+merge_char_3.f90	wrong
+minmax_char_1.f90	rejected
+minmax_char_2.f90	accepts invalid
+mixed_io_1.f90	other output
+module_private_1.f90	accepts invalid
+module_procedure_2.f90	accepts invalid
+move_alloc_17.f90	accepts invalid
+move_alloc_20.f03	wrong
+move_alloc_21.f90	accepts invalid
+move_alloc_22.f90	accepts invalid
+move_alloc_3.f90	accepts invalid
+move_alloc_9.f90	accepts invalid
+mvbits_4.f90	wrong
+mvbits_9.f90	accepts invalid
+namelist_1.f90	accepts invalid
+namelist_2.f90	accepts invalid
+namelist_32.f90	accepts invalid
+namelist_33.f90	accepts invalid
+namelist_34.f90	accepts invalid
+namelist_35.f90	accepts invalid
+namelist_40.f90	wrong
+namelist_47.f90	wrong
+namelist_5.f90	accepts invalid
+namelist_63.f90	accepts invalid
+namelist_83_2.f90	broken
+namelist_92.f90	other line
+namelist_93.f90	other line
+namelist_94.f90	other line
+namelist_98.f90	accepts invalid
+namelist_args.f90	other line
+namelist_assumed_char.f90	accepts invalid
+namelist_blockdata.f	accepts invalid
+namelist_print_2.f	accepts invalid
+nan_2.f90	wrong
+nan_6.f90	wrong
+nan_7.f90	rejected
+nearest_5.f90	accepts invalid
+negative_unit.f	wrong
+negative_unit2.f90	wrong
+negative_unit_check.f90	accepts invalid
+negative_unit_int8.f	wrong
+newunit_3.f90	wrong
+newunit_6.f90	accepts invalid
+no-automatic.f90	wrong
+no_arg_check_1.f90	rejected
+no_arg_check_2.f90	rejected
+no_arg_check_2a.f90	rejected
+no_arg_check_3.f90	other line
+no_range_check_1.f90	rejected
+no_range_check_2.f90	rejected
+no_unit_error_1.f90	wrong
+non_module_public.f90	accepts invalid
+noreturn-4.f90	broken
+norm2_4.f90	accepts invalid
+nosigned_zero_2.f90	wrong
+null_1.f90	accepts invalid
+null_7.f90	accepts invalid
+null_actual_4.f90	accepts invalid
+null_actual_6.f90	wrong
+null_actual_7.f90	wrong
+open_access_append_1.f90	wrong
+open_access_append_2.f90	wrong
+open_errors.f90	wrong
+open_errors_2.f90	wrong
+open_negative_unit_1.f90	wrong
+openacc-define-3.f90	rejected
+openmp-define-3.f90	rejected
+operator_2.f90	accepts invalid
+operator_5.f90	other line
+optional_absent_1.f90	rejected
+optional_dim.f90	accepts invalid
+overload_2.f90	rejected
+pack_bounds_1.f90	wrong
+pad_no.f90	wrong
+pad_source_4.f	wrong
+pad_source_5.f	wrong
+parameter_array_init_6.f90	accepts invalid
+parameter_save.f90	accepts invalid
+parent_result_ref_2.f90	rejected
+parent_result_ref_3.f90	rejected
+parity_3.f90	accepts invalid
+pdt_101.f90	accepts invalid
+pdt_19.f03	rejected
+pdt_2.f03	wrong
+pdt_20.f03	rejected
+pdt_22.f03	rejected
+pdt_23.f03	rejected
+pdt_3.f03	wrong
+pdt_41.f03	wrong
+pdt_58.f03	accepts invalid
+pdt_6.f03	other line
+pdt_61.f03	wrong
+pdt_64.f03	accepts invalid
+pdt_87.f03	accepts invalid
+pointer_array_8.f90	rejected
+pointer_assign_1.f90	accepts invalid
+pointer_assign_11.f90	rejected
+pointer_assign_6.f90	accepts invalid
+pointer_check_10.f90	wrong
+pointer_check_12.f90	rejected
+pointer_check_15.f90	wrong
+pointer_component_type_1.f90	accepts invalid
+pointer_function_actual_1.f90	rejected
+pointer_function_actual_2.f90	wrong
+pointer_init_7.f90	accepts invalid
+pointer_init_8.f90	wrong
+pointer_init_9.f90	accepts invalid
+pointer_intent_2.f90	accepts invalid
+pointer_intent_7.f90	accepts invalid
+pointer_remapping_1.f90	accepts invalid
+pointer_remapping_2.f03	accepts invalid
+pointer_remapping_6.f08	rejected
+pointer_target_2.f90	accepts invalid
+pr100154.f90	accepts invalid
+pr101329.f90	accepts invalid
+pr101762.f90	accepts invalid
+pr102458b.f90	rejected
+pr102685.f90	accepts invalid
+pr103259.f90	accepts invalid
+pr103286.f90	other line
+pr103608.f90	other line
+pr103694.f90	other line
+pr104210.f90	accepts invalid
+pr104349.f90	accepts invalid
+pr104572.f90	accepts invalid
+pr104626.f90	accepts invalid
+pr104649.f90	accepts invalid
+pr106911.f90	accepts invalid
+pr106985.f90	accepts invalid
+pr106999.f90	accepts invalid
+pr107423.f90	other line
+pr107995.f90	other line
+pr108502.f90	other line
+pr108529.f90	accepts invalid
+pr108961.f90	rejected
+pr109662.f90	wrong
+pr112407a.f90	wrong
+pr114012.f90	wrong
+pr114304.f90	wrong
+pr114874_2.f90	other line
+pr117730_b.f90	accepts invalid
+pr117819.f90	wrong
+pr119136.f90	wrong
+pr119502.f90	wrong
+pr119856.f90	wrong
+pr120049_2.f90	broken
+pr120049_a.f90	accepts invalid
+pr121234.f90	wrong
+pr121627.f90	accepts invalid
+pr122957.f90	accepts invalid
+pr123375.f90	accepts invalid
+pr124543.f90	wrong
+pr16433.f	accepts invalid
+pr17706.f90	wrong
+pr19155.f	wrong
+pr19936_1.f90	accepts invalid
+pr20865.f90	accepts invalid
+pr21177.f90	wrong
+pr32599.f03	accepts invalid
+pr32601.f03	accepts invalid
+pr32601_1.f03	accepts invalid
+pr35031.f90	accepts invalid
+pr35849.f90	accepts invalid
+pr39695_1.f90	accepts invalid
+pr39937.f	rejected
+pr40839.f90	accepts invalid
+pr41922.f90	accepts invalid
+pr42651.f90	other line
+pr43996.f90	accepts invalid
+pr44491.f90	accepts invalid
+pr46588.f90	rejected
+pr47757-1.f90	other output
+pr48958.f90	wrong
+pr49179.f90	rejected
+pr49494.f90	rejected
+pr50069_1.f90	rejected
+pr50069_2.f90	rejected
+pr57553.f90	accepts invalid
+pr59700.f90	wrong
+pr63514.f90	accepts invalid
+pr64925.f90	accepts invalid
+pr65045.f90	accepts invalid
+pr66107.f90	accepts invalid
+pr66311.f90	wrong
+pr66979.f90	accepts invalid
+pr68078.f90	wrong
+pr68319.f90	accepts invalid
+pr68627.f	accepts invalid
+pr69395.f90	accepts invalid
+pr69514_2.f90	wrong
+pr69554-1.F90	other line
+pr69554-2.F90	other line
+pr69739.f90	wrong
+pr70070.f90	accepts invalid
+pr70870_1.f90	accepts invalid
+pr71067_1.f90	accepts invalid
+pr71523_2.f90	wrong
+pr71649.f90	accepts invalid
+pr71799.f90	accepts invalid
+pr77380.f90	accepts invalid
+pr77406.f90	accepts invalid
+pr77414.f90	accepts invalid
+pr77415_1.f90	other line
+pr77415_2.f90	accepts invalid
+pr77420_4.f90	accepts invalid
+pr77460.f90	accepts invalid
+pr77506.f90	accepts invalid
+pr77763.f90	rejected
+pr77978_1.f90	accepts invalid
+pr78259.f90	rejected
+pr78739.f90	accepts invalid
+pr78741.f90	other line
+pr81027.f90	other line
+pr82253.f90	rejected
+pr83149_1.f90	accepts invalid
+pr83149_b.f90	accepts invalid
+pr84779.f90	rejected
+pr84957.f90	rejected
+pr85352.f90	rejected
+pr85780.f90	accepts invalid
+pr85796.f90	accepts invalid
+pr85877.f90	accepts invalid
+pr85895.f90	accepts invalid
+pr86551.f90	other line
+pr87907.f90	other line
+pr87945_2.f90	accepts invalid
+pr87991.f90	accepts invalid
+pr88052.f90	wrong
+pr88169_3.f90	accepts invalid
+pr88228.f90	rejected
+pr88248.f90	rejected
+pr88326.f90	accepts invalid
+pr88328.f90	accepts invalid
+pr88376.f90	accepts invalid
+pr88467.f90	accepts invalid
+pr88688.f90	wrong
+pr88902.f90	rejected
+pr89492.f90	accepts invalid
+pr89943_3.f90	accepts invalid
+pr90290.f90	accepts invalid
+pr91564.f90	accepts invalid
+pr91650_2.f90	rejected
+pr91661.f90	wrong
+pr91801.f90	accepts invalid
+pr91802.f90	accepts invalid
+pr91942.f90	accepts invalid
+pr91960_2.f90	other line
+pr92629.f90	rejected
+pr92993.f90	accepts invalid
+pr93524.f90	broken
+pr93604.f90	accepts invalid
+pr93635.f90	accepts invalid
+pr93685_2.f90	accepts invalid
+pr93686_1.f90	accepts invalid
+pr93686_2.f90	accepts invalid
+pr93686_3.f90	accepts invalid
+pr94030_2.f90	accepts invalid
+pr95342.f90	accepts invalid
+pr95373_1.f90	accepts invalid
+pr95373_2.f90	accepts invalid
+pr95500.f90	rejected
+pr95584.f90	accepts invalid
+pr95587.f90	accepts invalid
+pr95611.f90	accepts invalid
+pr95612.f90	accepts invalid
+pr95614_1.f90	accepts invalid
+pr95614_2.f90	accepts invalid
+pr95708.f90	accepts invalid
+pr95709.f90	accepts invalid
+pr95879.f90	rejected
+pr95880.f90	accepts invalid
+pr96085.f90	accepts invalid
+pr96102.f90	other line
+pr96711.f90	wrong
+pr98076.f90	other output
+pr99368.f90	accepts invalid
+predict-3.f90	rejected
+present_1.f90	accepts invalid
+print_fmt_4.f	accepts invalid
+print_fmt_5.f90	other line
+private_type_1.f90	accepts invalid
+private_type_10.f90	accepts invalid
+private_type_12.f90	accepts invalid
+private_type_2.f90	accepts invalid
+private_type_4.f90	accepts invalid
+private_type_9.f90	accepts invalid
+proc_decl_11.f90	accepts invalid
+proc_decl_26.f90	accepts invalid
+proc_decl_29.f90	accepts invalid
+proc_decl_6.f90	accepts invalid
+proc_decl_7.f90	accepts invalid
+proc_decl_8.f90	accepts invalid
+proc_ptr_15.f90	accepts invalid
+proc_ptr_17.f90	accepts invalid
+proc_ptr_3.f90	rejected
+proc_ptr_40.f90	accepts invalid
+proc_ptr_44.f90	accepts invalid
+proc_ptr_47.f90	rejected
+proc_ptr_56.f90	accepts invalid
+proc_ptr_7.f90	broken
+proc_ptr_8.f90	wrong
+proc_ptr_comp_20.f90	other line
+proc_ptr_comp_22.f90	accepts invalid
+proc_ptr_comp_33.f90	accepts invalid
+proc_ptr_comp_35.f90	accepts invalid
+proc_ptr_comp_42.f90	other line
+proc_ptr_comp_43.f90	accepts invalid
+proc_ptr_comp_46.f90	accepts invalid
+proc_ptr_comp_48.f90	accepts invalid
+proc_ptr_comp_54.f90	rejected
+proc_ptr_comp_pass_7.f90	accepts invalid
+proc_ptr_result_1.f90	broken
+proc_ptr_result_2.f90	accepts invalid
+proc_ptr_result_8.f90	other line
+product_sum_bounds_1.f90	accepts invalid
+protected_4.f90	other line
+ptr-func-2.f90	accepts invalid
+ptr-func-3.f90	wrong
+ptr-func-4.f90	wrong
+ptr_func_assign_1.f08	wrong
+ptr_func_assign_2.f08	other line
+ptr_func_assign_3.f08	wrong
+public_private_module.f90	accepts invalid
+public_private_module_4.f90	broken
+pure_formal_2.f90	accepts invalid
+pure_formal_3.f90	accepts invalid
+pure_formal_proc_3.f90	accepts invalid
+pure_initializer_2.f90	accepts invalid
+pure_result.f90	accepts invalid
+random_3.f90	wrong
+random_5.f90	wrong
+random_6.f90	accepts invalid
+random_7.f90	wrong
+random_seed_1.f90	accepts invalid
+random_seed_2.f90	accepts invalid
+random_seed_4.f90	accepts invalid
+rank_1.f90	accepts invalid
+rank_2.f90	accepts invalid
+rank_3.f90	accepts invalid
+read_5.f90	wrong
+read_bad_advance.f90	wrong
+read_comma.f	wrong
+read_dir.f90	wrong
+read_eof_all.f90	wrong
+read_legacy_comma.f90	wrong
+real4-10-real8-10.f90	wrong
+real4-10-real8-16.f90	broken
+real4-10-real8-4.f90	broken
+real4-10.f90	wrong
+real4-16-real8-10.f90	broken
+real4-16-real8-16.f90	broken
+real4-16-real8-4.f90	broken
+real4-16.f90	broken
+real4-8-real8-10.f90	broken
+real4-8-real8-16.f90	broken
+real4-8-real8-4.f90	broken
+real4-8.f90	broken
+real8-10.f90	wrong
+real8-16.f90	broken
+real8-4.f90	broken
+real_const_3.f90	wrong
+realloc_on_assign_20.f90	accepts invalid
+realloc_on_assign_21.f90	accepts invalid
+realloc_on_assign_22.f90	accepts invalid
+record_marker_3.f90	wrong
+recursive_check_1.f	accepts invalid
+recursive_check_11.f90	wrong
+recursive_check_13.f90	wrong
+recursive_check_2.f90	other line
+recursive_check_3.f90	accepts invalid
+recursive_check_6.f03	other line
+recursive_check_7.f90	other output
+recursive_check_9.f90	wrong
+recursive_statement_functions.f90	accepts invalid
+redefined_intrinsic_assignment.f90	accepts invalid
+redefined_intrinsic_assignment_2.f90	accepts invalid
+reduce_1.f90	rejected
+reduce_3.f90	rejected
+reduce_4.f90	rejected
+repeat_1.f90	wrong
+repeat_4.f90	accepts invalid
+reshape_11.f90	accepts invalid
+reshape_5.f90	accepts invalid
+reshape_9.f90	accepts invalid
+reshape_order_1.f90	wrong
+reshape_order_3.f90	wrong
+reshape_shape_2.f90	accepts invalid
+reshape_source_size_1.f90	accepts invalid
+restricted_expression_2.f90	accepts invalid
+restricted_expression_3.f90	accepts invalid
+result_1.f90	other line
+result_2.f90	other line
+result_in_spec_3.f90	rejected
+round_3.f08	wrong
+save_1.f90	wrong
+save_4.f90	accepts invalid
+save_5.f90	wrong
+save_6.f90	wrong
+save_common.f90	accepts invalid
+save_result.f90	other line
+select_4.f90	other line
+select_7.f90	other line
+select_char_2.f90	rejected
+select_rank_6.f90	accepts invalid
+select_type_17.f03	accepts invalid
+select_type_18.f03	rejected
+select_type_20.f90	other line
+select_type_29.f03	other line
+select_type_30.f03	rejected
+select_type_38.f03	accepts invalid
+select_type_9.f03	accepts invalid
+selected_logical_kind_1.f90	wrong
+selected_logical_kind_2.f90	accepts invalid
+selected_logical_kind_3.f90	wrong
+selected_real_kind_2.f90	broken
+selected_real_kind_3.f90	accepts invalid
+sequence_types_1.f90	broken
+shape_2.f90	wrong
+short_circuiting_2.f90	wrong
+short_circuiting_3.f90	wrong
+size_dim_2.f90	accepts invalid
+size_kind_3.f90	accepts invalid
+sizeof_2.f90	accepts invalid
+sizeof_4.f90	wrong
+sizeof_6.f90	wrong
+sizeof_proc.f90	accepts invalid
+spec_expr_1.f90	accepts invalid
+spec_expr_6.f90	accepts invalid
+specifics_1.f90	rejected
+specifics_2.f90	rejected
+spellcheck-operator.f90	other line
+spread_bounds_1.f90	wrong
+spread_size_limit_2.f90	accepts invalid
+stat_3.f90	accepts invalid
+statement_function_3.f	accepts invalid
+statement_function_4.f90	other line
+static_linking_1.f	broken
+stfunc_2.f90	accepts invalid
+stfunc_3.f90	accepts invalid
+stfunc_5.f90	accepts invalid
+stfunc_7.f90	accepts invalid
+stfunc_8.f90	accepts invalid
+stmt_func_1.f90	other line
+stop_3.f90	rejected
+storage_size_6.f90	accepts invalid
+streamio_13.f90	wrong
+streamio_15.f90	wrong
+streamio_17.f90	wrong
+string_1.f90	accepts invalid
+string_1_lp64.f90	other line
+string_2.f90	accepts invalid
+string_3.f90	accepts invalid
+string_3_lp64.f90	accepts invalid
+string_4.f90	rejected
+structure_constructor_3.f03	accepts invalid
+structure_constructor_4.f03	accepts invalid
+structure_constructor_9.f90	accepts invalid
+submodule_13.f08	accepts invalid
+submodule_16.f08	accepts invalid
+submodule_19.f08	accepts invalid
+submodule_20.f08	other line
+submodule_21.f08	accepts invalid
+submodule_33.f08	accepts invalid
+submodule_35.f90	broken
+submodule_35_aux.f90	accepts invalid
+submodule_8.f08	broken
+submodule_9.f08	accepts invalid
+submodule_host_assoc_1_aux.f90	broken
+submodule_private_host_aux.f90	broken
+subroutine_as_type.f90	accepts invalid
+substr_10.f90	accepts invalid
+substr_8.f90	wrong
+system_clock_2.f90	accepts invalid
+system_clock_3.f08	wrong
+system_clock_4.f90	accepts invalid
+team_change_1.f90	wrong
+team_change_3.f90	broken
+team_end_2.f90	other line
+team_end_3.f90	broken
+team_get_1.f90	rejected
+team_number_1.f90	wrong
+temporary_3.f90	wrong
+test_common_binding_labels.f03	accepts invalid
+test_common_binding_labels_2_main.f03	broken
+test_common_binding_labels_3_main.f03	broken
+transfer_array_intrinsic_5.f90	other line
+transfer_check_6.f90	accepts invalid
+transfer_class_2.f90	rejected
+transfer_simplify_1.f90	rejected
+transfer_simplify_12.f90	wrong
+transfer_simplify_15.f90	accepts invalid
+transfer_simplify_17.f90	rejected
+transpose_2.f90	wrong
+trim_optimize_4.f90	wrong
+typebound_generic_11.f90	accepts invalid
+typebound_generic_12.f03	accepts invalid
+typebound_generic_13.f03	accepts invalid
+typebound_operator_14.f90	accepts invalid
+typebound_operator_16.f03	accepts invalid
+typebound_operator_2.f03	other line
+typebound_override_2.f90	accepts invalid
+typebound_proc_22.f90	accepts invalid
+typebound_proc_23.f90	wrong
+typebound_proc_7.f03	accepts invalid
+typed_subroutine_1.f90	other line
+uncommon_block_data_1.f90	accepts invalid
+unexpected_eof.f	broken
+unexpected_eof_4.f90	other line
+unf_io_convert_4.f90	rejected
+unf_read_corrupted_1.f90	wrong
+unf_short_record_1.f90	wrong
+unformatted_subrecord_1.f90	wrong
+unlimited_polymorphic_1.f03	wrong
+unlimited_polymorphic_14.f90	wrong
+unlimited_polymorphic_31.f03	other output
+unpack_bounds_1.f90	wrong
+unpack_bounds_2.f90	wrong
+unpack_bounds_3.f90	wrong
+unpack_field_1.f90	accepts invalid
+unpack_vector_1.f90	accepts invalid
+unsigned_37.f90	accepts invalid
+unsigned_41.f90	accepts invalid
+unsigned_44.f90	wrong
+use_15.f90	accepts invalid
+use_28.f90	accepts invalid
+use_5.f90	wrong
+use_rename_11.f90	broken
+use_rename_8.f90	accepts invalid
+used_before_typed_4.f90	accepts invalid
+used_dummy_types_3.f90	accepts invalid
+used_types_26.f90	accepts invalid
+value_4.f90	broken
+value_5.f90	accepts invalid
+vax_structure_1.f90	rejected
+vector_subscript_3.f90	other output
+vector_subscript_7.f90	accepts invalid
+volatile14.f90	accepts invalid
+volatile8.f90	accepts invalid
+warn_conversion.f90	accepts invalid
+warnings_are_errors_1.f90	rejected
+weak-3.f90	accepts invalid
+where_operator_assign_1.f90	rejected
+where_operator_assign_2.f90	rejected
+where_operator_assign_3.f90	rejected
+whole_file_1.f90	accepts invalid
+whole_file_16.f90	accepts invalid
+whole_file_17.f90	accepts invalid
+whole_file_18.f90	accepts invalid
+whole_file_24.f90	rejected
+whole_file_27.f90	rejected
+whole_file_29.f90	rejected
+whole_file_3.f90	other line
+whole_file_32.f90	rejected
+whole_file_34.f90	accepts invalid
+whole_file_4.f90	rejected
+whole_file_7.f90	accepts invalid
+widechar_IO_4.f90	wrong
+winapi.f90	broken
+write_check.f90	wrong
+write_check2.f90	accepts invalid
+write_check3.f90	wrong
+write_check4.f90	accepts invalid
+write_check5.f90	accepts invalid
+x_slash_1.f	wrong
+zero_sized_10.f90	accepts invalid
+zero_sized_12.f90	rejected
+zero_sized_13.f90	accepts invalid
+zero_stride_1.f90	accepts invalid

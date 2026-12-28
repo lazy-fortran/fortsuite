@@ -1,0 +1,48 @@
+# fortsuite
+
+Runs the test suites of other Fortran compilers, and well-known projects, with [ffc](https://github.com/lazy-fortran/ffc). The verdicts of gfortran decide what is right.
+
+| Suite | Programs | Source |
+|---|---|---|
+| `gcc` | 8,636 | `gfortran.dg` of GCC |
+| `libgomp` | 594 | `libgomp.fortran` of GCC |
+| `lfortran` | 8,450 | `integration_tests` of LFortran |
+| `fortfront` | 1,840 | collection of [FortFront](https://github.com/lazy-fortran/fortfront) |
+| projects | 23 | LAPACK, stdlib, fpm and others, in [projects.txt](projects.txt) |
+
+## Use
+
+ffc, built with `make command`, and FortFront stand beside this folder. The tests run with [fo](https://github.com/lazy-fortran/fo).
+
+| Command | Runs |
+|---|---|
+| `make fetch` | downloads the sources |
+| `make quick T=60` | for 60 s, by turns what failed last and random others |
+| `make open` | only what failed last, 1 minute |
+| `make all` | everything that has not passed with this ffc, 7 minutes on 32 cores |
+| `make projects` | builds and tests the projects, up to 5 minutes |
+| `make results` | prints the table and writes `results/` |
+| `make groups` | counts the reasons for what is not right |
+
+`SUITE=gcc` chooses one suite, `FFC=FOLDER` another ffc. A program runs alone with `fo test test_gcc::abstract_type_1.f90`.
+
+A pass holds until ffc changes. After each run fo names the programs that fail now but passed before.
+
+## Verdicts
+
+| Verdict | Meaning |
+|---|---|
+| right | same output and status as with gfortran. For an invalid program: rejected at a line where gfortran reports an error |
+| other output, wrong | the output or the status differs |
+| rejected, broken | a valid program is not translated, with a message that names the line or without one |
+| accepts invalid | ffc translates a program that gfortran rejects |
+| other line | an invalid program is rejected, but at a line where gfortran sees nothing wrong |
+| no judge | gfortran itself crashes |
+
+Programs that LFortran does not test with gfortran are right if they end without an error. A program that has to stop with an error, such as one with `dg-shouldfail`, is right if it does.
+
+[exceptions.txt](exceptions.txt) lists programs with which ffc shall not do what the suite expects, each with the reason. Such a case fails as soon as its entry is no longer needed. Everything else that is not right is a defect of ffc and stands in [results](results).
+
+## Licences
+
+This repository is under the [MIT licence](LICENSE) and contains no program of the suites and projects, only their names and verdicts. [sources.txt](sources.txt) has the address, commit and licence of each source. `make fetch` downloads exactly this commit and stops if its licence file is missing. SNAP and fortran_mpi, which LFortran also tests, are left out because they state no licence.

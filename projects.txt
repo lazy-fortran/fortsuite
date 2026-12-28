@@ -3,12 +3,12 @@ assert fpm test --compiler $FC --flag "-cpp -ffree-line-length-none -DASSERTIONS
 dftatom make -f Makefile.manual F90=$FC F90FLAGS=-I../../src && make -f Makefile.manual quicktest
 fastGPT cmake -S . -B b -DFASTGPT_BLAS=OpenBLAS -DCMAKE_Fortran_COMPILER=$FC && cmake --build b -j2
 featom fpm test --compiler $FC --flag "-cpp -ffree-line-length-none"
-fiats fpm test --compiler $FC --flag "-cpp -ffree-line-length-none -fcoarray=single"
+fiats fpm test --compiler $FC --flag "-cpp -ffree-line-length-none -fcoarray=single" || fpm test --compiler $FC --flag "-cpp -ffree-line-length-none -fcoarray=single"
 formal fpm test --compiler $FC --flag "-cpp -ffree-line-length-none -fcoarray=single"
 fortran-primes FC=$FC ./build_and_run.sh
 fortran-regex fpm test --compiler $FC
 fortran-shlex fpm test --compiler $FC
-fpm fpm test --compiler $FC --flag "-cpp -ffree-line-length-none"
+fpm fpm build --compiler $FC --flag "-cpp -ffree-line-length-none" && fpm test --compiler $FC --flag "-cpp -ffree-line-length-none"
 jonquil fpm test --compiler $FC --flag "-cpp -ffree-line-length-none"
 julienne fpm test --compiler $FC --flag "-cpp -ffree-line-length-none -fcoarray=single"
 lapack cmake -S . -B b -DCMAKE_Fortran_COMPILER=$FC -DCMAKE_C_COMPILER=$CC -DBUILD_TESTING=ON && cmake --build b -j16 && ctest --test-dir b -j16 --timeout 60

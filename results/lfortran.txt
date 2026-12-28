@@ -20,8 +20,6 @@ include_05	broken
 include_06	broken
 include_07	broken
 include_08	broken
-value_attribute_02	wrong
-value_attribute_03	wrong
 value_attribute_07	wrong
 conditional_expr_07	rejected
 conditional_arg_01	rejected
@@ -32,7 +30,6 @@ string_section_zero_len_02	wrong
 string_trim_assign_01	wrong
 function_result_preparation_06	wrong
 data_02	wrong
-data_component_01	rejected
 minmax_03	wrong
 minmax_04	wrong
 implied_do_real_bound_01	rejected
@@ -58,8 +55,6 @@ select_rank_52	broken
 select_rank_55	broken
 select_rank_56	wrong
 pointer_section_07	wrong
-pointer_function_result_05	wrong
-pointer_function_result_06	wrong
 arrays_constructor_01	other output
 arrays_12	other output
 gpu_erfc_scaled_01	other output
@@ -68,26 +63,11 @@ intrinsic_reduce_01	rejected
 intrinsic_reduce_derived_type_01	rejected
 intrinsic_reduce_02	rejected
 reserved_03	rejected
-namelist_51	wrong
-namelist_53	wrong
-namelist_56	wrong
-namelist_60	wrong
-namelist_stride_01	wrong
-read_list_directed_array_error_01	wrong
-read_list_directed_null_01	wrong
-read_list_directed_complex_array_unit_01	wrong
-read_list_directed_string_error_01	wrong
 real16_parameter_matmul_01	other output
 complex16_param_fold_02	other output
 complex16_tanh_overflow_01	wrong
-format_79	wrong
-format_82	wrong
-format_83	wrong
-format_111	wrong
 format_leading_zero	wrong
-format_decimal_comma_01	wrong
 submodule_01	rejected
-c_sizeof_07	wrong
 submodule_52	wrong
 submodule_64a	broken
 submodule_68a	broken
@@ -113,7 +93,6 @@ intrinsics_117	other output
 intrinsics_125	other output
 intrinsics_126	other output
 intrinsics_151	wrong
-intrinsics_152	wrong
 intrinsics_153	other output
 intrinsics_166	wrong
 intrinsics_168	wrong
@@ -139,24 +118,22 @@ intrinsics_264	other output
 intrinsics_265	other output
 intrinsics_266	other output
 intrinsics_295	other output
-intrinsics_309	other output
 intrinsics_319	other output
 intrinsics_338	other output
 intrinsics_352	other output
 intrinsics_353	other output
 intrinsics_358	other output
 intrinsics_361	rejected
+intrinsics_362	other output
 intrinsics_389	other output
 intrinsics_loc_01	broken
 intrinsics_400	other output
-intrinsics_421	wrong
 intrinsics_430	wrong
 intrinsics_437	other output
 intrinsics_463	other output
 intrinsics_484	other output
 intrinsics_491	other output
 intrinsics_507	rejected
-intrinsics_515	wrong
 intrinsics_520	rejected
 trig_degree_reduction_01	wrong
 trig_halfrev_reduction_01	wrong
@@ -167,7 +144,6 @@ real16_intrinsics_rounding_02	wrong
 real16_intrinsics_rounding_03	wrong
 bessel_array_01	rejected
 intrinsics_atan_01	rejected
-intrinsics_atan_03	wrong
 intrinsics_tokenize_01	rejected
 storage_size_04	rejected
 same_type_as_kind_01	wrong
@@ -253,7 +229,6 @@ implicit_interface_83	rejected
 implicit_interface_117	rejected
 implicit_interface_118	rejected
 implicit_interface_120	rejected
-implicit_interface_127	wrong
 implicit_interface_128	wrong
 implicit_interface_129	wrong
 implicit_interface_131	rejected
@@ -321,34 +296,17 @@ callback_07	broken
 callback_09	wrong
 recursion_08	rejected
 host_assoc_06	rejected
-host_assoc_17	wrong
 host_assoc_18	wrong
 file_19	other output
-file_27	wrong
-file_38	other output
-file_45	wrong
-file_54	wrong
+file_45	other output
 file_69	other output
-file_76	wrong
-file_76_fail	wrong
-file_78	wrong
-file_open_10	wrong
-file_open_17	wrong
 file_stream_read_ahead_02	wrong
 inquire_02	wrong
 inquire_11	wrong
-inquire_14	wrong
 inquire_named_pipe_01	wrong
 inquire_20	wrong
-inquire_21	wrong
-inquire_26	wrong
-inquire_recl_01	wrong
-inquire_pad_preconnected_01	wrong
-backspace_iomsg_01	wrong
-backspace_unformatted_01	wrong
 test_endfile_02	wrong
 test_endfile_03	wrong
-iomsg_component_01	wrong
 class_88	rejected
 class_127	broken
 class_168	rejected
@@ -366,23 +324,15 @@ test_ieee_support_02	wrong
 test_ieee_selected_real_kind_01	rejected
 cpu_time_01	other output
 system_clock_01	other output
-system_clock_02	wrong
 system_clock_04	other output
 system_clock_05	wrong
-system_clock_06	wrong
 cmd_01	other output
 cmd_02	other output
-getcwd_01	wrong
-read_comma_field_01	wrong
-read_comma_field_02	wrong
-associate_component_array_01	wrong
-getcwd_02	wrong
+cmd_03	other output
+getcwd_01	other output
+getcwd_02	other output
 getpid_02	other output
 getpid_03	broken
-rewind_01	wrong
-rewind_03	wrong
-flush_05	wrong
-flush_06	wrong
 assign_to3	other output
 template_04	rejected
 template_07	rejected
@@ -400,8 +350,6 @@ template_struct_ctor_import_01	broken
 template_local_type_02	broken
 template_operator_mod_01	broken
 template_operator_mod_02	broken
-implied_do_loops26	wrong
-implied_do_loops57	wrong
 external_dummy_interface_01	rejected
 mangle_underscore_external_06	broken
 external_39	rejected
@@ -414,26 +362,8 @@ string_arg_hidden_length_03	wrong
 finalization_11	other output
 finalization_59	other output
 read_02	other output
-read_39	wrong
-read_64	wrong
-read_109	wrong
-read_142	wrong
-read_140	wrong
-read_vector_subscript_01	wrong
 read_implied_do_bounds_02	wrong
-read_component_of_array_01	wrong
-read_error_01	wrong
-read_error_record_01	wrong
-read_nonadvance_size_01	wrong
-read_nonadvance_eor_04	wrong
-read_pad_no_group_01	wrong
-read_crlf_01	wrong
-read_real_hex_01	wrong
-read_unformatted_record_01	wrong
 read_formatted_array_loop_01	wrong
-write_direct_record_01	wrong
-write_11	other output
-write_internal_iostat_02	wrong
 dtio_write_14	wrong
 dtio_read_05	wrong
 do_loop_14	wrong
@@ -449,8 +379,8 @@ statement_08	rejected
 data_implied_do_21	rejected
 data_implied_do_17	rejected
 data_large_saved_01	broken
-data_large_module_02	wrong
-save_41	wrong
+data_large_module_02	broken
+save_41	other output
 save_43	other output
 save_58	wrong
 entry_05	rejected
@@ -476,7 +406,6 @@ optional_string_arg_01	wrong
 mangle_underscore_11	broken
 matmul_01	other output
 matmul_02	other output
-matmul_18	wrong
 array_size_assumed_size_01	wrong
 array_size_kind_01	wrong
 legacy_array_sections_11	broken
@@ -488,7 +417,6 @@ transfer_02	rejected
 transfer_source_rank_01	wrong
 transfer_51	rejected
 transfer_53	rejected
-present_07	wrong
 pointer_intent_in_02	wrong
 sequence_assoc_07	wrong
 allocatable_polymorphic_mold_02	wrong
@@ -567,8 +495,6 @@ openmp_fixed_form_02	wrong
 openmp_forall_01	rejected
 openmp_private_class_pointer_01	wrong
 nullify_07	wrong
-contig_stmt_02	wrong
-contiguous_dummy_01	wrong
 compiler_version_01	other output
 compiler_version_02	other output
 compiler_version_03	rejected
@@ -592,11 +518,7 @@ elemental_optional_array_03	wrong
 separate_compilation_09	wrong
 separate_compilation_25	rejected
 separate_compilation_35	other output
-read_real_field_01	wrong
-formatted_read_08	wrong
-formatted_read_pipe_01	wrong
 formatted_read_10	wrong
-formatted_read_11	wrong
 list_test_01	rejected
 list_of_lists_test	rejected
 set_test_01	rejected
@@ -628,11 +550,6 @@ test_str	rejected
 test_ord	rejected
 test_rep	rejected
 test_rep_02	rejected
-write_after_read_01	wrong
-write_after_read_02	wrong
-write_unformatted_mixed_01	wrong
-write_implied_do_6	wrong
-read_implied_do_5	wrong
 infer_walrus_loop_01	rejected
 infer_walrus_loop_02	rejected
 infer_walrus_01	rejected
@@ -652,30 +569,19 @@ infer_walrus_shadow_03	rejected
 assumed_type_02	wrong
 allocatable_oob_01	wrong
 date_and_time_02	wrong
-read_direct_record_end_01	wrong
 gpu_metal_693	rejected
 gpu_metal_573	rejected
-real128_arith_05	other output
+gpu_metal_685	wrong
 real128_intrinsic_math_01	wrong
 real128_intrinsic_math_03	rejected
-real80_literal_01	wrong
 complex10_intrinsic_math_02	wrong
-real10_modulo_scalar_fold_01	other output
-real10_integer_power_scalar_fold_01	other output
-real10_int_modulo_cmplx_fold_01	other output
-real10_out_of_range_degrees_powi_fold_01	wrong
 real10_ieee_support_01	wrong
-allocatable_function_result_01	wrong
 derived_type_constructor_scope_01	wrong
 preprocessor_define_equals	broken
 display_data_01	broken
 access_stmt_02	rejected
 optional_26	rejected
-associate_73	wrong
 associate_74	rejected
-intrinsics_fp_subnormal_01	wrong
-intrinsics_spacing_nearest_01	wrong
-select_type_ptr_func_arg_01	wrong
 allocate_source_poly_to_mono_01	no judge
 integer8_smallest_01	rejected
 integer_kind_16_01	rejected

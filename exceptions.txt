@@ -29,3 +29,5 @@ lfortran/tuple_test_nested_ internal types and functions _lfortran_... of LFortr
 lfortran/union_test_01 internal types and functions _lfortran_... of LFortran, which are no Fortran
 lfortran/union_test_02 internal types and functions _lfortran_... of LFortran, which are no Fortran
 lfortran/union_test_03 internal types and functions _lfortran_... of LFortran, which are no Fortran
+lfortran/cmd_03 prints the name of its folder, which is new for each run
+fortfront/procedures/arrays_with_value_are_copies gfortran rejects arrays with VALUE, which Fortran 2008 allows

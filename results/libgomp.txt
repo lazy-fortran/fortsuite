@@ -51,7 +51,6 @@ character2.f90	wrong
 class-firstprivate-1.f90	wrong
 class-firstprivate-2.f90	wrong
 class-firstprivate-3.f90	wrong
-close_errors_1.f90	wrong
 combined-directive-splitting-1.f90	wrong
 condinc1.f	wrong
 condinc2.f	wrong
@@ -72,7 +71,6 @@ dispatch-1.f90	wrong
 dispatch-2.f90	rejected
 dispatch-3.f90	wrong
 display-affinity-1.f90	rejected
-dummy-procs-1.f90	wrong
 error-1.f90	wrong
 examples-4/declare_target-1.f90	broken
 examples-4/declare_target-2.f90	broken

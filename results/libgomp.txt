@@ -19,6 +19,7 @@ allocate-8a.f90	wrong
 allocate-static.f90	rejected
 allocators-1.f90	wrong
 allocators-2.f90	wrong
+appendix-a/a.28.3.f90	other output
 appendix-a/a.28.4.f90	other output
 async_io_1.f90	wrong
 async_io_2.f90	wrong

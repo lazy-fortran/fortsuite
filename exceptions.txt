@@ -19,6 +19,7 @@ gcc/fmt_error_10.f takes a descriptor e6 without digits as 1.E+00
 gcc/fmt_error_9.f expects the mistake in the format, and ffc reports the end of the empty input first
 gcc/fmt_g0_6.f08 finds the form of G by rounded decimal numbers, and ffc by the exact value
 gcc/fmt_zero_width.f90 gfortran leaves out the optional zero only for E0.10E3
+gcc/inline_matmul_1.f90 assigns an array of shape (3,4) to one of shape (4,4), which Fortran forbids
 gcc/io_real_boz2.f90 stops when it runs because Fortran 2003 had no Z for reals, which later standards allow
 gcc/io_real_boz_4.f90 stops when it runs because Fortran 2003 had no Z for reals, which later standards allow
 gcc/io_real_boz_5.f90 stops when it runs because Fortran 2008 has no Z for texts
@@ -134,3 +135,4 @@ lfortran/tuple_test_nested_ internal types and functions _lfortran_... of LFortr
 lfortran/union_test_01 internal types and functions _lfortran_... of LFortran, which are no Fortran
 lfortran/union_test_02 internal types and functions _lfortran_... of LFortran, which are no Fortran
 lfortran/union_test_03 internal types and functions _lfortran_... of LFortran, which are no Fortran
+lfortran/value_attribute_07 allocates an array and components of its elements in one statement, which Fortran forbids. gfortran rejects it too

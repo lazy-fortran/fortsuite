@@ -17,14 +17,17 @@ contains
         type(string_list_t) :: lines
         character(len=:), allocatable :: text, name
         integer :: i, at
+        logical :: lists
+        lists = variable('FO_TEST_LIST', '') == '1'
         name = variable('FO_TEST_CASE', '')
+        if (name == '' .and. .not. lists) call fail('no project named, use make projects')
         call read_file('projects.txt', text)
         lines = split(text, LINE_END)
         do i = 1, lines%n
             associate (line => lines%items(i)%s)
                 if (len_trim(line) == 0 .or. starts_with(line, '#')) cycle
                 at = index(line, ' ')
-                if (name == '') then
+                if (lists) then
                     print '(2a)', 'fo-case ', line(:at - 1)
                 else if (name == line(:at - 1)) then
                     call build(name, line(at + 1:))
@@ -32,7 +35,7 @@ contains
                 end if
             end associate
         end do
-        if (name /= '') call fail('projects.txt has no ' // name)
+        if (.not. lists) call fail('projects.txt has no ' // name)
     end subroutine test_projects
 
     subroutine build(name, commands)

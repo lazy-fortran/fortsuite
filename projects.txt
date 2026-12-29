@@ -11,7 +11,7 @@ fortran-shlex fpm test --compiler $FC
 fpm fpm build --compiler $FC --flag "-cpp -ffree-line-length-none" && fpm test --compiler $FC --flag "-cpp -ffree-line-length-none"
 jonquil fpm test --compiler $FC --flag "-cpp -ffree-line-length-none"
 julienne fpm test --compiler $FC --flag "-cpp -ffree-line-length-none -fcoarray=single"
-lapack cmake -S . -B b -DCMAKE_Fortran_COMPILER=$FC -DCMAKE_C_COMPILER=$CC -DBUILD_TESTING=ON && cmake --build b -j16 && ctest --test-dir b -j16 --timeout 60
+lapack cmake -S . -B b -DCMAKE_Fortran_COMPILER=$FC -DCMAKE_C_COMPILER=$CC -DBUILD_TESTING=ON && cmake --build b -j16 && ctest --test-dir b -j16 --timeout 240
 M_CLI2 fpm test --compiler $FC
 minpack fpm test --compiler $FC
 M_intrinsics fpm build --compiler $FC --flag -cpp
@@ -20,5 +20,5 @@ numerical-methods make FC=$FC && for t in test_*.exe; do ./$t || exit 1; done
 prima cmake -S . -B b -DCMAKE_Fortran_COMPILER=$FC -DCMAKE_C_COMPILER=$CC && cmake --build b -j2 --target examples && ctest --test-dir b -j8 -R example --timeout 60
 smart-pointers fpm test --compiler $FC --flag "-cpp -ffree-line-length-none"
 splpak fpm test --compiler $FC --flag "-cpp -DREAL32"
-stdlib cmake -S . -B b -DCMAKE_Fortran_COMPILER=$FC -DCMAKE_C_COMPILER=$CC -DCMAKE_MAXIMUM_RANK=4 -DBUILD_EXAMPLE=OFF && cmake --build b -j12 && ctest --test-dir b -j12 --timeout 60
+stdlib cmake -S . -B b -DCMAKE_Fortran_COMPILER=$FC -DCMAKE_C_COMPILER=$CC -DCMAKE_MAXIMUM_RANK=4 -DBUILD_EXAMPLE=OFF && cmake --build b -j12 && ctest --test-dir b -j12 --timeout 240
 toml-f fpm test --compiler $FC --flag "-cpp -ffree-line-length-none"

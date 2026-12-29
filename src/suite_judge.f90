@@ -86,7 +86,7 @@ contains
         call ask_gfortran(this, expected)
         folder = work // '/ffc'
         call make_folder(folder)
-        command = absolute(variable('FFC', '../ffc/build/ffc/bin')) // '/gfortran' // joined(this%options) // language_of(this)
+        command = absolute(variable('FFC', '../ffc/build/ffc/bin')) // '/gfortran -w' // joined(this%options) // language_of(this)
         done = run(command // merge(' -o a', ' -c  ', this%is_run) // files_of(this, folder, expected%is_reversed), folder=folder, &
             seconds=SECONDS)
         if (done%status /= 0) then

@@ -5,6 +5,7 @@ hollerith_02	wrong
 fixed_form_function_name_01	rejected
 fixed_form_named_construct_01	rejected
 include_01	broken
+value_attribute_07	rejected
 conditional_expr_07	rejected
 conditional_arg_01	rejected
 conditional_arg_02	rejected
@@ -27,8 +28,7 @@ arrays_12	other output
 reserved_03	rejected
 complex16_tanh_overflow_01	wrong
 format_leading_zero	wrong
-submodule_70	broken
-submodule_71a	broken
+submodule_70	wrong
 procedure_pointer_25	rejected
 intrinsics_151	wrong
 intrinsics_166	wrong
@@ -81,7 +81,7 @@ implicit_interface_129	wrong
 implicit_interface_131	rejected
 implicit_typing_34	rejected
 entry_result_type_01	rejected
-generic_interface_dummy_procedure_08	wrong
+generic_interface_dummy_procedure_08	rejected
 generic_interface_distinguishable_02	rejected
 pdt_15	no judge
 derived_types_270	rejected
@@ -91,7 +91,6 @@ derived_types_private_component_02	rejected
 defined_assignment_11	wrong
 defined_assignment_12	rejected
 defined_assignment_14	rejected
-generic_pass_01	rejected
 program_07	rejected
 allocate_83	wrong
 associate_58	accepts invalid
@@ -141,20 +140,20 @@ external_43	rejected
 external_45	rejected
 finalization_11	other output
 finalization_59	other output
-read_formatted_array_loop_01	wrong
 dtio_write_14	wrong
 procedure_56	broken
 statement_08	rejected
 data_implied_do_21	rejected
 data_implied_do_17	rejected
-data_large_saved_01	broken
-data_large_module_02	broken
+data_large_saved_01	wrong
+data_large_module_02	wrong
 save_41	other output
 entry_statement_function_01	rejected
 entry_result_storage_02	rejected
 character_11	accepts invalid
 implicit_argument_casting_storage_01	wrong
 cpp_pre_181	broken
+matmul_01	other output
 matmul_02	other output
 legacy_array_sections_11	broken
 legacy_array_sections_18	rejected
@@ -165,7 +164,7 @@ allocatable_polymorphic_mold_06	wrong
 allocatable_polymorphic_assign_10	rejected
 openmp_18	other output
 openmp_50	other output
-openmp_51	other output
+openmp_55	other output
 openmp_56	other output
 openmp_64	other output
 openmp_68	other output
@@ -238,10 +237,9 @@ complex10_intrinsic_math_02	wrong
 real10_ieee_support_01	wrong
 preprocessor_define_equals	broken
 display_data_01	broken
-associate_74	rejected
 allocate_source_poly_to_mono_01	no judge
 integer_kind_16_01	rejected
-monolithic_static_lib_01	accepts invalid
+monolithic_static_lib_01	broken
 opt_level_03	other output
 directive_ignore_tkr_01	wrong
-directive_ignore_tkr_02	broken
+directive_ignore_tkr_02	rejected

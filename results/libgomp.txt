@@ -19,7 +19,6 @@ allocate-8a.f90	wrong
 allocate-static.f90	rejected
 allocators-1.f90	wrong
 allocators-2.f90	wrong
-appendix-a/a.28.3.f90	other output
 appendix-a/a.28.4.f90	other output
 async_io_1.f90	wrong
 async_io_2.f90	wrong
@@ -27,10 +26,6 @@ async_io_3.f90	wrong
 async_io_9.f90	wrong
 crayptr1.f90	wrong
 crayptr3.f90	wrong
-declare-simd-3.f90	broken
-declare-target-2.f90	broken
-declare-variant-2-aux.f90	broken
-declare-variant-mod-1-use.f90	broken
 defaultmap-8.f90	wrong
 dep-uses-allocators.f90	accepts invalid
 device_uid.f90	rejected
@@ -44,17 +39,12 @@ examples-4/declare_target-1.f90	broken
 examples-4/declare_target-2.f90	broken
 fortran-torture_execute_math.f90	broken
 icv-8.f90	rejected
-interop-hip-amd-full.F90	broken
-interop-hip-amd-no-module.F90	rejected
-interop-hip-nvidia-full.F90	broken
-interop-hip-nvidia-no-module.F90	rejected
 interop-routines-1.F90	rejected
 interop-routines-2.F90	rejected
 interop-routines-3.F	rejected
 interop-routines-4.F	rejected
 interop-routines-5.F	rejected
 interop-routines-6.F	rejected
-interop-routines-7.F90	rejected
 metadirective-1.f90	rejected
 metadirective-2.f90	rejected
 metadirective-3.f90	rejected
@@ -72,21 +62,16 @@ omp_target_memset-2.f90	wrong
 omp_target_memset.f90	wrong
 pr113436-1.f90	wrong
 pr113436-2.f90	wrong
-pr88463-1.f90	broken
 pr90030.f90	broken
-requires-1-aux.f90	broken
 rwlock_1.f90	wrong
 scan-1.f90	rejected
 scan-2.f90	rejected
 simd7.f90	rejected
 tabs2.f	wrong
-taskloop-4-a.f90	broken
 taskloop-4.f90	wrong
-taskloop-5-a.f90	broken
 taskloop4.f90	wrong
 udr4.f90	rejected
 udr7.f90	rejected
-unit-cache-1.f90	wrong
 uses_allocators-7.f90	other line
 uses_allocators_2.f90	accepts invalid
 vla7.f90	rejected

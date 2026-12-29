@@ -274,11 +274,11 @@ contains
             read (text(:index(text, LINE_END) - 1), *) answer%is_translated, order, answer%status
             answer%is_reversed = order == 1
             answer%text = text(index(text, LINE_END) + 1:)
-            return
+            if (answer%is_translated .or. .not. answer%is_reversed) return
         end if
         folder = work // '/gfortran'
         call make_folder(folder)
-        do attempt = 0, 1
+        do attempt = 0, 2                                    ! the mistakes are those in the first order
             answer%is_reversed = attempt == 1
             done = run('gfortran' // options // merge(' -o a', ' -c  ', this%is_run) // &
                 files_of(this, folder, answer%is_reversed), folder=folder, seconds=50)

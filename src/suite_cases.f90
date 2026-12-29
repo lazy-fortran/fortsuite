@@ -86,14 +86,34 @@ contains
             do i = 1, files%n
                 name = files%items(i)%s
                 if (.not. is_fortran(name)) cycle
+                call read_file(folder // '/' // name, text)
+                if (.not. is_for_this_machine(text)) cycle
                 if (suite == 'gcc') then             ! with several files for the linker's optimiser
-                    call read_file(folder // '/' // name, text)
-                    if (contains_str(text, 'dg-lto-do') .and. .not. contains_str(text, 'dg-do')) cycle
+                    if (starts_with(name, 'lto/') .and. .not. contains_str(text, 'dg-do ')) cycle
                 end if
                 call names%push(name)
             end do
         end select
     end subroutine list_cases
+
+    logical function is_for_this_machine(text)
+        !! Files for other systems, for the preprocessor and those that belong to another case say so in the line of `dg-do`.
+        character(*), intent(in) :: text
+        character(*), parameter :: OTHERS(*) = [character(len=20) :: 'dg-do preprocess', 'target skip-all', '{ ! *-*-* }', &
+            '{ lp64 && { ! lp64 }', '&& ia32 }', 'target powerpc*-*-* }', 'target { powerpc', 'target { aarch64', &
+            'target aarch64', 'target s390', '{  *-*-mingw* }', 'target *-*-cygwin*', '{ offload_device_', &
+            'target { offload_device }', 'offload_target_nvptx', 'offload_target_any']
+        integer :: first, last, i
+        is_for_this_machine = .not. contains_str(text, 'dg-skip-if "" { *-*-* } }')
+        first = index(text, 'dg-do ')
+        if (first == 0) return
+        last = first + index(text(first:), LINE_END) - 1
+        if (last < first) last = len(text)
+        do i = 1, size(OTHERS)
+            if (contains_str(text(first:last), trim(OTHERS(i))) .and. .not. contains_str(text(first:last), '{ ! offload')) &
+                is_for_this_machine = .false.
+        end do
+    end function is_for_this_machine
 
     subroutine read_case(suite, name, this)
         character(*), intent(in) :: suite, name

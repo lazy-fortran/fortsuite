@@ -1,16 +1,9 @@
 pause_01	rejected
 ilp64_assign_01	rejected
 fixed_form_format_01	wrong
-fixed_form_line_length_01	rejected
-fixed_form_line_length_02	wrong
-hollerith_01	wrong
 hollerith_02	wrong
-fixed_form_function_byte_01	rejected
 fixed_form_function_name_01	rejected
-fixed_form_function_name_04	rejected
-fixed_form_attr_stmt_01	rejected
 fixed_form_named_construct_01	rejected
-fixed_form_named_construct_02	rejected
 include_01	broken
 conditional_expr_07	rejected
 conditional_arg_01	rejected
@@ -26,7 +19,6 @@ assumed_length_return_02	rejected
 functions_52	rejected
 array_08_transfer	other output
 block_data_06	rejected
-byte_type_02	rejected
 character_reshape_05	rejected
 character_reshape_06	rejected
 arrays_126	rejected
@@ -35,17 +27,9 @@ arrays_12	other output
 reserved_03	rejected
 complex16_tanh_overflow_01	wrong
 format_leading_zero	wrong
-submodule_64a	broken
-submodule_68a	broken
 submodule_70	broken
 submodule_71a	broken
 procedure_pointer_25	rejected
-procedure_pointer_29	rejected
-procedure_pointer_30	rejected
-procedure_pointer_33	rejected
-intrinsics_110	rejected
-intrinsics_111	rejected
-intrinsics_112	rejected
 intrinsics_151	wrong
 intrinsics_166	wrong
 intrinsics_168	wrong
@@ -54,14 +38,12 @@ intrinsics_204	wrong
 intrinsics_210	other output
 intrinsics_235	broken
 intrinsics_266	other output
-intrinsics_361	rejected
 intrinsics_362	other output
 intrinsics_loc_01	wrong
 intrinsics_400	other output
 intrinsics_430	wrong
 intrinsics_491	other output
 intrinsics_507	rejected
-intrinsics_520	rejected
 trig_degree_reduction_01	wrong
 trig_halfrev_reduction_01	wrong
 real16_gamma_02	wrong
@@ -69,8 +51,6 @@ real16_log_gamma_negzero_01	wrong
 real16_intrinsics_rounding_01	wrong
 real16_intrinsics_rounding_02	wrong
 real16_intrinsics_rounding_03	wrong
-bessel_array_01	rejected
-intrinsics_atan_01	rejected
 intrinsics_tokenize_01	rejected
 storage_size_04	rejected
 same_type_as_kind_01	wrong
@@ -87,6 +67,7 @@ bindc_05	other output
 bindc_07	other output
 bindc_76	rejected
 bindc_77	rejected
+bindc_10	other output
 bindc_15	rejected
 select_type_10	rejected
 select_type_67	wrong
@@ -98,16 +79,10 @@ implicit_interface_118	rejected
 implicit_interface_120	rejected
 implicit_interface_129	wrong
 implicit_interface_131	rejected
-implicit_typing_16	rejected
 implicit_typing_34	rejected
 entry_result_type_01	rejected
 generic_interface_dummy_procedure_08	wrong
 generic_interface_distinguishable_02	rejected
-complex_25	wrong
-logical_to_integer_cast	rejected
-logical3	rejected
-logical4	rejected
-logical_casting_01	rejected
 pdt_15	no judge
 derived_types_270	rejected
 derived_types_271	rejected
@@ -119,7 +94,6 @@ defined_assignment_14	rejected
 generic_pass_01	rejected
 program_07	rejected
 allocate_83	wrong
-associate_78	wrong
 associate_58	accepts invalid
 callback_09	wrong
 host_assoc_06	rejected
@@ -152,64 +126,51 @@ template_array_01	rejected
 template_array_03	rejected
 template_sort_01	rejected
 template_instantiate_rename_01	rejected
-template_instantiate_rename_04	broken
-template_instantiate_rename_05	broken
-template_instantiate_rename_06	broken
-template_host_var_07	broken
-template_struct_ctor_import_01	broken
-template_local_type_02	broken
-template_operator_mod_01	broken
-template_operator_mod_02	broken
+template_instantiate_rename_04	rejected
+template_instantiate_rename_05	rejected
+template_instantiate_rename_06	rejected
+template_host_var_07	rejected
+template_struct_ctor_import_01	rejected
+template_local_type_02	rejected
+template_operator_mod_01	rejected
+template_operator_mod_02	rejected
 external_dummy_interface_01	rejected
-external_39	rejected
 external_41	broken
 external_42	broken
 external_43	rejected
 external_45	rejected
 finalization_11	other output
 finalization_59	other output
-read_implied_do_bounds_02	wrong
 read_formatted_array_loop_01	wrong
 dtio_write_14	wrong
 procedure_56	broken
-procedure_60	rejected
 statement_08	rejected
 data_implied_do_21	rejected
 data_implied_do_17	rejected
 data_large_saved_01	broken
 data_large_module_02	broken
 save_41	other output
-entry_05	rejected
 entry_statement_function_01	rejected
-entry_10	rejected
-entry_28	rejected
 entry_result_storage_02	rejected
 character_11	accepts invalid
 implicit_argument_casting_storage_01	wrong
 cpp_pre_181	broken
-mangle_underscore_11	broken
-matmul_01	other output
 matmul_02	other output
 legacy_array_sections_11	broken
 legacy_array_sections_18	rejected
 do_concurrent_08	wrong
 do_concurrent_09	wrong
 do_concurrent_10	wrong
-transfer_02	rejected
-transfer_51	rejected
-transfer_53	rejected
 allocatable_polymorphic_mold_06	wrong
 allocatable_polymorphic_assign_10	rejected
 openmp_18	other output
 openmp_50	other output
+openmp_51	other output
 openmp_56	other output
 openmp_64	other output
-openmp_65	other output
 openmp_68	other output
-openmp_116	rejected
 openmp_assumed_len_char_02	wrong
 openmp_places_01	rejected
-nullify_07	wrong
 compiler_version_01	other output
 compiler_version_02	other output
 compiler_version_03	rejected
@@ -219,7 +180,6 @@ structure_constructor_args_14	rejected
 structure_constructor_args_20	rejected
 structure_constructor_args_31	rejected
 structure_constructor_args_34	rejected
-logical_xor_01	rejected
 allocatable_component_arg_07	wrong
 separate_compilation_25	rejected
 separate_compilation_35	other output
@@ -271,7 +231,6 @@ infer_walrus_struct_04	rejected
 infer_walrus_shadow_01	rejected
 infer_walrus_shadow_02	rejected
 infer_walrus_shadow_03	rejected
-allocatable_oob_01	wrong
 gpu_metal_693	rejected
 gpu_metal_573	rejected
 real128_intrinsic_math_03	rejected
@@ -279,15 +238,10 @@ complex10_intrinsic_math_02	wrong
 real10_ieee_support_01	wrong
 preprocessor_define_equals	broken
 display_data_01	broken
-access_stmt_02	rejected
 associate_74	rejected
 allocate_source_poly_to_mono_01	no judge
-integer8_smallest_01	rejected
 integer_kind_16_01	rejected
-monolithic_static_lib_01	broken
+monolithic_static_lib_01	accepts invalid
 opt_level_03	other output
-directive_no_arg_check_01	rejected
-directive_no_arg_check_02	rejected
-directive_no_arg_check_03	rejected
-directive_ignore_tkr_01	rejected
+directive_ignore_tkr_01	wrong
 directive_ignore_tkr_02	broken

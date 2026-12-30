@@ -1,6 +1,5 @@
 ISO_Fortran_binding_17.f90	wrong
 PR100136.f90	wrong
-PR100914.f90	wrong
 PR49268.f90	rejected
 PR94104a.f90	accepts invalid
 PR94104b.f90	accepts invalid
@@ -65,7 +64,6 @@ assumed_size_dt_dummy.f90	accepts invalid
 assumed_size_refs_2.f90	accepts invalid
 assumed_size_refs_4.f90	accepts invalid
 assumed_type_13.f90	wrong
-assumed_type_2a.f90	wrong
 assumed_type_6.f90	accepts invalid
 assumed_type_7.f90	accepts invalid
 assumed_type_8.f90	accepts invalid
@@ -453,7 +451,7 @@ func_decl_4.f90	other line
 func_result_7.f90	other line
 function_kinds_2.f90	accepts invalid
 function_reference_1.f90	accepts invalid
-g77/19990218-0.f	accepts invalid
+g77/19990218-0.f	broken
 g77/19990218-1.f	accepts invalid
 g77/19990905-1.f	accepts invalid
 g77/970625-2.f	other line
@@ -869,6 +867,7 @@ ieee/ieee_1.F90	wrong
 ieee/ieee_7.f90	rejected
 ieee/ieee_8.f90	rejected
 ieee/large_3.F90	wrong
+ieee/rounding_1.f90	wrong
 ieee/signaling_1.f90	broken
 ieee/signaling_2.f90	broken
 illegal_boz_arg_2.f90	accepts invalid
@@ -961,7 +960,6 @@ line_length_4.f90	rejected
 line_length_5.f90	accepts invalid
 malloc_free_1.f90	rejected
 masklr_3.f90	accepts invalid
-matmul_15.f90	wrong
 matmul_5.f90	wrong
 maxloc_shape_1.f90	accepts invalid
 minmax_char_1.f90	rejected
@@ -1058,6 +1056,7 @@ pr109662.f90	wrong
 pr112407a.f90	wrong
 pr114874_2.f90	other line
 pr117730_b.f90	broken
+pr117797.f90	wrong
 pr119136.f90	wrong
 pr120049_a.f90	accepts invalid
 pr121627.f90	accepts invalid
@@ -1352,6 +1351,7 @@ warn_conversion.f90	accepts invalid
 warnings_are_errors_1.f90	rejected
 weak-3.f90	accepts invalid
 whole_file_1.f90	accepts invalid
+whole_file_14.f90	other output
 whole_file_16.f90	accepts invalid
 whole_file_17.f90	accepts invalid
 whole_file_18.f90	accepts invalid

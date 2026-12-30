@@ -1,0 +1,17 @@
+# NAME AREA ROUND TOLERANCE of a number in the output, relative. The rounds are drawn by lot, see docs/benchmark.md
+boris_push orbits 1 1e-9
+bounce_average numerics 1 1e-6
+dormand_prince numerics 1 1e-2
+heat_3d grids 1 1e-9
+jacobi_eigenvalues algebra 1 1e-8
+qr_least_squares algebra 1 1e-6
+sorted_records data 1 0
+token_table data 1 0
+block_tridiagonal algebra 2 1e-9
+finite_elements sparse 2 1e-7
+fourier numerics 2 1e-6
+guiding_center orbits 2 1e-9
+image_filter grids 2 0
+lattice_flow grids 2 1e-8
+multigrid sparse 2 1e-9
+spline_field orbits 2 1e-9

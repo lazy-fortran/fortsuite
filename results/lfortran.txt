@@ -25,6 +25,7 @@ character_reshape_06	rejected
 arrays_126	rejected
 optional_procedure_dummy_02	broken
 arrays_12	other output
+any_01	other output
 reserved_03	rejected
 complex16_tanh_overflow_01	wrong
 format_leading_zero	wrong
@@ -67,7 +68,6 @@ bindc_05	other output
 bindc_07	other output
 bindc_76	rejected
 bindc_77	rejected
-bindc_10	other output
 bindc_15	rejected
 select_type_10	rejected
 select_type_67	wrong
@@ -116,6 +116,7 @@ test_ieee_support_02	wrong
 test_ieee_selected_real_kind_01	rejected
 system_clock_04	other output
 system_clock_05	other output
+cmd_02	other output
 getpid_03	broken
 template_04	rejected
 template_07	rejected
@@ -163,10 +164,8 @@ do_concurrent_10	wrong
 allocatable_polymorphic_mold_06	wrong
 allocatable_polymorphic_assign_10	rejected
 openmp_18	other output
-openmp_50	other output
-openmp_55	other output
-openmp_56	other output
 openmp_64	other output
+openmp_65	other output
 openmp_68	other output
 openmp_assumed_len_char_02	wrong
 openmp_places_01	rejected

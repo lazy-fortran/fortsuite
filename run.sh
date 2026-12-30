@@ -1,8 +1,7 @@
 #!/bin/sh
 # Runs the suites and projects with the ffc in FFC, the folder with its commands.
 #   sh run.sh fetch                   the sources
-#   sh run.sh quick [SECONDS]         by turns what failed last and random others, for 60 s
-#   sh run.sh open                    only what failed last
+#   sh run.sh open                    only what is in results/
 #   sh run.sh all                     everything that has not passed with this ffc
 #   sh run.sh projects                builds and tests the projects
 #   sh run.sh results                 the table, and what is not right into results/
@@ -25,10 +24,13 @@ case ${1:-} in
   fetch)                                             # stdlib and fastGPT need fypp
     ./fetch.sh
     [ -x build/python/bin/fypp ] || { python3 -m venv build/python && build/python/bin/pip install -q fypp==3.2; } ;;
-  quick) note_compiler; fo test "test_$suite" --time "${2:-60}" --summary ;;
-  open) note_compiler; fo test "test_$suite" -E 'failed()' --summary ;;
-  all) note_compiler; fo test "test_$suite" --summary ;;
-  projects) note_compiler; fo test --all test_projects_slow --summary ;;
+  open) note_compiler
+    for file in results/$suite.txt; do
+      name=${file#results/}
+      cut -f 1 "$file" | sed "s/^/test_${name%.txt}::/"
+    done | tr '\n' '\0' | xargs -0 fo test ;;
+  all) note_compiler; fo test "test_$suite" ;;
+  projects) note_compiler; fo test --all test_projects_slow ;;
   results) fo run summary gcc libgomp lfortran fortfront ;;
   groups)
     # shellcheck disable=SC2086

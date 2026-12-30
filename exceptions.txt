@@ -216,3 +216,7 @@ lfortran/bindc_53 invalid: a character component with length 5 in a bind(c) type
 lfortran/implicit_argument_casting_storage_03 invalid: target, volatile and asynchronous arguments without an explicit interface, F2023 15.4.2.2. gfortran rejects it
 lfortran/openmp_31 varies: the threads print a shared variable while others change it
 lfortran/openmp_44 varies: the order of the sections of several threads
+libgomp/appendix-a/a.22.7.f90 varies: which thread enters the critical region first
+gcc/namelist_66.f90 varies: it prints components without a value
+gcc/gomp/omp_parse1.f90 invalid: a word in two lines without & in the second one, F2023 6.3.2.4. flang and ifx reject it
+gcc/gomp/unroll-simd-2.f90 invalid: the results of the functions have no value before the first sum. The program of gfortran fails

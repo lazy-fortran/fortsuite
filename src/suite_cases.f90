@@ -188,6 +188,7 @@ contains
         this%folder = folder // '/' // name(:max(0, at - 1))
         this%is_run = suite == 'libgomp'
         if (suite == 'libgomp' .or. starts_with(name, 'gomp/')) call this%options%push('-fopenmp')
+        if (suite == 'libgomp') call this%options%push('-I' // absolute(folder // '/../../../include'))    ! as libgomp.exp
         if (starts_with(name, 'goacc/')) call this%options%push('-fopenacc')
         if (suite == 'gcc' .and. .not. contains_str(text, 'dg-options')) call this%options%push('-pedantic-errors')
         lines = split(text, LINE_END)

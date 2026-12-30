@@ -6,7 +6,7 @@ mkdir -p build/sources
 grep -v '^#' sources.txt | while read -r name url commit licence licence_file folders; do
   if [ $# -gt 0 ]; then case " $* " in *" $name "*) ;; *) continue ;; esac; fi
   folder=build/sources/$name
-  [ "$(git -C "$folder" rev-parse --verify -q HEAD 2>/dev/null)" = "$commit" ] && [ -e "$folder/.git/complete" ] && continue
+  [ "$(git -C "$folder" rev-parse --verify -q HEAD 2>/dev/null)" = "$commit" ] && [ "$(cat "$folder/.git/complete" 2>/dev/null)" = "$folders" ] && continue
   echo "$name $commit ($licence)"
   rm -rf "$folder"
   git init -q "$folder"
@@ -21,5 +21,5 @@ grep -v '^#' sources.txt | while read -r name url commit licence licence_file fo
   git -C "$folder" fetch -q --depth 1 $filter origin "$commit"
   git -C "$folder" -c advice.detachedHead=false checkout -q FETCH_HEAD
   [ -f "$folder/$licence_file" ] || { echo "$name: the licence file $licence_file is missing" >&2; exit 1; }
-  touch "$folder/.git/complete"
+  echo "$folders" > "$folder/.git/complete"
 done

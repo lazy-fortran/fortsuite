@@ -1,77 +1,10 @@
-affinity1.f90	rejected
-affinity2.f90	rejected
-alloc-1.F90	wrong
-alloc-10.f90	wrong
-alloc-11.f90	wrong
-alloc-2.F90	wrong
-alloc-3.F	broken
-alloc-4.f90	wrong
-alloc-7.f90	wrong
-alloc-9.f90	wrong
-alloc-managed-1.f90	rejected
-alloc-pinned-1.f90	rejected
-allocate-1.f90	wrong
-allocate-4.f90	accepts invalid
-allocate-5.f90	rejected
-allocate-6.f90	wrong
-allocate-7.f90	rejected
-allocate-8a.f90	wrong
-allocate-static.f90	rejected
-allocators-1.f90	wrong
-allocators-2.f90	wrong
 appendix-a/a.28.4.f90	other output
-async_io_1.f90	wrong
-async_io_2.f90	wrong
 async_io_3.f90	wrong
-async_io_9.f90	wrong
-crayptr1.f90	wrong
-crayptr3.f90	wrong
-defaultmap-8.f90	wrong
 dep-uses-allocators.f90	accepts invalid
-device_uid.f90	rejected
-dispatch-1.f90	wrong
-dispatch-2.f90	wrong
-dispatch-3.f90	wrong
-display-affinity-1.f90	rejected
-error-1.f90	rejected
-examples-4/async_target-1.f90	broken
-examples-4/declare_target-1.f90	broken
-examples-4/declare_target-2.f90	broken
-fortran-torture_execute_math.f90	broken
-icv-8.f90	rejected
-interop-routines-1.F90	rejected
-interop-routines-2.F90	rejected
-interop-routines-3.F	rejected
-interop-routines-4.F	rejected
-interop-routines-5.F	rejected
-interop-routines-6.F	rejected
-metadirective-1.f90	rejected
-metadirective-2.f90	rejected
-metadirective-3.f90	rejected
-metadirective-4.f90	rejected
-metadirective-5.f90	rejected
-metadirective-6.f90	other line
-non-rectangular-loop-1.f90	wrong
+metadirective-6.f90	accepts invalid
 non-rectangular-loop-5.f90	accepts invalid
-non-rectangular-loop-6.f90	wrong
-omp-default-device.f90	rejected
-omp_cond3.F90	rejected
-omp_cond4.F90	rejected
-omp_parse1.f90	rejected
-omp_target_memset-2.f90	wrong
-omp_target_memset.f90	wrong
-pr113436-1.f90	wrong
-pr113436-2.f90	wrong
-pr90030.f90	broken
+omp_workshare1.f	other output
+omp_workshare2.f	other output
 rwlock_1.f90	wrong
-scan-1.f90	rejected
-scan-2.f90	rejected
-simd7.f90	rejected
-tabs2.f	wrong
-taskloop-4.f90	wrong
-taskloop4.f90	wrong
-udr4.f90	rejected
-udr7.f90	rejected
 uses_allocators-7.f90	other line
 uses_allocators_2.f90	accepts invalid
-vla7.f90	rejected

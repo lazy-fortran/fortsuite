@@ -13,10 +13,11 @@ Tuning and testing alternate on programs drawn by lot, so each program is a test
 | Set | Programs | Use |
 |---|---|---|
 | Round 1 | 8 of `bench/programs.txt` | opened with ffc 88545ba |
-| Round 2 | 8 of `bench/programs.txt` | closed |
+| Round 2 | 8 of `bench/programs.txt` | opened with ffc e993012 |
+| Round 3 | 8 of `bench/programs.txt` | opened with ffc 2655353 |
 | Final set | programs of the pinned projects in `projects.txt` | only at milestones |
 
-The order of the lot is that of the SHA-256 sums of `NAME 2026-12-30`. The first eight are round 1.
+The order of the lot is that of the SHA-256 sums of `NAME 2026-12-30`. The first eight are round 1, the others round 2. The programs of round 3 were written later, checked with gfortran and flang only, and stored before any ffc ran them.
 
 ## Measurement
 
@@ -29,6 +30,14 @@ The ratio of two compilers for program $p$ is $r_p = t_{\mathrm{ffc},p}/t_{\math
 $$\ln r_p \sim N(\mu, \sigma^2), \qquad p(\mu, \ln\sigma) = \mathrm{const}.$$
 
 $e^\mu$ is the mean ratio. Its range follows from Student's distribution with $n-1$ degrees of freedom, and the range for one further program from the same distribution, wider by $\sqrt{n+1}$.
+
+The gain of a piece of work is $g = t_\mathrm{before}/t_\mathrm{after}$ for each program, with the same model for $\ln g$. On the opened rounds it shows what the tuning did to its own programs, on the newest round what carries over.
+
+For the forecast, $\mu$ on unseen programs falls by a rate $r$ for each hour,
+
+$$\mu(h) = \mu_\mathrm{now} - r h, \qquad r \sim N(\bar r, \sigma_r^2),$$
+
+with $\bar r$ and $\sigma_r$ from the intervals between the versions of ffc. A few rates say little about $\sigma_r$, so it has the prior of one more observation that is off by $\bar r/2$. Equal gains without end are too hopeful, because easy defects are repaired first.
 
 ## Reports
 

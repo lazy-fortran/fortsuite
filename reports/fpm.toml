@@ -18,3 +18,8 @@ main = "history.f90"
 name = "speed"
 source-dir = "app"
 main = "speed.f90"
+
+[[executable]]
+name = "bayes"
+source-dir = "app"
+main = "bayes.f90"

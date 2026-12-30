@@ -15,3 +15,11 @@ image_filter grids 2 0
 lattice_flow grids 2 1e-8
 multigrid sparse 2 1e-9
 spline_field orbits 2 1e-9
+conjugate_gradient sparse 3 1e-7
+legendre_moments numerics 3 1e-9
+lu_pivots algebra 3 1e-6
+n_body orbits 3 1e-6
+particle_transport numerics 3 1e-9
+prime_sieve data 3 0
+search_tree data 3 0
+text_packing data 3 0

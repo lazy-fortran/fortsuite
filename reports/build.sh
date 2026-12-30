@@ -1,0 +1,9 @@
+#!/bin/sh
+# The report build/report/history.pdf. It needs typst, and fortplot beside fortsuite.
+set -eu
+cd "$(dirname "$0")"
+mkdir -p build/report
+fpm run --profile release history -- history.txt build/report
+fpm run --profile release bayes -- ../bench/results/opened_versions.txt ../bench/results/round4_versions.txt ../bench/results/round4_first.txt build/report
+cp ../bench/results/epyc_7452.txt history.typ build/report/
+typst compile build/report/history.typ

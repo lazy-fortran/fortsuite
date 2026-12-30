@@ -44,7 +44,7 @@ contains
         case default
             call fail('unknown suite ' // suite)
         end select
-        if (.not. folder_exists(folder)) call fail(folder // ' is missing: make fetch, and FortFront beside this folder')
+        if (.not. folder_exists(folder)) call fail(folder // ' is missing: sh run.sh fetch, and FortFront beside this folder')
     end function folder_of
 
     subroutine list_cases(suite, names)

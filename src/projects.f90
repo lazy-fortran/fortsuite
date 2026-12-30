@@ -20,7 +20,7 @@ contains
         logical :: lists
         lists = variable('FO_TEST_LIST', '') == '1'
         name = variable('FO_TEST_CASE', '')
-        if (name == '' .and. .not. lists) call fail('no project named, use make projects')
+        if (name == '' .and. .not. lists) call fail('no project named, use sh run.sh projects')
         call read_file('projects.txt', text)
         lines = split(text, LINE_END)
         do i = 1, lines%n
@@ -44,7 +44,7 @@ contains
         character(len=:), allocatable :: folder, compilers, script, last
         type(run_t) :: done
         call begin()
-        if (.not. folder_exists('build/sources/' // name)) call fail('make fetch')
+        if (.not. folder_exists('build/sources/' // name)) call fail('sh run.sh fetch')
         folder = absolute(WORK_FOLDER // '/' // name)
         compilers = absolute(variable('FFC', '../ffc/build/ffc/bin'))
         call make_folder(WORK_FOLDER)

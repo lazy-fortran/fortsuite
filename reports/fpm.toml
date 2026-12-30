@@ -1,0 +1,20 @@
+name = "fortsuite-reports"
+version = "0.1.0"
+license = "MIT"
+description = "Reports on the correctness and speed of ffc over time"
+
+[build]
+auto-executables = false
+
+[dependencies]
+fortplot = { path = "../../fortplot" }
+
+[[executable]]
+name = "history"
+source-dir = "app"
+main = "history.f90"
+
+[[executable]]
+name = "speed"
+source-dir = "app"
+main = "speed.f90"

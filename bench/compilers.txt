@@ -1,0 +1,6 @@
+# NAME COMMAND. Results as the language asks for, so no option that changes the order of real operations
+ffc $FFC/ffc -O2
+gfortran gfortran -O3 -march=x86-64-v3
+flang flang -O3 -march=x86-64-v3
+ifx $ONEAPI/bin/ifx -O3 -march=core-avx2 -fp-model precise -static-intel
+nvfortran $NVIDIA/bin/nvfortran -O3 -tp=zen3 -Kieee -Bstatic_pgi

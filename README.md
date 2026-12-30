@@ -39,7 +39,7 @@ A pass holds until ffc changes. After each run fo names the programs that fail n
 | other line | an invalid program is rejected, but at a line where gfortran sees nothing wrong |
 | no judge | gfortran itself crashes |
 
-Programs that LFortran does not test with gfortran are right if they end without an error. A program that has to stop with an error, such as one with `dg-shouldfail`, is right if it does.
+Programs with OpenMP run with four threads, those of gfortran too. Programs that LFortran does not test with gfortran are right if they end without an error. A program that has to stop with an error, such as one with `dg-shouldfail`, is right if it does.
 
 [exceptions.txt](exceptions.txt) lists programs with which ffc shall not do what the suite expects, each with the reason. Such a case fails as soon as its entry is no longer needed. `varies: ` in front of the reason stands for cases that chance decides, such as the order of threads. Everything else that is not right is a defect of ffc and stands in [results](results).
 

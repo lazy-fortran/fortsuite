@@ -85,7 +85,7 @@ contains
             call files_in(folder, '', files, with_folders=.true.)
             do i = 1, files%n
                 name = files%items(i)%s
-                if (.not. is_fortran(name)) cycle
+                if (.not. is_fortran(name) .or. contains_str(name, '/add_sources/')) cycle      ! parts of other programs
                 call read_file(folder // '/' // name, text)
                 if (.not. is_for_this_machine(text)) cycle
                 if (suite == 'gcc') then             ! with several files for the linker's optimiser
@@ -215,7 +215,7 @@ contains
         end do
         call this%files%push(name(at + 1:))
         do m = 1, helpers%n
-            call this%files%push(helpers%items(m)%s)
+            if (.not. has(this%files, helpers%items(m)%s)) call this%files%push(helpers%items(m)%s)    ! some directives name it too
         end do
         if (contains_str(text, 'fcoarray=lib') .or. contains_str(name, 'coarray')) call this%options%push('-fcoarray=single')
     end subroutine read_directives
@@ -395,14 +395,22 @@ contains
 
     logical function share(a, b)
         type(string_list_t), intent(in) :: a, b
-        integer :: i, k
+        integer :: i
         share = .false.
         do i = 1, a%n
-            do k = 1, b%n
-                if (a%items(i)%s == b%items(k)%s) share = .true.
-            end do
+            if (has(b, a%items(i)%s)) share = .true.
         end do
     end function share
+
+    logical function has(list, word)
+        type(string_list_t), intent(in) :: list
+        character(*), intent(in) :: word
+        integer :: i
+        has = .false.
+        do i = 1, list%n
+            if (list%items(i)%s == word) has = .true.
+        end do
+    end function has
 
     pure function without_comment(line) result(part)
         character(*), intent(in) :: line

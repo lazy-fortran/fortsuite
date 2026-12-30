@@ -13,6 +13,7 @@ module suite_judge
     character(*), parameter :: LINE_END = new_line('a'), TAB = achar(9)
     character(*), parameter :: LIMIT = 'prlimit --as=16000000000 --fsize=100000000 --core=0 '
     character(*), parameter :: VERDICT_FOLDER = 'build/verdicts/', KEPT = 'build/gfortran/'
+    character(*), parameter :: THREADS = 'env OMP_NUM_THREADS=4 '
     integer, parameter :: SECONDS = 20
 
     enum, bind(c)
@@ -106,7 +107,7 @@ contains
         verdict = RIGHT
         reason = ''
         if (.not. this%is_run) return
-        done = run(LIMIT // folder // '/a', folder=folder, seconds=SECONDS)
+        done = run(start_of(this) // folder // '/a', folder=folder, seconds=SECONDS)
         if (.not. expected%is_translated) then
             is_right = (done%status /= 0) .eqv. this%may_fail
             expected%status = merge(1, 0, this%may_fail)
@@ -138,11 +139,24 @@ contains
         end if
     end subroutine judge
 
+    function start_of(this) result(command)
+        !! In front of the program. fo sets one thread, with which no mistake of OpenMP can be seen.
+        type(case_t), intent(in) :: this
+        character(len=:), allocatable :: command
+        command = LIMIT
+        if (has_threads(this)) command = LIMIT // THREADS
+    end function start_of
+
+    logical function has_threads(this)
+        type(case_t), intent(in) :: this
+        has_threads = contains_str(joined(this%options), '-fopenmp')
+    end function has_threads
+
     logical function is_unordered(this)
         !! C and Fortran have buffers of their own, and threads print when they are ready.
         type(case_t), intent(in) :: this
         integer :: i
-        is_unordered = contains_str(joined(this%options), '-fopenmp')
+        is_unordered = has_threads(this)
         do i = 1, this%files%n
             if (ends_with(this%files%items(i)%s, '.c')) is_unordered = .true.
         end do
@@ -164,7 +178,7 @@ contains
         done = run('gfortran -w -O2 -finit-integer=77 -finit-real=inf -finit-character=66 -finit-derived' // joined(this%options) // &
             ' -o a' // files_of(this, folder, expected%is_reversed), folder=folder, seconds=50)
         if (done%status /= 0) return
-        done = run(LIMIT // folder // '/a', folder=folder, seconds=SECONDS)
+        done = run(start_of(this) // folder // '/a', folder=folder, seconds=SECONDS)
         a = split(expected%text, LINE_END)
         b = split(done%output, LINE_END)
         c = split(got, LINE_END)
@@ -262,6 +276,7 @@ contains
         key = done%output
         options = ' -w' // joined(this%options)
         key = key // this%name // options // merge('r', 'c', this%is_run)
+        if (this%is_run .and. has_threads(this)) key = key // THREADS
         if (allocated(this%text)) key = key // this%text
         do i = 1, this%files%n
             if (.not. file_exists(this%folder // '/' // this%files%items(i)%s)) cycle
@@ -288,7 +303,7 @@ contains
         if (.not. answer%is_translated) then
             answer%text = all_errors(done%error)
         else if (this%is_run) then
-            done = run(LIMIT // folder // '/a', folder=folder, seconds=SECONDS)
+            done = run(start_of(this) // folder // '/a', folder=folder, seconds=SECONDS)
             answer%status = done%status
             answer%text = done%output
         else

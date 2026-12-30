@@ -161,3 +161,47 @@ lfortran/union_test_02 internal types and functions _lfortran_... of LFortran, w
 lfortran/union_test_03 internal types and functions _lfortran_... of LFortran, which are no Fortran
 lfortran/value_attribute_07 allocates an array and components of its elements in one statement, which Fortran forbids. gfortran rejects it too
 libgomp/target-nowait-array-section.f90 varies: expects that the regions overlap in time
+gcc/c-interop/fc-descriptor-7.f90 expects that gfortran passes TRANSPOSE as an array with gaps, the standard leaves this open
+gcc/ISO_Fortran_binding_17.f90 calls CFI_address with subscripts outside of the bounds, which F2018 18.5.5.2 forbids
+gcc/real_const_3.f90 prints the quotient of a complex number and 0, which the standard does not define. At run time gfortran gives infinities, too
+gcc/PR100136.f90 passes the value of a function that has allocated nothing, which is not allowed. Only -fcheck=pointer of gfortran reports it
+gcc/matmul_5.f90 multiplies matrices that do not fit together, which is not allowed. ffc reports it with -fcheck=bounds
+gcc/pdt_2.f03 passes an object with another length parameter, which is not allowed. Only -fcheck=all of gfortran reports it
+gcc/proc_ptr_47.f90 uses the name of a function as a procedure in this function, where it is the result (15.6.2.2 of Fortran 2018)
+gcc/pr84957.f90 gives internal procedures the names of the results of their host, which is not allowed. The test expects only no crash
+gcc/data_initialized_4.f90 gives a component two first values, which 8.6.7 of Fortran 2018 forbids. gfortran ignores one with -std=legacy
+gcc/elemental_optional_args_1.f90 passes an optional array to elemental procedures without another array, which 15.5.2.12 of Fortran 2018 forbids
+gcc/assumed_rank_1.f90 its C function reads the internal descriptor of gfortran for arrays of any rank without bind(c)
+gcc/assumed_rank_8.f90 its C function reads the internal descriptor of gfortran for arrays of any rank without bind(c)
+gcc/assumed_rank_9.f90 its C function reads the internal descriptor of gfortran for arrays of any rank without bind(c)
+gcc/proc_ptr_7.f90 its C function takes a procedure pointer without bind(c) in the form of gfortran
+gcc/pr108961.f90 defines c_f_strpointer beside iso_c_binding, which has this procedure since Fortran 2023
+gcc/c_by_val_1.f needs the convention of f2c for results (-ff2c)
+lfortran/minmax_04 expects numbers from max and min with NaN, which the standard leaves open
+lfortran/format_leading_zero expects G12.3E0 without a sign or digits that 13.7.2.3.3 of Fortran 2018 does not give
+lfortran/gpu_metal_573 a pure internal procedure passes a variable of the host to intent(out), which C1594 of Fortran 2018 forbids
+lfortran/external_41 its C code defines a procedure with an assumed-shape argument without bind(c), in the form of gfortran
+lfortran/external_42 its C code defines a procedure with an assumed-shape argument without bind(c), in the form of gfortran
+lfortran/getpid_03 calls an external getpid that no file defines. gfortran does not link it either
+lfortran/cpp_pre_181 uses # and ## in macros, which traditional preprocessing does not have. gfortran rejects it too
+lfortran/legacy_array_sections_11 calls procedures of LAPACK that no file defines
+lfortran/monolithic_static_lib_01 has a file with a call of a procedure that no file defines, which only a static library leaves out
+lfortran/intrinsics_507 calls expm1, an intrinsic function of LFortran
+lfortran/intrinsics_171 calls _lfortran_tolowercase, an intrinsic function of LFortran
+lfortran/display_data_01 needs a module of LFortran
+lfortran/preprocessor_define_equals includes a file that is in another folder of tests
+lfortran/implicit_argument_casting_storage_01 calls a procedure through the address of an array element
+lfortran/intrinsics_491 varies: expects no command line as the main program is in C, which ffc knows nevertheless
+lfortran/storage_size_04 varies: the size of a type with allocatable components
+lfortran/modules_45 uses an index without a value
+lfortran/intrinsics_204 varies: last digit. That of ffc is right
+lfortran/intrinsics_210 varies: last digit. That of ffc is right
+gcc/submodule_35.f90 has only modules and no program. submodule_35_aux.f90 runs with it
+lfortran/intrinsics_266 varies: last digit
+libgomp/appendix-a/a.2.1.f90 varies: reads a variable while another thread changes it, on purpose
+libgomp/appendix-a/a.22.7.f90 varies: the first thread in a critical section decides the output
+libgomp/appendix-a/a.28.3.f90 varies: prints a variable without a value
+libgomp/appendix-a/a.28.4.f90 varies: prints a variable without a value
+libgomp/omp_workshare1.f varies: prints which thread does which iterations
+libgomp/omp_workshare2.f varies: prints which thread does which section
+libgomp/rwlock_1.f90 varies: gfortran itself often ends with status 2 or 3, as its asynchronous READ loses values

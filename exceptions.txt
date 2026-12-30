@@ -74,6 +74,7 @@ lfortran/do_concurrent_08 compares a rounded sum exactly
 lfortran/do_concurrent_09 compares a rounded sum exactly
 lfortran/do_concurrent_10 compares a rounded sum exactly
 lfortran/dtio_write_14 expects that TL in a child statement deletes a character behind it, against 13.8.1.1 of Fortran 2018
+lfortran/external_38 calls a function that is not pure in the size of an argument, which Fortran forbids (10.1.11 of Fortran 2018)
 lfortran/file_69 varies: prints the name of a scratch file
 lfortran/finalization_11 counts finalizations without that of the function result, against 7.5.6.3 of Fortran 2018
 lfortran/finalization_59 finalizes a structure constructor, which Fortran 2018 does not
@@ -145,6 +146,7 @@ lfortran/set_test_01 internal types and functions _lfortran_... of LFortran, whi
 lfortran/subroutines_11 prints random numbers
 lfortran/system_clock_04 varies: prints times
 lfortran/system_clock_05 varies: prints times
+lfortran/template_add_02 defines + for two real numbers, which Fortran forbids (15.4.3.4.2 of Fortran 2018)
 lfortran/test_ord internal types and functions _lfortran_... of LFortran, which are no Fortran
 lfortran/test_rep internal types and functions _lfortran_... of LFortran, which are no Fortran
 lfortran/test_rep_02 internal types and functions _lfortran_... of LFortran, which are no Fortran

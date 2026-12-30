@@ -220,3 +220,4 @@ libgomp/appendix-a/a.22.7.f90 varies: which thread enters the critical region fi
 gcc/namelist_66.f90 varies: it prints components without a value
 gcc/gomp/omp_parse1.f90 invalid: a word in two lines without & in the second one, F2023 6.3.2.4. flang and ifx reject it
 gcc/gomp/unroll-simd-2.f90 invalid: the results of the functions have no value before the first sum. The program of gfortran fails
+lfortran/intrinsics_389 varies: prints addresses

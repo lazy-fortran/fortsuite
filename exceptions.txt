@@ -1,13 +1,14 @@
 # SUITE/NAME REASON: programs with which ffc shall not do what the suite expects. The reason is a decision, not a defect
 fortfront/procedures/arrays_with_value_are_copies gfortran rejects arrays with VALUE, which Fortran 2008 allows
 gcc/associate_32.f03 assigns an array of another shape, which Fortran forbids
+gcc/associate_42.f90 a pointer assignment to an associate name, which is no pointer (11.1.3.3 of Fortran 2018)
 gcc/block_6.f08 a variable without declaration in BLOCK belongs to the host, as the comment in the file says. gfortran fails here
-gcc/char_result_2.f90 the length of a pointer argument differs from that of its dummy argument, which Fortran forbids
-gcc/char_result_8.f90 the result of a function points to a text of another length, which Fortran forbids
 gcc/class_78.f90 uses the result of a function that does not allocate it, which Fortran forbids
 gcc/class_dummy_6.f90 uses the size of an assumed-size array, which has none
+gcc/class_transformational_1.f90 passes the value of reshape to an allocatable argument, which Fortran forbids
 gcc/coarray_critical_3.f90 expects a status of the library of gfortran
 gcc/cshift_bounds_1.f90 assigns an array of shape (0,2) to one of shape (2,0), which ffc reports with -fbounds-check
+gcc/der_io_5.f90 an array constructor has the declared type of its values (7.8 of Fortran 2018), so it is not polymorphic and can be printed
 gcc/do_check_11.f90 the loop is reported before its first step, and gfortran reports it after the last one
 gcc/do_check_12.f90 the loop is reported before its first step, and gfortran reports it after the last one
 gcc/dtio_7.f90 a list read in a procedure for defined input goes on to the next record in gfortran, against 12.6.4.8.3 of Fortran 2023
@@ -18,54 +19,68 @@ gcc/finalize_41.f90 counts finalizations without that of the function result at 
 gcc/fmt_error_10.f takes a descriptor e6 without digits as 1.E+00
 gcc/fmt_error_9.f expects the mistake in the format, and ffc reports the end of the empty input first
 gcc/fmt_g0_6.f08 finds the form of G by rounded decimal numbers, and ffc by the exact value
-gcc/fmt_zero_width.f90 gfortran leaves out the optional zero only for E0.10E3
-gcc/inline_matmul_1.f90 assigns an array of shape (3,4) to one of shape (4,4), which Fortran forbids
 gcc/io_real_boz2.f90 stops when it runs because Fortran 2003 had no Z for reals, which later standards allow
 gcc/io_real_boz_4.f90 stops when it runs because Fortran 2003 had no Z for reals, which later standards allow
 gcc/io_real_boz_5.f90 stops when it runs because Fortran 2008 has no Z for texts
-gcc/is_contiguous_1.f90 Fortran leaves the answer for arrays of size zero to the compiler
-gcc/is_contiguous_3.f90 Fortran leaves the answer for arrays of size zero to the compiler
+gcc/iso_fortran_env_8.f90 expects that no compiler has reals of 16 bits, and ffc has them
+gcc/mixed_io_1.f90 expects that C and Fortran write in the order of the calls without a flush, which the standard leaves open
 gcc/move_alloc_20.f03 counts finalizations without that of the function result at its assignment, against 7.5.6.3 of Fortran 2018
 gcc/nan_2.f90 max with NaN has no value in Fortran, and gfortran itself gives another one when the program runs
 gcc/noreturn-4.f90 calls a missing procedure in a branch that only an optimiser removes
 gcc/open_errors_2.f90 stops when it runs because Fortran 2008 had no file with two units, which Fortran 2018 leaves open
 gcc/pointer_check_10.f90 stops because of a null pointer that Fortran 2008 allows as an absent argument
-gcc/pointer_init_8.f90 associated is false for a target without memory
 gcc/pr109662.f90 the library is the same for all options -std=, and gfortran rejects a semicolon in list input with -std=f2003
 gcc/pr112407a.f90 reads a component without a value
 gcc/pr119136.f90 a function in a print statement prints itself. Fortran forbids it, ffc prints both lines
-gcc/pr17706.f90 -fno-sign-zero changes sign and not the output of numbers that are rounded to zero
 gcc/pr69739.f90 compares arrays of 8 and 6 elements
 gcc/pr71523_2.f90 -fmax-stack-var-size has no effect, so the array is new in each call
 gcc/ptr_func_assign_1.f08 a pointer reaches beyond its array, which Fortran forbids
-gcc/random_3.f90 expects the bits of the generator of gfortran for real(10)
 gcc/random_7.f90 expects a seed of 4 numbers of 8 bytes, and that of ffc always has 8 numbers with 4 used bytes
 gcc/read_eof_all.f90 reads two characters from an empty record with pad='no', which is an error in Fortran
-gcc/real_const_3.f90 divides complex numbers by zero, which has no value in Fortran
 gcc/record_marker_3.f90 -frecord-marker=8 has no effect, the marks have 4 bytes
 gcc/round_3.f08 finds the form of G by rounded decimal numbers, and ffc by the exact value
+gcc/select_type_30.f03 passes an associate name, which is no pointer, to a pointer argument
 gcc/short_circuiting_2.f90 the order in which the operands of .and. and .or. are evaluated is free
 gcc/short_circuiting_3.f90 the order in which the operands of .and. and .or. are evaluated is free
 gcc/sizeof_6.f90 expects the bytes that the descriptors of gfortran have
 gcc/typebound_operator_15.f90 a private binding is overridden in another module, against 7.5.7.3 of Fortran 2023
 gcc/unformatted_subrecord_1.f90 -fmax-subrecord-length has no effect, records are not split
 gcc/value_4.f90 the option -ff2c for results of functions as in f2c
+gcc/whole_file_14.f90 compares a pointer to a local variable of a procedure that has ended
+gcc/whole_file_4.f90 the text given for an argument is shorter than the argument, which Fortran forbids
 gcc/widechar_IO_4.f90 takes each byte of a text of kind 4 as a character, and ffc reads it as UTF-8
 gcc/zero_sized_1.f90 gives unpack a vector with too few elements, which ffc reports
+lfortran/allocatable_polymorphic_mold_06 gfortran fails, and ffc gives the results that the program expects
+lfortran/any_01 assigns an array of 2 elements to one of 3
 lfortran/array_08_transfer prints a character without a value
 lfortran/arrays_12 gfortran prints wrong numbers for spread of a named constant
 lfortran/bindc_04 varies: C and Fortran print addresses
 lfortran/bindc_05 varies: C prints an address
 lfortran/bindc_07 varies: C prints addresses
 lfortran/bindc_10 varies: C prints addresses
+lfortran/bindc_15 an internal procedure in an internal procedure, which Fortran forbids
+lfortran/class_88 the passed argument is a pointer, which Fortran forbids
+lfortran/cmd_02 varies: prints the environment
 lfortran/compiler_version_01 prints the version of the compiler
 lfortran/compiler_version_02 prints the version of the compiler
+lfortran/compiler_version_03 prints the version of the compiler
+lfortran/data_02 gives two initial values to the same variable, which Fortran forbids
 lfortran/dict_test_01 internal types and functions _lfortran_... of LFortran, which are no Fortran
 lfortran/dict_test_01_ internal types and functions _lfortran_... of LFortran, which are no Fortran
 lfortran/dict_test_02_ internal types and functions _lfortran_... of LFortran, which are no Fortran
 lfortran/dict_test_04_ internal types and functions _lfortran_... of LFortran, which are no Fortran
 lfortran/dict_test_07_ internal types and functions _lfortran_... of LFortran, which are no Fortran
 lfortran/dict_test_13_ internal types and functions _lfortran_... of LFortran, which are no Fortran
+lfortran/do_concurrent_08 compares a rounded sum exactly
+lfortran/do_concurrent_09 compares a rounded sum exactly
+lfortran/do_concurrent_10 compares a rounded sum exactly
+lfortran/dtio_write_14 expects that TL in a child statement deletes a character behind it, against 13.8.1.1 of Fortran 2018
+lfortran/file_69 varies: prints the name of a scratch file
+lfortran/finalization_11 counts finalizations without that of the function result, against 7.5.6.3 of Fortran 2018
+lfortran/finalization_59 finalizes a structure constructor, which Fortran 2018 does not
+lfortran/functions_52 compares logical values with /=, which Fortran forbids
+lfortran/host_assoc_06 an internal procedure in an internal procedure, which Fortran forbids
+lfortran/implicit_interface_129 a C procedure expects the hidden length that gfortran gives an absent text
 lfortran/infer_walrus_01 := declares a variable in the language of LFortran, which is no Fortran
 lfortran/infer_walrus_02 := declares a variable in the language of LFortran, which is no Fortran
 lfortran/infer_walrus_03 := declares a variable in the language of LFortran, which is no Fortran
@@ -82,8 +97,15 @@ lfortran/infer_walrus_struct_01 := declares a variable in the language of LFortr
 lfortran/infer_walrus_struct_02 := declares a variable in the language of LFortran, which is no Fortran
 lfortran/infer_walrus_struct_03 := declares a variable in the language of LFortran, which is no Fortran
 lfortran/infer_walrus_struct_04 := declares a variable in the language of LFortran, which is no Fortran
-lfortran/intrinsics_362 asks whether an array of size 0 is contiguous, which the standard leaves open
+lfortran/inquire_02 asks for POS= of a unit without stream access, where it has no value
+lfortran/inquire_11 asks for POS= of a unit without stream access, where it has no value
+lfortran/inquire_20 asks for POS= of a unit without stream access, where it has no value
+lfortran/interface_17 compares a rounded sum exactly
+lfortran/intrinsics_151 calls maskl with more bits than the result has, which Fortran forbids
+lfortran/intrinsics_166 calls ibset with a negative position, which Fortran forbids
+lfortran/intrinsics_168 calls ibclr with a negative position, which Fortran forbids
 lfortran/intrinsics_400 prints the version of the compiler
+lfortran/legacy_array_sections_18 gives an argument with 16 elements an array of 4, which Fortran forbids
 lfortran/list_of_lists_test internal types and functions _lfortran_... of LFortran, which are no Fortran
 lfortran/list_of_tuples_test internal types and functions _lfortran_... of LFortran, which are no Fortran
 lfortran/list_test_01 internal types and functions _lfortran_... of LFortran, which are no Fortran
@@ -96,6 +118,7 @@ lfortran/list_test_08_ internal types and functions _lfortran_... of LFortran, w
 lfortran/list_test_09_ internal types and functions _lfortran_... of LFortran, which are no Fortran
 lfortran/matmul_01 varies: prints times
 lfortran/matmul_02 varies: prints times
+lfortran/minmax_03 max with NaN has no value in Fortran
 lfortran/openmp_04 varies: the threads print in a new order in each run
 lfortran/openmp_05 varies: the threads print in a new order in each run
 lfortran/openmp_18 varies: prints times
@@ -116,7 +139,8 @@ lfortran/openmp_68 varies: the threads print in a new order in each run
 lfortran/openmp_assumed_len_char_02 expects that gfortran fails, and ffc copies the array correctly
 lfortran/openmp_bindc_01 varies: the threads print in a new order in each run
 lfortran/opt_level_03 prints an element behind the end of its array
-lfortran/save_41 gfortran gives the arguments wrong bounds, as the comment in the file says
+lfortran/select_type_10 a pointer assignment to an associate name, which is no pointer (11.1.3.3 of Fortran 2018)
+lfortran/select_type_67 select type of an assumed-rank variable, which Fortran forbids
 lfortran/separate_compilation_35 prints the version of the compiler
 lfortran/set_test_01 internal types and functions _lfortran_... of LFortran, which are no Fortran
 lfortran/subroutines_11 prints random numbers
@@ -136,3 +160,4 @@ lfortran/union_test_01 internal types and functions _lfortran_... of LFortran, w
 lfortran/union_test_02 internal types and functions _lfortran_... of LFortran, which are no Fortran
 lfortran/union_test_03 internal types and functions _lfortran_... of LFortran, which are no Fortran
 lfortran/value_attribute_07 allocates an array and components of its elements in one statement, which Fortran forbids. gfortran rejects it too
+libgomp/target-nowait-array-section.f90 varies: expects that the regions overlap in time

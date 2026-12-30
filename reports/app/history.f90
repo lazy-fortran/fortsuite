@@ -85,7 +85,7 @@ contains
         call figure(figsize=[8.0_wp, 4.2_wp])
         call curve('new', 'lfortran', 'LFortran suite', BLUE, '-', 's', start, 24.0_wp)
         call curve('new', 'gcc', 'gfortran suite', ORANGE, '-', 'o', start, 24.0_wp)
-        call xlim(18.0_wp, 76.0_wp)
+        call xlim(18.0_wp, 78.0_wp)
         call ylim(50.0_wp, 100.0_wp)
         call xlabel('hours since 27 December, 0:00 UTC')
         call ylabel('programs with the right result (%)')

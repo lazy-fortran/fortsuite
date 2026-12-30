@@ -15,7 +15,7 @@ Tuning and testing alternate on programs drawn by lot, so each program is a test
 | Round 1 | 8 of `bench/programs.txt` | opened with ffc 88545ba |
 | Round 2 | 8 of `bench/programs.txt` | opened with ffc e993012 |
 | Round 3 | 8 of `bench/programs.txt` | opened with ffc 2655353 |
-| Round 4 | 8 of `bench/programs.txt` | opened with ffc 1331d41 |
+| Round 4 | 8 of `bench/programs.txt` | opened with ffc 9b02862 |
 | Final set | programs of the pinned projects in `projects.txt` | only at milestones |
 
 The order of the lot is that of the SHA-256 sums of `NAME 2026-12-30`. The first eight are round 1, the others round 2. The programs of rounds 3 and 4 were written later, checked with gfortran and flang only, and stored before any ffc ran them.
@@ -34,11 +34,11 @@ $e^\mu$ is the mean ratio. Its range follows from Student's distribution with $n
 
 The gain of a piece of work is $g = t_\mathrm{before}/t_\mathrm{after}$ for each program, with the same model for $\ln g$. On the opened rounds it shows what the tuning did to its own programs, on the newest round what carries over.
 
-For the forecast, $\mu$ on unseen programs falls by a rate $r$ for each hour,
+For the forecast, $\mu$ on unseen programs is a random walk with a drift. In an interval of $h$ hours of work it falls by
 
-$$\mu(h) = \mu_\mathrm{now} - r h, \qquad r \sim N(\bar r, \sigma_r^2),$$
+$$\Delta \sim N(d h, s^2 h), \qquad p(d, \ln s) = \mathrm{const},$$
 
-with $\bar r$ and $\sigma_r$ from the intervals between the versions of ffc. A few rates say little about $\sigma_r$, so it has the prior of one more observation that is off by $\bar r/2$. Equal gains without end are too hopeful, because easy defects are repaired first.
+with $d$ and $s$ from the intervals between the versions of ffc. The model has no slower gains later on, although easy defects are repaired first.
 
 ## Reports
 

@@ -4,16 +4,17 @@ program bayes
     !! first look of all compilers at the newest one. The work of the last interval was tuned on the opened rounds alone.
     use fortplot, only: wp, figure, plot, xlabel, ylabel, legend, savefig, xlim, ylim, set_yscale
     implicit none
-    integer, parameter :: MOST = 400, DRAWS = 200000, STAGES = 6
-    character(12), parameter :: VERSIONS(STAGES) = [character(12) :: 'before', 'first', 'vectors', 'start', 'tuned', 'loops']
+    integer, parameter :: MOST = 400, DRAWS = 200000, STAGES = 7
+    character(12), parameter :: VERSIONS(STAGES) = [character(12) :: 'before', 'first', 'vectors', 'start', 'tuned', 'loops', &
+        'functions']
     character(12), parameter :: OTHERS(4) = [character(12) :: 'gfortran', 'flang', 'ifx', 'nvfortran']
-    real(wp), parameter :: HOURS(STAGES) = [0.0_wp, 1.16_wp, 2.80_wp, 7.43_wp, 8.6_wp, 9.13_wp]    ! after 29 December, 16:25 UTC
+    real(wp), parameter :: HOURS(STAGES) = [0.0_wp, 1.16_wp, 2.80_wp, 7.43_wp, 8.6_wp, 9.13_wp, 11.35_wp]    ! after 29 December, 16:25 UTC
     real(wp), parameter :: BLUE(3) = [0.0_wp, 0.447_wp, 0.698_wp], ORANGE(3) = [0.835_wp, 0.369_wp, 0.0_wp], &
         GREEN(3) = [0.0_wp, 0.620_wp, 0.451_wp], GREY(3) = 0.65_wp
     character(12) :: compiler(MOST)
     character(32) :: program_name(MOST), names(MOST)
     real(wp) :: cycles(MOST), y(40, STAGES), seen(STAGES), unseen(STAGES), low(STAGES), high(STAGES)
-    real(wp) :: gain_seen(DRAWS), gain_unseen(DRAWS), share(DRAWS), level(DRAWS), rate(DRAWS), at(DRAWS), x(40)
+    real(wp) :: gain_seen(DRAWS), gain_unseen(DRAWS), share(DRAWS), level(DRAWS), drift(DRAWS), spread(DRAWS), x(40), length(STAGES - 2)
     real(wp) :: ahead(0:24), middle(0:24), bottom(0:24), top(0:24)
     character(256) :: argument, folder
     integer :: n, count, valid, facts, k, i, t
@@ -45,12 +46,12 @@ program bayes
         write (facts, '(3a, 4(f0.2, a))') '#let unseen_', trim(VERSIONS(k)), ' = (mean: ', exp(unseen(k)), ', low: ', exp(low(k)), &
             ', high: ', exp(high(k)), ', seen: ', exp(seen(k)), ')'
     end do
-    call plot(HOURS, exp(seen), label='rounds 1 and 2, used for tuning', color=GREEN, linestyle='--', linewidth=2.0_wp, marker='s', &
+    call plot(HOURS, exp(seen), label='rounds 1 to 3, used for tuning', color=GREEN, linestyle='--', linewidth=2.0_wp, marker='s', &
         markersize=6.0_wp)
-    call plot(HOURS, exp(unseen), label='round 3, never used', color=BLUE, linewidth=2.5_wp, marker='o', markersize=7.0_wp)
-    call plot([0.0_wp, 10.0_wp], [1.0_wp, 1.0_wp], label='gfortran', color=ORANGE, linewidth=1.8_wp)
+    call plot(HOURS, exp(unseen), label='round 4, never used', color=BLUE, linewidth=2.5_wp, marker='o', markersize=7.0_wp)
+    call plot([0.0_wp, 12.0_wp], [1.0_wp, 1.0_wp], label='gfortran', color=ORANGE, linewidth=1.8_wp)
     call set_yscale('log')
-    call xlim(0.0_wp, 10.0_wp)
+    call xlim(0.0_wp, 12.0_wp)
     call ylim(0.5_wp, 100.0_wp)
     call xlabel('hours since the last version without optimiser')
     call ylabel('time of ffc / time of gfortran')
@@ -66,22 +67,21 @@ program bayes
     call write_range('gain_unseen', exp(gain_unseen))
     call write_range('share', share)
 
-    ! The forecast: each interval of work lowers the logarithm of the ratio on unseen programs by a rate that itself varies. The
-    ! first interval, which brought registers at all, does not count. The present level comes from the newest round
+    ! The forecast: a random walk with a drift, so a long interval of work counts more than a short one. The first interval, which
+    ! brought registers at all, does not count. The present level comes from the newest round
     do k = 2, STAGES - 1
-        x(k - 1) = (unseen(k) - unseen(k + 1))/(HOURS(k + 1) - HOURS(k))
-        write (facts, '(a, i0, a, f0.3)') '#let rate_', k, ' = ', x(k - 1)
+        x(k - 1) = unseen(k) - unseen(k + 1)
+        length(k - 1) = HOURS(k + 1) - HOURS(k)
+        write (facts, '(a, i0, a, f0.3)') '#let rate_', k, ' = ', x(k - 1)/length(k - 1)
     end do
-    call draw_rates(x(:STAGES - 2), rate)
+    call draw_drifts(x(:STAGES - 2), length, drift, spread)
+    write (facts, '(a, f0.3)') '#let drift = ', sum(x(:STAGES - 2))/sum(length)
     call draw_means(y(:count, STAGES), level)
-    do i = 1, DRAWS
-        at(i) = huge(1.0_wp)
-        if (level(i) <= 0) at(i) = 0
-        if (level(i) > 0 .and. rate(i) > 0) at(i) = level(i)/rate(i)
-    end do
     do t = 0, 24
-        ahead(t) = real(sum(merge(1, 0, at <= t)), wp)/DRAWS
-        gain_seen = level - rate*t
+        do i = 1, DRAWS
+            gain_seen(i) = level(i) - drift(i)*t + spread(i)*sqrt(real(t, wp))*normal()
+        end do
+        ahead(t) = real(sum(merge(1, 0, gain_seen <= 0)), wp)/DRAWS
         call sort(gain_seen)
         middle(t) = exp(quantile(gain_seen, 0.5_wp))
         bottom(t) = exp(quantile(gain_seen, 0.1_wp))
@@ -91,14 +91,12 @@ program bayes
         write (facts, '(a, i0, 4(a, f0.2), a)') '#let after_', t, ' = (passed: ', ahead(t), ', mean: ', middle(t), ', low: ', &
             bottom(t), ', high: ', top(t), ')'
     end do
-    call sort(at)
-    write (facts, '(a, f0.1)') '#let half_at = ', min(quantile(at, 0.5_wp), 999.0_wp)
     call figure(figsize=[8.0_wp, 3.8_wp])
-    call plot([(real(t, wp), t=0, 24)], middle, label='median', color=BLUE, linewidth=2.5_wp)
-    call plot([(real(t, wp), t=0, 24)], bottom, label='80 % range', color=BLUE, linestyle='--', linewidth=1.5_wp)
-    call plot([(real(t, wp), t=0, 24)], top, color=BLUE, linestyle='--', linewidth=1.5_wp)
-    call plot([0.0_wp, 24.0_wp], [1.0_wp, 1.0_wp], label='gfortran', color=ORANGE, linewidth=1.8_wp)
-    call xlim(0.0_wp, 24.0_wp)
+    call plot([(real(t, wp), t=0, 12)], middle(:12), label='median', color=BLUE, linewidth=2.5_wp)
+    call plot([(real(t, wp), t=0, 12)], bottom(:12), label='80 % range', color=BLUE, linestyle='--', linewidth=1.5_wp)
+    call plot([(real(t, wp), t=0, 12)], top(:12), color=BLUE, linestyle='--', linewidth=1.5_wp)
+    call plot([0.0_wp, 12.0_wp], [1.0_wp, 1.0_wp], label='gfortran', color=ORANGE, linewidth=1.8_wp)
+    call xlim(0.0_wp, 12.0_wp)
     call ylim(0.0_wp, 4.0_wp)
     call xlabel('further hours of work on speed')
     call ylabel('time of ffc / time of gfortran')
@@ -190,25 +188,24 @@ contains
         end do
     end subroutine draw_means
 
-    subroutine draw_rates(values, next)
-        !! The rate of further work: normal, its mean and spread from the rates so far. The spread is known to a factor of about 2
-        !! at best, so it gets the prior of one more observation with the spread of half the mean
-        real(wp), intent(in) :: values(:)
-        real(wp), intent(out) :: next(:)
-        real(wp) :: middle_value, squares, chi, spread
-        integer :: i, j, m
-        m = size(values)
-        middle_value = sum(values)/m
-        squares = sum((values - middle_value)**2) + (middle_value/2)**2
-        do i = 1, size(next)
+    subroutine draw_drifts(falls, lengths, drift, spread)
+        !! A fall in an interval of h hours is normal with the mean drift*h and the variance spread**2*h, flat priors for drift and
+        !! log spread
+        real(wp), intent(in) :: falls(:), lengths(:)
+        real(wp), intent(out) :: drift(:), spread(:)
+        real(wp) :: middle_value, squares, chi
+        integer :: i, j
+        middle_value = sum(falls)/sum(lengths)
+        squares = sum((falls - middle_value*lengths)**2/lengths)
+        do i = 1, size(drift)
             chi = 0
-            do j = 1, m
+            do j = 1, size(falls) - 1
                 chi = chi + normal()**2
             end do
-            spread = sqrt(squares/chi)
-            next(i) = middle_value + spread/sqrt(real(m, wp))*normal()
+            spread(i) = sqrt(squares/chi)
+            drift(i) = middle_value + spread(i)/sqrt(sum(lengths))*normal()
         end do
-    end subroutine draw_rates
+    end subroutine draw_drifts
 
     real(wp) function normal()
         real(wp) :: u(2)

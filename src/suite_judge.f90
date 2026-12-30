@@ -74,6 +74,21 @@ contains
         end do
     end subroutine find_exception
 
+    function checks_itself(this)
+        !! Whether a program of a suite stops with an error at a wrong result.
+        type(case_t), intent(in) :: this
+        logical :: checks_itself
+        character(len=:), allocatable :: text
+        integer :: i
+        checks_itself = .false.
+        if (allocated(this%text)) return
+        do i = 1, this%files%n
+            call read_file(this%folder // '/' // this%files%items(i)%s, text)
+            text = to_lower(text)
+            if (contains_str(text, 'stop ') .or. contains_str(text, 'abort')) checks_itself = .true.
+        end do
+    end function checks_itself
+
     subroutine judge(this, verdict, reason)
         type(case_t), intent(in) :: this
         integer, intent(out) :: verdict
@@ -97,7 +112,8 @@ contains
             if (at == 0) reason = 'status ' // number(done%status) // ' ' // message
             if (at == 0 .or. expected%is_translated .or. this%is_judged_by_itself) return
             reason = reason // ', gfortran: line ' // first_line(expected%text)
-            verdict = merge(RIGHT, OTHER_LINE, starts_with(expected%text, number(at) // ' ') .or. &
+            verdict = merge(RIGHT, OTHER_LINE, first_line(expected%text) == '' .or. &      ! gfortran names none
+                starts_with(expected%text, number(at) // ' ') .or. &
                 contains_str(expected%text, LINE_END // number(at) // ' '))
             return
         end if
@@ -120,7 +136,8 @@ contains
             end if
         end if
         ! the program checks its results, and gfortran fails
-        if (this%is_judged_by_itself .and. .not. this%may_fail .and. done%status == 0 .and. .not. is_right) then
+        if ((this%is_judged_by_itself .or. (verdict == NO_JUDGE .and. checks_itself(this))) .and. &
+            .not. this%may_fail .and. done%status == 0 .and. .not. is_right) then
             verdict = RIGHT
             return
         end if

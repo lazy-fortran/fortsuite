@@ -10,7 +10,7 @@ auto-tests = true
 
 [dependencies]
 compiler-tests = { path = "../fortfront/test" }
-fortstd = { git = "https://github.com/lazy-fortran/fortstd.git", rev = "62f74258da64b7c17fbda6e20c462134e2a74361" }
+fortstd = { git = "https://github.com/lazy-fortran/fortstd.git", rev = "6b8eb725d32f58e895762ce88b564a97e2b71fa0" }
 
 [[executable]]
 name = "summary"
@@ -18,6 +18,7 @@ source-dir = "app"
 main = "summary.f90"
 
 [extra.fo]
+raise-pins = true
 test-retries = 0
 test-timeout = 60
 slow-test-timeout = 1500

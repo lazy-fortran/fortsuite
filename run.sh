@@ -29,7 +29,7 @@ case ${1:-} in
   open) note_compiler; fo test "test_$suite" -E 'failed()' --summary ;;
   all) note_compiler; fo test "test_$suite" --summary ;;
   projects) note_compiler; fo test --all test_projects_slow --summary ;;
-  results) fo exec summary gcc libgomp lfortran fortfront ;;
+  results) fo run summary gcc libgomp lfortran fortfront ;;
   groups)
     # shellcheck disable=SC2086
     grep -arhvP '^right\t' build/verdicts/$suite | sed -E 's/line [0-9]+: //; s/, gfortran: .*//; s/[0-9]+/N/g' |

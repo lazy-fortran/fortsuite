@@ -23,3 +23,11 @@ particle_transport numerics 3 1e-9
 prime_sieve data 3 0
 search_tree data 3 0
 text_packing data 3 0
+coil_field orbits 4 1e-9
+collision_rates numerics 4 1e-7
+gaussian_process algebra 4 1e-6
+mesh_order sparse 4 0
+semi_lagrange grids 4 1e-8
+sequence_alignment data 4 0
+shock_tube grids 4 1e-8
+wave_layers numerics 4 1e-8

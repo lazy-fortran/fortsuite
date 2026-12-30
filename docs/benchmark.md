@@ -15,9 +15,10 @@ Tuning and testing alternate on programs drawn by lot, so each program is a test
 | Round 1 | 8 of `bench/programs.txt` | opened with ffc 88545ba |
 | Round 2 | 8 of `bench/programs.txt` | opened with ffc e993012 |
 | Round 3 | 8 of `bench/programs.txt` | opened with ffc 2655353 |
+| Round 4 | 8 of `bench/programs.txt` | opened with ffc 1331d41 |
 | Final set | programs of the pinned projects in `projects.txt` | only at milestones |
 
-The order of the lot is that of the SHA-256 sums of `NAME 2026-12-30`. The first eight are round 1, the others round 2. The programs of round 3 were written later, checked with gfortran and flang only, and stored before any ffc ran them.
+The order of the lot is that of the SHA-256 sums of `NAME 2026-12-30`. The first eight are round 1, the others round 2. The programs of rounds 3 and 4 were written later, checked with gfortran and flang only, and stored before any ffc ran them.
 
 ## Measurement
 

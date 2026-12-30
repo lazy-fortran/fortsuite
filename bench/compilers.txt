@@ -1,5 +1,6 @@
-# NAME COMMAND. Results as the language asks for, so no option that changes the order of real operations
-ffc $FFC/ffc -O2
+# NAME COMMAND. No option that allows another order of real operations than the default of the compiler. ffc adds the elements of SUM,
+# DOT_PRODUCT and MATMUL in an order of its own, as the language allows
+ffc $FFC/ffc -O3 -march=x86-64-v3
 gfortran gfortran -O3 -march=x86-64-v3
 flang flang -O3 -march=x86-64-v3
 ifx $ONEAPI/bin/ifx -O3 -march=core-avx2 -fp-model precise -static-intel

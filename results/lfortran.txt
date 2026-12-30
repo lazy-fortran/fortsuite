@@ -77,6 +77,7 @@ implicit_argument_casting_storage_01	wrong
 implicit_argument_casting_storage_03	rejected
 cpp_pre_181	rejected
 matmul_01	other output
+matmul_02	other output
 legacy_array_sections_11	broken
 legacy_array_sections_18	rejected
 do_concurrent_08	wrong

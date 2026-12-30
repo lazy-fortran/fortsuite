@@ -8,11 +8,13 @@
 #let rows = read("epyc_7452.txt").split("\n").filter(l => l.len() > 0 and not l.starts-with("#")).map(l => l.split(" ")).map(l => (l.at(0).replace("_", " "), float(l.at(1)) / float(l.at(2)))).sorted(key: r => r.at(1))
 #let mean = calc.exp(rows.map(r => calc.ln(r.at(1))).sum() / rows.len())
 #align(center, text(16pt, weight: "bold")[Progress of the Fortran compiler ffc])
-#align(center)[30 December 2026, 17:00 UTC. Eighth report]
+#align(center)[30 December 2026, 21:00 UTC. Ninth report]
 
 - *Speed:* on the 32 test programs ffc needs #f(mean) times as long as gfortran. It is faster on #rows.filter(r => r.at(1) < 1).len() of them. Measured on 30 December, 8:00 UTC.
-- *Correct:* #calc.round(100 * 7957 / 8574, digits: 1) % of the gfortran suite, #calc.round(100 * 8296 / 8450, digits: 1) % of the LFortran suite.
-- *Next:* the 541 invalid programs of the gfortran suite that ffc accepts or rejects at another line, the 76 valid ones that fail, then Macs with ARM processors.
+- *Correct:* #calc.round(100 * 8108 / 8574, digits: 1) % of the gfortran suite, #calc.round(100 * 8300 / 8450, digits: 1) % of the LFortran suite.
+- *Translation:* ffc translates its own 78 000 lines in 2.7 s on 8 threads instead of 12.6 s on one (Linux, 32 processors).
+- *ARM64:* the optimiser now also writes machine code for ARM64. 60 000 random operations in an emulator give the right values. The library and Macs follow.
+- *Next:* the 392 invalid programs of the gfortran suite that ffc accepts or rejects at another line, the 74 valid ones that fail, and ffc on Macs with ARM processors.
 
 #let bar(r) = { let w = calc.min(r.at(1), 2.3) * 4.6cm
   (text(8.5pt, r.at(0)), box(width: 2.3 * 4.6cm, height: 7pt, { place(rect(width: w, height: 7pt, fill: if r.at(1) < 1 { rgb("#0072B2") } else { rgb("#E69F00") }, stroke: none)); place(dx: 4.6cm, line(length: 9.6pt, angle: 90deg, stroke: 1pt)) }), text(8.5pt, f(r.at(1)))) }

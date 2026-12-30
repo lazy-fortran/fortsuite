@@ -22,8 +22,6 @@ intrinsics_507	rejected
 trig_halfrev_reduction_01	wrong
 real16_gamma_02	wrong
 real16_log_gamma_negzero_01	wrong
-real16_intrinsics_rounding_01	wrong
-real16_intrinsics_rounding_02	wrong
 real16_intrinsics_rounding_03	wrong
 storage_size_04	other output
 same_type_as_kind_01	wrong
@@ -37,7 +35,6 @@ bindc_15	rejected
 bindc_53	rejected
 select_type_10	rejected
 select_type_67	wrong
-forall_10	no judge
 associate_58	accepts invalid
 callback_09	wrong
 host_assoc_06	rejected
@@ -75,23 +72,21 @@ external_42	broken
 finalization_11	other output
 finalization_59	other output
 dtio_write_14	wrong
-save_41	other output
 character_11	accepts invalid
 implicit_argument_casting_storage_01	wrong
 implicit_argument_casting_storage_03	rejected
 cpp_pre_181	rejected
 matmul_01	other output
-matmul_02	other output
 legacy_array_sections_11	broken
 legacy_array_sections_18	rejected
 do_concurrent_08	wrong
 do_concurrent_09	wrong
 do_concurrent_10	wrong
 allocatable_polymorphic_mold_06	wrong
+openmp_18	other output
 openmp_44	other output
-openmp_50	other output
 openmp_64	other output
-openmp_67	other output
+openmp_65	other output
 openmp_68	other output
 compiler_version_01	other output
 compiler_version_02	other output

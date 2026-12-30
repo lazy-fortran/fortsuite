@@ -17,8 +17,7 @@ ffc, built with its command `make_command`, and FortFront stand beside this fold
 | Command | Runs |
 |---|---|
 | `sh run.sh fetch` | downloads the sources |
-| `sh run.sh quick 60` | for 60 s, by turns what failed last and random others |
-| `sh run.sh open` | only what failed last, 1 minute |
+| `sh run.sh open` | only what is in `results/`, 1 minute |
 | `sh run.sh all` | everything that has not passed with this ffc, 7 minutes on 32 cores |
 | `sh run.sh projects` | builds and tests the projects, up to 5 minutes |
 | `sh run.sh results` | prints the table and writes `results/` |
@@ -26,7 +25,7 @@ ffc, built with its command `make_command`, and FortFront stand beside this fold
 
 `SUITE=gcc` chooses one suite, `FFC=FOLDER` another ffc. A program runs alone with `fo test test_gcc::abstract_type_1.f90`.
 
-A pass holds until ffc changes. After each run fo names the programs that fail now but passed before.
+A pass holds until ffc changes.
 
 ## Verdicts
 

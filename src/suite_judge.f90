@@ -85,7 +85,7 @@ contains
         do i = 1, this%files%n
             call read_file(this%folder // '/' // this%files%items(i)%s, text)
             text = to_lower(text)
-            if (contains_str(text, 'stop ') .or. contains_str(text, 'abort')) checks_itself = .true.
+            if (contains_str(text, 'stop') .or. contains_str(text, 'abort')) checks_itself = .true.
         end do
     end function checks_itself
 

@@ -9,8 +9,7 @@ auto-examples = false
 auto-tests = true
 
 [dependencies]
-compiler-tests = { path = "../fortfront/test" }
-fortstd = { git = "https://github.com/lazy-fortran/fortstd.git", rev = "6b8eb725d32f58e895762ce88b564a97e2b71fa0" }
+fortstd = { git = "https://github.com/lazy-fortran/fortstd.git", rev = "69789a3e24a0400fb2647d8de2ffe789d3959c9c" }
 
 [[executable]]
 name = "summary"

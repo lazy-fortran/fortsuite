@@ -47,7 +47,6 @@ gcc/typebound_operator_15.f90 a private binding is overridden in another module,
 gcc/unformatted_subrecord_1.f90 -fmax-subrecord-length has no effect, records are not split
 gcc/value_4.f90 the option -ff2c for results of functions as in f2c
 gcc/whole_file_14.f90 compares a pointer to a local variable of a procedure that has ended
-gcc/whole_file_4.f90 the text given for an argument is shorter than the argument, which Fortran forbids
 gcc/widechar_IO_4.f90 takes each byte of a text of kind 4 as a character, and ffc reads it as UTF-8
 gcc/zero_sized_1.f90 gives unpack a vector with too few elements, which ffc reports
 lfortran/allocatable_polymorphic_mold_06 gfortran fails, and ffc gives the results that the program expects
@@ -205,3 +204,15 @@ libgomp/appendix-a/a.28.4.f90 varies: prints a variable without a value
 libgomp/omp_workshare1.f varies: prints which thread does which iterations
 libgomp/omp_workshare2.f varies: prints which thread does which section
 libgomp/rwlock_1.f90 varies: gfortran itself often ends with status 2 or 3, as its asynchronous READ loses values
+gcc/gomp/adjust-args-4.f90 invalid: passes an array to a scalar argument
+gcc/gomp/adjust-args-5.f90 invalid: passes an array to a scalar argument
+gcc/gomp/warn_truncated.f90 invalid: a line with more than 132 characters, gfortran accepts it only with -w
+gcc/ieee/ieee_8.f90 invalid: a dummy argument in a constant expression
+gcc/pr117797.f90 invalid: compares arrays with 8 and 4 elements
+libgomp/async_io_3.f90 gfortran ends with status 0 after the run-time error that the test expects
+lfortran/test_ieee_int invalid: IEEE_INT without the argument ROUND
+lfortran/test_ieee_real invalid: KIND= with a real variable
+lfortran/bindc_53 invalid: a character component with length 5 in a bind(c) type, F2023 C1806. gfortran rejects it
+lfortran/implicit_argument_casting_storage_03 invalid: target, volatile and asynchronous arguments without an explicit interface, F2023 15.4.2.2. gfortran rejects it
+lfortran/openmp_31 varies: the threads print a shared variable while others change it
+lfortran/openmp_44 varies: the order of the sections of several threads

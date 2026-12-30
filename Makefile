@@ -23,7 +23,7 @@ fetch:                           # stdlib and fastGPT need fypp
 	[ -x build/python/bin/fypp ] || { python3 -m venv build/python && build/python/bin/pip install -q fypp==3.2; }
 # Changes only when ffc does, because a pass holds until then
 compiler.txt: FORCE
-	@cat $(FFC)/../ffc $(FFC)/../driver $(FFC)/../fortran_to_a2 $(FFC)/../library.x86_64 | sha256sum > $@.new
+	@cat $(FFC)/../ffc $(FFC)/../fortran_to_a2 $(FFC)/../library.x86_64 | sha256sum > $@.new
 	@cmp -s $@.new $@ && rm $@.new || mv $@.new $@
 FORCE:
 .PHONY: quick open all projects results groups fetch FORCE

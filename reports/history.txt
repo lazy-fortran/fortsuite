@@ -43,7 +43,17 @@
 2026-12-29T23:20 new lfortran 8179 8450 ffc#1125
 2026-12-29T23:55 new gcc 7202 8575 ffc#1128
 2026-12-29T23:55 new lfortran 8206 8450 ffc#1128
-2026-12-30T01:03 new gcc 7316 8575 ffc#1132
+# The third and fourth report gave 43 programs too many for gcc at 01:03 and 01:36: the count had results of programs that are no
+# longer in the list
+2026-12-30T01:03 new gcc 7273 8575 ffc#1132
 2026-12-30T01:03 new lfortran 8207 8450 ffc#1132
-2026-12-30T01:36 new gcc 7343 8575 ffc#1134
+2026-12-30T01:36 new gcc 7300 8575 ffc#1134
 2026-12-30T01:36 new lfortran 8216 8450 ffc#1134
+2026-12-30T02:37 new gcc 7339 8575 ffc#1140
+2026-12-30T02:37 new lfortran 8219 8450 ffc#1140
+2026-12-30T02:45 new gcc 7369 8575 ffc#1141
+2026-12-30T02:45 new lfortran 8252 8450 ffc#1141
+2026-12-30T03:40 new gcc 7377 8575 ffc#1148
+2026-12-30T03:40 new lfortran 8258 8450 ffc#1148
+2026-12-30T04:01 new gcc 7399 8575 ffc#1152
+2026-12-30T04:01 new lfortran 8259 8450 ffc#1152

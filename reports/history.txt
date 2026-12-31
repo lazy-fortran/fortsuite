@@ -69,3 +69,22 @@
 2026-12-30T20:30 new lfortran 8300 8450 ffc#1188
 2026-12-31T04:16 new gcc 8397 8574 ffc#1199
 2026-12-31T04:16 new lfortran 8315 8450 ffc#1199
+# Fujitsu suite: a program is right if ffc prints what the suite states or what gfortran prints. The first count compared the texts
+# byte by byte, the later ones without regard to blanks and digits beyond the precision. The later counts repeat only open programs
+2026-12-31T06:21 new fujitsu 75497 78897 ffc#1203+
+2026-12-31T06:26 new fujitsu 77028 78897 ffc#1203+
+2026-12-31T06:49 new fujitsu 77832 78897 ffc#1203+
+2026-12-31T07:06 new fujitsu 77992 78897 ffc#1203+
+2026-12-31T07:21 new gcc 8391 8574 ffc#1203+
+2026-12-31T07:21 new lfortran 8308 8450 ffc#1203+
+2026-12-31T07:23 new fujitsu 78177 78897 ffc#1203+
+2026-12-31T08:47 new gcc 8393 8574 ffc#1204+
+2026-12-31T08:47 new lfortran 8315 8450 ffc#1204+
+2026-12-31T08:48 new fujitsu 78369 78897 ffc#1204+
+# A complete run. Programs that expect something else than the standard are exceptions in exceptions.txt from here on
+2026-12-31T15:50 new gcc 8444 8574 ffc#1204+
+2026-12-31T15:50 new lfortran 8315 8450 ffc#1204+
+2026-12-31T15:50 new fujitsu 78703 78897 ffc#1204+
+2026-12-31T17:57 new gcc 8447 8574 ffc#1207
+2026-12-31T17:57 new lfortran 8322 8450 ffc#1207
+2026-12-31T17:57 new fujitsu 78708 78897 ffc#1207

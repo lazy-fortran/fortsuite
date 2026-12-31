@@ -6,7 +6,7 @@
 #   sh run.sh projects                builds and tests the projects
 #   sh run.sh results                 the table, and what is not right into results/
 #   sh run.sh groups                  the most frequent reasons for what is not right
-# SUITE=gcc chooses one suite: gcc, libgomp, lfortran or fortfront
+# SUITE=gcc chooses one suite: gcc, libgomp, lfortran, fortfront or fujitsu
 set -eu
 cd "$(dirname "$0")"
 FFC=$(cd "${FFC:-../ffc/build/ffc/bin}" 2> /dev/null && pwd) || FFC=
@@ -31,7 +31,7 @@ case ${1:-} in
     done | tr '\n' '\0' | xargs -0 fo test ;;
   all) note_compiler; fo test "test_$suite" ;;
   projects) note_compiler; fo test --all test_projects_slow ;;
-  results) fo run summary gcc libgomp lfortran fortfront ;;
+  results) fo run summary gcc libgomp lfortran fortfront fujitsu ;;
   groups)
     # shellcheck disable=SC2086
     grep -arhv "^right$(printf '\t')" build/verdicts/$suite | sed -E 's/line [0-9]+: //; s/, gfortran: .*//; s/[0-9]+/N/g' |

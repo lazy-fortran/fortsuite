@@ -7,24 +7,17 @@ functions_52	rejected
 array_08_transfer	other output
 arrays_12	other output
 any_01	other output
-complex16_tanh_overflow_01	other output
 format_leading_zero	wrong
 intrinsics_151	wrong
 intrinsics_166	wrong
 intrinsics_168	wrong
 intrinsics_171	rejected
-intrinsics_204	wrong
 intrinsics_210	other output
-intrinsics_266	other output
 intrinsics_400	other output
 intrinsics_491	other output
 intrinsics_507	rejected
 trig_halfrev_reduction_01	wrong
-real16_gamma_02	wrong
-real16_log_gamma_negzero_01	wrong
-real16_intrinsics_rounding_03	wrong
 storage_size_04	other output
-same_type_as_kind_01	wrong
 modules_45	wrong
 bindc_04	other output
 bindc_05	other output
@@ -33,7 +26,6 @@ bindc_15	rejected
 bindc_53	rejected
 select_type_10	rejected
 select_type_67	wrong
-callback_09	wrong
 host_assoc_06	rejected
 inquire_02	wrong
 inquire_11	wrong
@@ -41,7 +33,6 @@ inquire_20	wrong
 class_88	rejected
 test_ieee_int	rejected
 test_ieee_real	rejected
-test_ieee_support_02	wrong
 system_clock_04	other output
 system_clock_05	other output
 cmd_02	other output
@@ -60,10 +51,10 @@ external_42	broken
 finalization_11	other output
 finalization_59	other output
 dtio_write_14	wrong
-character_11	accepts invalid
 implicit_argument_casting_storage_01	wrong
 implicit_argument_casting_storage_03	rejected
 cpp_pre_181	rejected
+matmul_01	other output
 legacy_array_sections_11	broken
 legacy_array_sections_18	rejected
 do_concurrent_08	wrong
@@ -71,9 +62,11 @@ do_concurrent_09	wrong
 do_concurrent_10	wrong
 allocatable_polymorphic_mold_06	wrong
 openmp_18	other output
+openmp_56	other output
 openmp_64	other output
 openmp_65	other output
 openmp_68	other output
+openmp_threadprivate_07	wrong
 compiler_version_01	other output
 compiler_version_02	other output
 compiler_version_03	other output
@@ -109,6 +102,7 @@ test_str	rejected
 test_ord	rejected
 test_rep	rejected
 test_rep_02	rejected
+read_implied_do_4	wrong
 infer_walrus_loop_01	rejected
 infer_walrus_loop_02	rejected
 infer_walrus_01	rejected
@@ -128,7 +122,6 @@ infer_walrus_shadow_03	rejected
 gpu_metal_573	rejected
 real128_intrinsic_math_03	rejected
 complex10_intrinsic_math_02	wrong
-real10_ieee_support_01	wrong
 preprocessor_define_equals	other line
 display_data_01	rejected
 monolithic_static_lib_01	broken

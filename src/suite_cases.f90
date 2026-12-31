@@ -10,10 +10,13 @@ module suite_cases
     public :: list_cases, read_case, absolute, variable
 
     character(*), parameter :: LINE_END = new_line('a')
+    character(*), parameter :: UTF_8_MARK = char(239) // char(187) // char(191)
+    character(*), parameter :: NO_LETTERS = ' $' // LINE_END // '0123456789'                     ! behind d in the first column
     character(*), parameter :: ENDINGS(8) = [character(len=4) :: '.f90', '.F90', '.f', '.F', '.f03', '.f08', '.f95', '.for']
     character(*), parameter :: SOURCES = 'build/sources/'
     character(*), parameter :: FORTFRONT = '../fortfront/test/programs'
     character(*), parameter :: LFORTRAN = SOURCES // 'lfortran/integration_tests'
+    character(*), parameter :: FUJITSU = SOURCES // 'fujitsu/Fortran'
     character(*), parameter :: PROGRAM_BLOCK = 'program: ', CALL_START = 'RUN(NAME '
 
     type, public :: case_t
@@ -22,6 +25,10 @@ module suite_cases
         character(len=:), allocatable :: text        ! of the program, if it is no file
         type(string_list_t) :: files                 ! in the order of translation
         type(string_list_t) :: options
+        type(string_list_t) :: data                  ! files that the program reads
+        character(len=:), allocatable :: input       ! what it reads from the standard input
+        character(len=:), allocatable :: output      ! what it prints, if the suite says it, and
+        integer :: status = 0                        ! its status then
         logical :: is_run = .true.                   ! otherwise it is only translated
         logical :: may_fail = .false.                ! it ends with an error, and any status but 0 is right
         logical :: is_judged_by_itself = .false.     ! gfortran need not know it: right is an end without error
@@ -41,6 +48,8 @@ contains
             folder = LFORTRAN
         case ('fortfront')
             folder = FORTFRONT
+        case ('fujitsu')
+            folder = FUJITSU
         case default
             call fail('unknown suite ' // suite)
         end select
@@ -80,6 +89,15 @@ contains
                     call known%set(this%name, 1_int64)
                 end if
                 at = last
+            end do
+        case ('fujitsu')
+            call files_in(folder, '', files, with_folders=.true.)
+            do i = 1, files%n
+                name = files%items(i)%s
+                if (.not. is_fortran(name)) cycle
+                if (index(name, '/') /= index(name, '/', back=.true.)) name = name(:index(name, '/', back=.true.) - 1)
+                if (.not. known%has(name)) call names%push(name)
+                call known%set(name, 1_int64)
             end do
         case default
             call files_in(folder, '', files, with_folders=.true.)
@@ -150,6 +168,8 @@ contains
                 end if
                 at = last
             end do
+        case ('fujitsu')
+            call read_fujitsu(name, this)
         case default
             if (file_exists(folder // '/' // name)) call read_directives(suite, folder, name, this)
         end select
@@ -242,13 +262,96 @@ contains
         character(*), parameter :: STARTS(*) = [character(len=16) :: '-std=', '-fopen', '-D', '-U', '-I', '-fno-automatic', &
             '-frecursive', '-fdefault-', '-finteger-', '-freal-', '-fdec', '-ffree-', '-ffixed-', '-fcheck', '-fbounds', '-finit-', &
             '-fimplicit', '-fcray', '-fall-intrin', '-fallow', '-fbackslash', '-fdollar', '-fno-realloc', '-fconvert', '-frecord', &
-            '-fsign', '-fno-sign', '-fmodule-private', '-funsigned', '-fno-range', '-fd-lines', '-ffpe', '-fcoarray=single', '-fmax-']
+            '-fsign', '-fno-sign', '-fmodule-private', '-funsigned', '-fno-range', '-fd-lines', '-ffpe', '-fcoarray=single', '-fmax-', &
+            '-Wno-']
         integer :: i
         is_for_language = option == '-cpp' .or. option == '-pedantic-errors' .or. option == '-w'
         do i = 1, size(STARTS)
             if (starts_with(option, trim(STARTS(i)))) is_for_language = .true.
         end do
     end function is_for_language
+
+    ! of Fujitsu
+
+    subroutine read_fujitsu(name, this)
+        !! `name` is a file, or a folder whose files are one program. A case without a text to print is only translated.
+        character(*), intent(in) :: name
+        type(case_t), intent(inout) :: this
+        character(len=:), allocatable :: text, stem, stated, value
+        type(string_list_t) :: entries, lines, words
+        integer :: i, k, at
+        at = index(name, '/')
+        this%name = name
+        if (is_fortran(name)) then
+            this%folder = FUJITSU // '/' // name(:at - 1)
+            call this%files%push(name(at + 1:))
+            stem = name(at + 1:index(name, '.', back=.true.) - 1)
+            stated = this%folder // '/' // stem
+        else
+            this%folder = FUJITSU // '/' // name
+            stem = name(at + 1:)
+            stated = this%folder // '/Fujitsu-Fortran-' // stem
+            call files_in(this%folder, '', entries)
+            do i = 1, entries%n
+                if (is_fortran(entries%items(i)%s)) call this%files%push(entries%items(i)%s)
+            end do
+            call sort_by_use(this%folder, this%files)
+        end if
+        this%is_run = file_exists(stated // '.reference_output')
+        if (this%is_run) then
+            call read_file(stated // '.reference_output', text)
+            at = index(text, 'exit ', back=.true.)
+            read (text(at + 5:), *) this%status
+            this%output = text(:at - 1)
+        end if
+        call this%options%push('-fpermissive')       ! which gfortran does not know, so it only warns
+        do i = 1, this%files%n                       ! as Flang, for which the suite is written
+            call read_file(this%folder // '/' // this%files%items(i)%s, text)
+            if (index(text, UTF_8_MARK) == 1) text = text(len(UTF_8_MARK) + 1:)
+            if (contains_str(LINE_END // text, LINE_END // '#')) call push_new(this%options, '-cpp')
+            if (contains_str(to_lower(text), 'pointer')) call push_new(this%options, '-fcray-pointer')
+            do k = 1, len(NO_LETTERS)
+                if (contains_str(LINE_END // to_lower(text), LINE_END // 'd' // NO_LETTERS(k:k))) &
+                    call push_new(this%options, '-fd-lines-as-comments')
+            end do
+        end do
+        if (file_exists(stated // '.reference_input')) call read_file(stated // '.reference_input', this%input)
+        call read_file(this%folder // '/CMakeLists.txt', text)
+        lines = split(text, LINE_END)
+        at = 0                                       ! where the list of programs with OpenMP begins
+        do i = 1, lines%n
+            associate (line => lines%items(i)%s)
+                if (starts_with(line, 'set(openmp_tests')) at = i
+                if (starts_with(line, 'llvm_set_openmp_targets(')) call this%options%push('-fopenmp')
+                if (at > 0) then
+                    if (trim(adjustl(line)) == stem .or. line == 'set(openmp_tests ALL)') call this%options%push('-fopenmp')
+                    if (index(line, ')') > 0) at = 0
+                end if
+                if (.not. contains_str(line, stem // '.') .and. .not. contains_str(line, '-' // stem // ' ')) cycle
+                if (contains_str(line, ' COMPILE_OPTIONS ')) then
+                    value = quoted(line)
+                    do k = 1, len(value)
+                        if (value(k:k) == ';') value(k:k) = ' '
+                    end do
+                    call words_of(value, words)
+                    do k = 1, words%n
+                        if (is_for_language(words%items(k)%s)) call this%options%push(words%items(k)%s)
+                    end do
+                else if (contains_str(line, 'llvm_test_data(')) then
+                    call words_of(line(:index(line, ')') - 1), words)
+                    do k = 2, words%n
+                        call this%data%push(words%items(k)%s)
+                    end do
+                end if
+            end associate
+        end do
+    end subroutine read_fujitsu
+
+    subroutine push_new(list, word)
+        type(string_list_t), intent(inout) :: list
+        character(*), intent(in) :: word
+        if (.not. has(list, word)) call list%push(word)
+    end subroutine push_new
 
     ! of LFortran
 
@@ -334,13 +437,14 @@ contains
             file = file // value
         end if
         call this%files%push(file)
-        call sort_by_use(this%files)
+        call sort_by_use(this%folder, this%files)
         call this%options%push('-fcoarray=single')
         this%name = name
     end subroutine read_call
 
-    subroutine sort_by_use(files)
+    subroutine sort_by_use(folder, files)
         !! A file with modules stands before those that use them. CMake finds this order itself.
+        character(*), intent(in) :: folder
         type(string_list_t), intent(inout) :: files
         type(string_list_t) :: sorted
         type(string_list_t), allocatable :: given(:), needed(:)
@@ -350,7 +454,7 @@ contains
         allocate (given(files%n), needed(files%n), is_done(files%n))
         is_done = .false.
         do i = 1, files%n
-            call find_modules(LFORTRAN // '/' // files%items(i)%s, given(i), needed(i))
+            call find_modules(folder // '/' // files%items(i)%s, given(i), needed(i))
         end do
         do round = 1, files%n
             do i = 1, files%n

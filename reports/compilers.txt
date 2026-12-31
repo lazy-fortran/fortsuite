@@ -1,0 +1,10 @@
+# Fujitsu suite, 31 December 2026, Linux x86-64: compiler, programs with the stated result, rejected, compiler crashes, programs with a stated result
+gfortran 13.5	62886	8765	1121	76907
+gfortran 14.4	64089	7584	990	76907
+gfortran 15.3	64219	7464	814	76907
+gfortran 16.2	64488	7322	797	76907
+flang 22.1	73890	2703	2	76907
+flang 23.1	73826	2755	37	76907
+ifx 2026.2	65526	7203	65	76907
+nvfortran 26.11	57209	12037	1150	76907
+LFortran 0.71	51556	17775	1867	76907

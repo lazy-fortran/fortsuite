@@ -1,0 +1,3 @@
+pointers/pointer_assignment_if	other output
+procedures/arrays_with_value_are_copies	accepts invalid
+texts/huge_intrinsic_2	wrong

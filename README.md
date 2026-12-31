@@ -40,7 +40,7 @@ A pass holds until ffc changes.
 
 Programs with OpenMP run with four threads, those of gfortran too. Programs that LFortran does not test with gfortran are right if they end without an error. A program that has to stop with an error, such as one with `dg-shouldfail`, is right if it does.
 
-[exceptions.txt](exceptions.txt) lists programs with which ffc shall not do what the suite expects, each with the reason. Such a case fails as soon as its entry is no longer needed. `varies: ` in front of the reason stands for cases that chance decides, such as the order of threads. Everything else that is not right is a defect of ffc and stands in [results](results).
+[exceptions.txt](exceptions.txt) lists programs with which ffc shall not do what the suite expects, each with the reason. Such a case fails as soon as its entry is no longer needed. `varies: ` in front of the reason stands for cases that chance decides, such as the order of threads. Everything else that is not right is a defect of ffc and stands in [results](results), for macOS on ARM64 in [results/macos](results/macos).
 
 A line is also right if a program of GCC expects an error there with `dg-error`, or if the message of gfortran names it as its second place. An error of gfortran does not make a program invalid if it only says that gfortran cannot do something, or if gfortran crashes. Such a program counts as valid, and so does a program of GCC in which no error is expected.
 

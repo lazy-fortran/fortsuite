@@ -1,7 +1,6 @@
 module suite_judge
     !! One program of a suite with ffc and with gfortran. What gfortran says is kept in build/gfortran, so only the first run is slow.
-    use, intrinsic :: iso_fortran_env, only: real128
-    use, intrinsic :: iso_fortran_env, only: int64
+    use, intrinsic :: iso_fortran_env, only: int64, real128
     use fortstd_hash, only: sha256_string
     use fortstd_string, only: string_list_t, split, starts_with, ends_with, contains_str, to_lower
     use fortstd_system, only: file_exists

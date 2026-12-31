@@ -1,0 +1,141 @@
+value_attribute_07	rejected
+data_02	wrong
+minmax_03	wrong
+minmax_04	wrong
+subroutines_11	other output
+functions_09	other output
+functions_52	rejected
+arrays_12	other output
+complex16_tanh_overflow_01	other output
+format_leading_zero	wrong
+intrinsics_151	wrong
+intrinsics_166	wrong
+intrinsics_168	wrong
+intrinsics_171	rejected
+intrinsics_204	wrong
+intrinsics_257	wrong
+intrinsics_400	other output
+intrinsics_491	other output
+intrinsics_507	rejected
+trig_halfrev_reduction_01	wrong
+real16_gamma_02	wrong
+real16_log_gamma_negzero_01	wrong
+real16_intrinsics_rounding_03	wrong
+storage_size_04	other output
+same_type_as_kind_01	wrong
+bindc_04	other output
+bindc_05	other output
+bindc_07	other output
+bindc_15	rejected
+bindc_53	rejected
+select_type_05	other output
+select_type_10	rejected
+select_type_67	wrong
+mcmodel_02	wrong
+callback_09	wrong
+host_assoc_06	rejected
+inquire_02	wrong
+inquire_11	wrong
+inquire_20	wrong
+class_88	rejected
+test_ieee_int	rejected
+test_ieee_real	rejected
+test_ieee_support_02	wrong
+system_clock_04	other output
+system_clock_05	other output
+getpid_03	broken
+template_04	rejected
+template_07	rejected
+template_add_02	rejected
+template_travel_02	rejected
+template_triple	rejected
+template_array_01	rejected
+template_array_03	rejected
+template_sort_01	rejected
+external_38	rejected
+external_41	broken
+external_42	broken
+finalization_11	other output
+finalization_59	other output
+dtio_write_14	wrong
+save_41	other output
+save_42	other output
+character_11	accepts invalid
+implicit_argument_casting_storage_03	rejected
+cpp_pre_181	rejected
+matmul_02	other output
+legacy_array_sections_11	broken
+legacy_array_sections_14	wrong
+legacy_array_sections_18	rejected
+do_concurrent_08	wrong
+do_concurrent_09	wrong
+do_concurrent_10	wrong
+allocatable_polymorphic_mold_06	wrong
+openmp_18	other output
+openmp_31	other output
+openmp_50	other output
+openmp_55	other output
+openmp_56	other output
+openmp_65	other output
+openmp_68	other output
+compiler_version_01	other output
+compiler_version_02	other output
+compiler_version_03	other output
+separate_compilation_35	other output
+list_test_01	rejected
+list_of_lists_test	rejected
+set_test_01	rejected
+dict_test_01	rejected
+list_of_tuples_test	rejected
+list_test_01_	rejected
+list_test_02_	rejected
+list_test_03_	rejected
+list_test_04_	rejected
+list_test_06_	rejected
+list_test_08_	rejected
+list_test_09_	rejected
+tuple_test_01_	rejected
+tuple_test_02_	rejected
+tuple_test_03_	rejected
+tuple_test_04_	rejected
+tuple_test_concat_	rejected
+tuple_test_nested_	rejected
+dict_test_01_	rejected
+dict_test_02_	rejected
+dict_test_04_	rejected
+dict_test_07_	rejected
+dict_test_13_	rejected
+union_test_01	rejected
+union_test_02	rejected
+union_test_03	rejected
+test_unsigned	rejected
+test_str	rejected
+test_ord	rejected
+test_rep	rejected
+test_rep_02	rejected
+infer_walrus_loop_01	rejected
+infer_walrus_loop_02	rejected
+infer_walrus_01	rejected
+infer_walrus_02	rejected
+infer_walrus_03	rejected
+infer_walrus_string_01	rejected
+infer_walrus_array_01	rejected
+infer_walrus_array_02	rejected
+infer_walrus_array_03	rejected
+infer_walrus_struct_01	rejected
+infer_walrus_struct_02	rejected
+infer_walrus_struct_03	rejected
+infer_walrus_struct_04	rejected
+infer_walrus_shadow_01	rejected
+infer_walrus_shadow_02	rejected
+infer_walrus_shadow_03	rejected
+gpu_metal_573	rejected
+real128_intrinsic_math_03	rejected
+complex10_intrinsic_math_02	other output
+complex10_storage_size_01	wrong
+real10_ieee_value_01	wrong
+real10_ieee_support_01	wrong
+real10_module_01	wrong
+preprocessor_define_equals	other line
+display_data_01	rejected
+monolithic_static_lib_01	broken

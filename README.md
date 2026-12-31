@@ -42,6 +42,8 @@ Programs with OpenMP run with four threads, those of gfortran too. Programs that
 
 [exceptions.txt](exceptions.txt) lists programs with which ffc shall not do what the suite expects, each with the reason. Such a case fails as soon as its entry is no longer needed. `varies: ` in front of the reason stands for cases that chance decides, such as the order of threads. Everything else that is not right is a defect of ffc and stands in [results](results).
 
+A line is also right if a program of GCC expects an error there with `dg-error`, or if the message of gfortran names it as its second place. An error of gfortran does not make a program invalid if it only says that gfortran cannot do something, or if gfortran crashes. Such a program counts as valid, and so does a program of GCC in which no error is expected.
+
 Numbers may differ in their last two digits, and lines of several threads or of C and Fortran may come in another order. Where the output of gfortran itself changes when its variables get other first values, it does not count.
 
 ## Licences

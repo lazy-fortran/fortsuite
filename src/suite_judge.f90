@@ -100,7 +100,8 @@ contains
         logical :: is_right, is_judged_by_itself
         reason = ''
         call ask_gfortran(this, expected)
-        is_judged_by_itself = this%is_judged_by_itself .or. has_no_answer(expected)
+        is_judged_by_itself = this%is_judged_by_itself .or. has_no_answer(expected) .or. &
+            (.not. expected%is_translated .and. shall_be_valid(this))
         folder = work // '/ffc'
         call make_folder(folder)
         command = absolute(variable('FFC', '../ffc/build/ffc/bin')) // '/gfortran -w' // joined(this%options) // language_of(this)
@@ -111,11 +112,11 @@ contains
             verdict = merge(REJECTED, BROKEN, at > 0)
             reason = 'line ' // number(at) // ': ' // message
             if (at == 0) reason = 'status ' // number(done%status) // ' ' // message
-            if (at == 0 .or. expected%is_translated .or. is_judged_by_itself) return
+            if (at > 0 .and. is_expected(this, at)) verdict = RIGHT  ! though the installed gfortran does not find it yet
+            if (at == 0 .or. expected%is_translated .or. this%is_judged_by_itself) return
+            if (is_judged_by_itself .and. .not. is_named(at, expected%text)) return
             reason = reason // ', gfortran: line ' // first_line(expected%text)
-            verdict = merge(RIGHT, OTHER_LINE, first_line(expected%text) == '' .or. &      ! gfortran names none
-                starts_with(expected%text, number(at) // ' ') .or. &
-                contains_str(expected%text, LINE_END // number(at) // ' '))
+            verdict = merge(RIGHT, OTHER_LINE, first_line(expected%text) == '' .or. is_named(at, expected%text)) ! gfortran can name none
             return
         end if
         verdict = ACCEPTED_INVALID
@@ -159,6 +160,41 @@ contains
             reason = difference(done%output, expected%text)
         end if
     end subroutine judge
+
+    logical function is_named(at, errors)
+        !! One of the errors stands at this line.
+        integer, intent(in) :: at
+        character(*), intent(in) :: errors
+        is_named = starts_with(errors, number(at) // ' ') .or. contains_str(errors, LINE_END // number(at) // ' ')
+    end function is_named
+
+    logical function is_expected(this, at)
+        !! The program of GCC says that it has a mistake in this line.
+        type(case_t), intent(in) :: this
+        integer, intent(in) :: at
+        character(len=:), allocatable :: text
+        type(string_list_t) :: lines
+        is_expected = .false.
+        if (.not. contains_str(this%folder, 'sources/gcc') .or. allocated(this%text) .or. this%files%n /= 1) return
+        call read_file(this%folder // '/' // this%files%items(1)%s, text)
+        lines = split(text, LINE_END)
+        if (at <= lines%n) is_expected = contains_str(lines%items(at)%s, 'dg-error')
+    end function is_expected
+
+    logical function shall_be_valid(this)
+        !! Whether a program of GCC expects no error, so that the installed gfortran only lacks something. Without the files that
+        !! a case consists of nobody can say it.
+        type(case_t), intent(in) :: this
+        character(len=:), allocatable :: text
+        integer :: i
+        shall_be_valid = contains_str(this%folder, 'sources/gcc') .and. .not. allocated(this%text)
+        do i = 1, this%files%n
+            if (.not. file_exists(this%folder // '/' // this%files%items(i)%s)) cycle
+            call read_file(this%folder // '/' // this%files%items(i)%s, text)
+            if (contains_str(text, 'dg-error') .or. contains_str(text, 'dg-excess-errors') .or. contains_str(text, 'dg-message') .or. &
+                contains_str(text, 'dg-ice') .or. contains_str(text, 'dg-regexp') .or. contains_str(text, 'dg-begin-multiline')) shall_be_valid = .false.
+        end do
+    end function shall_be_valid
 
     pure logical function has_no_answer(expected)
         !! Whether gfortran rejects the program because this processor has no reals of 10 bytes, which ffc has everywhere, or breaks
@@ -301,7 +337,8 @@ contains
         type(answer_t), intent(out) :: answer
         character(len=:), allocatable :: options, text, folder, key, part
         type(run_t) :: done
-        integer :: i, attempt, order
+        integer :: i, attempt
+        logical :: is_kept
         done = run('gfortran -dumpfullversion')
         key = done%output
         options = ' -w' // joined(this%options)
@@ -313,14 +350,11 @@ contains
             call read_file(this%folder // '/' // this%files%items(i)%s, part)
             key = key // part
         end do
-        key = sha256_string(key)
-        if (file_exists(KEPT // key)) then
-            call read_file(KEPT // key, text)
-            read (text(:index(text, LINE_END) - 1), *) answer%is_translated, order, answer%status
-            answer%is_reversed = order == 1
-            answer%text = text(index(text, LINE_END) + 1:)
-            if (answer%is_translated .or. .not. answer%is_reversed) return
-        end if
+        call read_kept(sha256_string(key), answer, is_kept)          ! what older versions kept is right for a valid program
+        if (is_kept .and. answer%is_translated) return
+        key = sha256_string(key // ' both places')
+        call read_kept(key, answer, is_kept)
+        if (is_kept .and. (answer%is_translated .or. .not. answer%is_reversed)) return
         folder = work // '/gfortran'
         call make_folder(folder)
         do attempt = 0, 2                                    ! the mistakes are those in the first order
@@ -332,9 +366,11 @@ contains
         answer%is_translated = done%status == 0
         if (.not. answer%is_translated) then
             answer%text = all_errors(done%error)
-            if (answer%text == '' .and. (contains_str(done%error, 'internal compiler error') .or. &
+            if ((answer%text == '' .or. lacks_something(answer%text)) .and. (contains_str(done%error, 'internal compiler error') .or. &
+                contains_str(done%error, 'sorry, ') .or. contains_str(done%error, 'Sorry, ') .or. &
+                contains_str(done%error, 'Sorry: ') .or. &
                 contains_str(done%error, 'is not available for') .or. &
-                contains_str(done%error, '-mcmodel='))) answer%text = BREAKDOWN // LINE_END
+                contains_str(done%error, '-mcmodel='))) answer%text = answer%text // BREAKDOWN // LINE_END
         else if (this%is_run) then
             done = run(start_of(this) // folder // '/a', folder=folder, seconds=SECONDS)
             answer%status = done%status
@@ -348,6 +384,33 @@ contains
             LINE_END // answer%text)
         done = run('mv ' // KEPT // key // '.' // work(index(work, '-', back=.true.) + 1:) // ' ' // KEPT // key)
     end subroutine ask_gfortran
+
+    logical function lacks_something(errors)
+        !! Whether gfortran calls nothing a mistake, but is sorry for each error, since it does not have that yet.
+        character(*), intent(in) :: errors
+        type(string_list_t) :: lines
+        integer :: i
+        lines = split(errors, LINE_END)
+        lacks_something = lines%n > 0
+        do i = 1, lines%n
+            if (lines%items(i)%s == '') cycle
+            if (.not. contains_str(lines%items(i)%s, ' Sorry')) lacks_something = .false.
+        end do
+    end function lacks_something
+
+    subroutine read_kept(key, answer, is_kept)
+        character(*), intent(in) :: key
+        type(answer_t), intent(inout) :: answer
+        logical, intent(out) :: is_kept
+        character(len=:), allocatable :: text
+        integer :: order
+        is_kept = file_exists(KEPT // key)
+        if (.not. is_kept) return
+        call read_file(KEPT // key, text)
+        read (text(:index(text, LINE_END) - 1), *) answer%is_translated, order, answer%status
+        answer%is_reversed = order == 1
+        answer%text = text(index(text, LINE_END) + 1:)
+    end subroutine read_kept
 
     function files_of(this, folder, is_reversed) result(names)
         !! With a blank in front of each. A program that is no file gets one in `folder`.
@@ -399,24 +462,49 @@ contains
     end subroutine first_error
 
     function all_errors(text) result(errors)
-        !! A line `LINE MESSAGE` for each. The message stands behind the place `NAME:LINE:COLUMN:` or some lines further down.
+        !! A line `LINE MESSAGE` for each place of each error. The message stands behind the place `NAME:LINE:COLUMN:` or some lines
+        !! further down. With (1) and (2) in it there are two places, which the lines of the source between them show. Either of the
+        !! two statements can be called the mistake.
         character(*), intent(in) :: text
         character(len=:), allocatable :: errors, line, rest
         type(string_list_t) :: lines
-        integer :: i, at
+        integer :: i, at, shown, other
         errors = ''
         lines = split(text, LINE_END)
         at = 0
+        shown = 0
+        other = 0
         do i = 1, lines%n
             line = lines%items(i)%s
-            if (starts_with(line, ' ')) cycle            ! the source
+            if (starts_with(line, ' ')) then
+                call read_shown(line, shown, other)
+                cycle
+            end if
             call read_place(line, at, rest)
             if (starts_with(rest, 'error: ')) rest = 'Error: ' // rest(8:)
             if (starts_with(line, 'Error: ') .or. starts_with(line, 'Fatal Error: ')) rest = line
-            if (at > 0 .and. contains_str(rest, 'Error: ')) &
-                errors = errors // number(at) // ' ' // rest(index(rest, 'Error: ') + 7:) // LINE_END
+            if (at > 0 .and. contains_str(rest, 'Error: ')) then
+                rest = rest(index(rest, 'Error: ') + 7:) // LINE_END
+                errors = errors // number(at) // ' ' // rest
+                if (other > 0 .and. other /= at .and. contains_str(rest, '(2)')) errors = errors // number(other) // ' ' // rest
+            end if
+            if (contains_str(line, 'Error: ') .or. contains_str(line, 'Warning: ')) other = 0
         end do
     end function all_errors
+
+    subroutine read_shown(line, shown, other)
+        !! The message shows `  12 | end`, and below it `     |  2`. `shown`: the line of the source, `other`: that of the 2.
+        character(*), intent(in) :: line
+        integer, intent(inout) :: shown, other
+        integer :: bar
+        bar = index(line, '|')
+        if (bar < 2) return
+        if (line(:bar - 1) == '') then
+            if (verify(line(bar + 1:), ' 12') == 0 .and. scan(line(bar + 1:), '2') > 0) other = shown
+        else if (verify(line(:bar - 1), ' 0123456789') == 0) then
+            read (line(:bar - 1), *) shown
+        end if
+    end subroutine read_shown
 
     subroutine read_place(line, at, rest)
         !! `at` stays if the line does not begin with a place.

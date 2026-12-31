@@ -2,11 +2,9 @@
 fortfront/procedures/arrays_with_value_are_copies gfortran rejects arrays with VALUE, which Fortran 2008 allows
 gcc/associate_32.f03 assigns an array of another shape, which Fortran forbids
 gcc/associate_42.f90 a pointer assignment to an associate name, which is no pointer (11.1.3.3 of Fortran 2018)
-gcc/block_6.f08 a variable without declaration in BLOCK belongs to the host, as the comment in the file says. gfortran fails here
 gcc/class_78.f90 uses the result of a function that does not allocate it, which Fortran forbids
 gcc/class_dummy_6.f90 uses the size of an assumed-size array, which has none
 gcc/class_transformational_1.f90 passes the value of reshape to an allocatable argument, which Fortran forbids
-gcc/coarray_critical_3.f90 expects a status of the library of gfortran
 gcc/cshift_bounds_1.f90 assigns an array of shape (0,2) to one of shape (2,0), which ffc reports with -fbounds-check
 gcc/der_io_5.f90 an array constructor has the declared type of its values (7.8 of Fortran 2018), so it is not polymorphic and can be printed
 gcc/do_check_11.f90 the loop is reported before its first step, and gfortran reports it after the last one
@@ -41,7 +39,6 @@ gcc/record_marker_3.f90 -frecord-marker=8 has no effect, the marks have 4 bytes
 gcc/round_3.f08 finds the form of G by rounded decimal numbers, and ffc by the exact value
 gcc/select_type_30.f03 passes an associate name, which is no pointer, to a pointer argument
 gcc/short_circuiting_2.f90 the order in which the operands of .and. and .or. are evaluated is free
-gcc/short_circuiting_3.f90 the order in which the operands of .and. and .or. are evaluated is free
 gcc/sizeof_6.f90 expects the bytes that the descriptors of gfortran have
 gcc/typebound_operator_15.f90 a private binding is overridden in another module, against 7.5.7.3 of Fortran 2023
 gcc/unformatted_subrecord_1.f90 -fmax-subrecord-length has no effect, records are not split
@@ -205,7 +202,6 @@ libgomp/omp_workshare2.f varies: prints which thread does which section
 libgomp/rwlock_1.f90 varies: gfortran itself often ends with status 2 or 3, as its asynchronous READ loses values
 gcc/gomp/adjust-args-4.f90 invalid: passes an array to a scalar argument
 gcc/gomp/adjust-args-5.f90 invalid: passes an array to a scalar argument
-gcc/gomp/warn_truncated.f90 invalid: a line with more than 132 characters, gfortran accepts it only with -w
 gcc/ieee/ieee_8.f90 invalid: a dummy argument in a constant expression
 gcc/pr117797.f90 invalid: compares arrays with 8 and 4 elements
 libgomp/async_io_3.f90 gfortran ends with status 0 after the run-time error that the test expects
@@ -223,6 +219,24 @@ gcc/PR100914.f90 varies: the C part needs _Float128, which clang on ARM64 does n
 gcc/c-interop/typecodes-scalar-float128.f90 varies: the C part needs _Float128, which clang on ARM64 does not have
 gcc/c-interop/typecodes-array-float128.f90 varies: the C part needs _Float128, which clang on ARM64 does not have
 gcc/finalize_51.f90 varies: prints a value of a function result that has none yet
+gcc/cray_pointers_3.f90 invalid only without -fcray-pointer. ffc takes Cray pointers without an option
+gcc/dec_static_3.f90 invalid only without -fdec-static. ffc takes these attributes without an option
+gcc/dollar_sym_1.f90 invalid only without -fdollar-ok. ffc takes $ in names without an option
+gcc/dollar_sym_3.f invalid only without -fdollar-ok. ffc takes $ in names without an option
+gcc/equiv_pure.f90 a pure procedure can use a module whose variables share memory
+gcc/invalid_name.f90 a name with _ at its beginning, which LFortran takes
+gcc/pr122957.f90 only a limit of gfortran: defined output with -fdefault-integer-8
+gcc/pr39695_1.f90 procedure(sin), pointer :: f, which the standard allows, as sin is a specific name
+gcc/proc_ptr_14.f90 pointer :: f and external :: f with -std=f95. ffc reports the first of the two statements, gfortran the second one
+gcc/public_private_module.f90 the name of a module in a public statement, which 8.6.1 of Fortran 2018 allows
+gcc/realloc_on_assign_21.f90 invalid only with -fno-realloc-lhs
+gcc/string_1.f90 expects that a text is too large for addresses with 4 bytes
+gcc/submodule_21.f08 a submodule of a module without separate procedures, which Fortran allows
+gcc/submodule_33.f08 a procedure of a submodule can have the name of one of its host
+gcc/weak-3.f90 a hint for the linker of gfortran
+gcc/gomp/52-deps.f90 invalid only without -fopenmp-allocators
+gcc/gomp/allocate-16.f90 invalid only without -fopenmp-allocators
+gcc/gomp/allocators-4.f90 invalid only without -fopenmp-allocators
 lfortran/functions_09 varies: prints variables without a value
 lfortran/select_type_05 varies: prints a variable without a value
 lfortran/save_41 varies: gfortran takes bounds from objects that it has not yet allocated, as the comment in the file says

@@ -1,6 +1,7 @@
 module suite_judge
     !! One program of a suite with ffc and with gfortran. What gfortran says is kept in build/gfortran, so only the first run is slow.
     use, intrinsic :: iso_fortran_env, only: real128
+    use, intrinsic :: iso_fortran_env, only: int64
     use fortstd_hash, only: sha256_string
     use fortstd_string, only: string_list_t, split, starts_with, ends_with, contains_str, to_lower
     use fortstd_system, only: file_exists
@@ -112,7 +113,10 @@ contains
             verdict = merge(REJECTED, BROKEN, at > 0)
             reason = 'line ' // number(at) // ': ' // message
             if (at == 0) reason = 'status ' // number(done%status) // ' ' // message
-            if (at > 0 .and. is_expected(this, at)) verdict = RIGHT  ! though the installed gfortran does not find it yet
+            if (at > 0 .and. is_expected(this, at)) then
+                verdict = RIGHT                      ! though the installed gfortran does not find it yet
+                return
+            end if
             if (at == 0 .or. expected%is_translated .or. this%is_judged_by_itself) return
             if (is_judged_by_itself .and. .not. is_named(at, expected%text)) return
             reason = reason // ', gfortran: line ' // first_line(expected%text)
@@ -174,11 +178,15 @@ contains
         integer, intent(in) :: at
         character(len=:), allocatable :: text
         type(string_list_t) :: lines
+        integer :: i
         is_expected = .false.
-        if (.not. contains_str(this%folder, 'sources/gcc') .or. allocated(this%text) .or. this%files%n /= 1) return
-        call read_file(this%folder // '/' // this%files%items(1)%s, text)
-        lines = split(text, LINE_END)
-        if (at <= lines%n) is_expected = contains_str(lines%items(at)%s, 'dg-error')
+        if (at < 1 .or. .not. contains_str(this%folder, 'sources/gcc') .or. allocated(this%text)) return
+        do i = 1, this%files%n                       ! the others are modules that it uses
+            if (.not. ends_with(this%name, this%files%items(i)%s)) cycle
+            call read_file(this%folder // '/' // this%files%items(i)%s, text)
+            lines = split(text, LINE_END)
+            if (at <= lines%n) is_expected = contains_str(lines%items(at)%s, 'dg-error')
+        end do
     end function is_expected
 
     logical function shall_be_valid(this)
@@ -554,6 +562,10 @@ contains
         type(string_list_t) :: a, b
         integer :: i
         text = ''
+        if (max(len(got, int64), len(expected, int64)) > huge(i)) then
+            text = 'another text of more than 2 GB'
+            return
+        end if
         a = split(got, LINE_END)
         b = split(expected, LINE_END)
         do i = 1, max(a%n, b%n)

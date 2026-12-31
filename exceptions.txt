@@ -1,5 +1,6 @@
 # SUITE/NAME REASON: programs with which ffc shall not do what the suite expects. The reason is a decision, not a defect
 fortfront/procedures/arrays_with_value_are_copies gfortran rejects arrays with VALUE, which Fortran 2008 allows
+fortfront/texts/huge_intrinsic_2 prints a record of 2147483648 characters, and ffc ends with a message beyond 2147483646
 gcc/associate_32.f03 assigns an array of another shape, which Fortran forbids
 gcc/associate_42.f90 a pointer assignment to an associate name, which is no pointer (11.1.3.3 of Fortran 2018)
 gcc/class_78.f90 uses the result of a function that does not allocate it, which Fortran forbids
@@ -244,3 +245,55 @@ lfortran/save_42 varies: gfortran takes bounds from objects that it has not yet 
 lfortran/intrinsics_24 varies: prints the clock
 lfortran/cpu_time_01 varies: prints the time that it needs
 lfortran/legacy_array_sections_14 varies: limits the stack of the system, and on macOS the system refuses that while a program uses one of its own
+gcc/arithmetic_overflow_2.f90 prints -x with an infinite constant x, which gfortran takes outside of arrays
+gcc/assign_3.f90 a variable that shares its memory with the one of the statement assign, so it has the label, too
+gcc/associate_39.f90 two mistakes, and ffc reports the missing end associate first
+gcc/associate_4.f08 two mistakes, and ffc reports the missing end associate first
+gcc/bind_c_usage_6.f03 several mistakes, and ffc reports the procedure that is declared twice first
+gcc/bom_error.f90 a mark for UTF-16 in a file without it. ffc reports the first line, gfortran the second one
+gcc/common_3.f90 an equivalence that contradicts itself. ffc reports its line, gfortran the one of the common block
+gcc/continuation_2.f90 a statement in two lines. ffc reports the second one, where the mistake is
+gcc/do_check_16.f90 inquire (iolength=n) i does not change i
+gcc/do_concurrent_1.f90 several mistakes, and ffc reports a wrong end first
+gcc/equiv_1.f90 several mistakes, and ffc reports the first equivalence, gfortran the second one
+gcc/error_recovery_3.f90 the program ends in the middle of a statement. ffc reports the end, gfortran the statement
+gcc/extends_15.f90 two mistakes, and ffc reports the statement at a wrong place first
+gcc/external_implicit_none.f90 an external name without a type. ffc reports where a value of it is used
+gcc/func_decl_4.f90 two mistakes, and ffc reports the first one
+gcc/g77/980616-0.f two mistakes, and ffc reports the missing end first
+gcc/goacc/branch.f95 a construct and a directive that cross each other. ffc reports the end of the directive
+gcc/inline_matmul_1.f90 varies: assigns an array of shape (3,4) to one of shape (4,4), which Fortran forbids
+gcc/interface_24.f90 several mistakes, and ffc reports a wrong end first
+gcc/pr103286.f90 two mistakes, and ffc reports the first one
+gcc/pr103608.f90 several mistakes, and ffc reports the assignment first
+gcc/pr103694.f90 two mistakes, and ffc reports the division by zero first
+gcc/pr107423.f90 two mistakes, and ffc reports the first one
+gcc/pr107995.f90 n(n) = 1 for an integer n. ffc reports this line, gfortran the declaration
+gcc/pr56007.f90 several mistakes, and ffc reports the statement that is not complete first
+gcc/pr86551.f90 two mistakes, and ffc reports the declaration first
+gcc/pr87907.f90 two mistakes, and ffc reports the call first
+gcc/pr91960_2.f90 a constant without a constant value. ffc reports it, gfortran the variable that starts with it
+gcc/proc_ptr_result_8.f90 compares a procedure pointer with a number, which is no Fortran
+gcc/result_1.f90 several mistakes, and ffc reports a wrong end first
+gcc/result_2.f90 two mistakes, and ffc reports a wrong end first
+gcc/select_type_20.f90 two mistakes, and ffc reports the missing end first
+gcc/select_type_29.f03 two mistakes, and ffc reports the missing end select first
+gcc/spellcheck-structure.f90 several mistakes, and ffc reports a statement at a wrong place first
+gcc/stmt_func_1.f90 a variable with the attribute allocatable that is called. ffc reports the call, gfortran the declaration
+gcc/submodule_20.f08 several mistakes, and ffc reports the function without a type first
+gcc/typebound_call_29.f90 two mistakes, and ffc reports the unknown procedure first
+gcc/typebound_operator_2.f03 several mistakes, and ffc reports the first one
+gcc/unexpected_eof_4.f90 the program ends within a text. ffc reports the end, gfortran the beginning of the text
+gcc/unsigned_37.f90 invalid only without -funsigned. ffc has unsigned numbers without an option
+gcc/gomp/adjust-args-11.f90 several mistakes, and ffc reports an argument of the wrong rank first
+gcc/gomp/udr2.f90 several mistakes, and ffc reports an unknown directive first
+lfortran/real128_intrinsic_math_03 exp2, which is intrinsic only in LFortran
+lfortran/template_04 the name matrix_subtraction_tmpl in a public statement, which nothing declares
+lfortran/template_07 an operator that its module keeps private
+lfortran/template_array_01 changes an argument with intent(in), which Fortran forbids
+lfortran/template_array_03 a dummy argument with the attribute parameter, which Fortran forbids
+lfortran/template_sort_01 the name qsort in a public statement, which nothing declares
+lfortran/template_travel_02 an instance of a template that its module keeps private
+lfortran/template_triple a dummy argument with the name of its type, which hides it
+lfortran/test_unsigned type(unsigned) and functions _lfortran_... of LFortran, which are no Fortran
+lfortran/trig_halfrev_reduction_01 expects sinpi(1.0) = 0.0 in a constant, and gfortran and ffc give -0.0

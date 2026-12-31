@@ -1,2 +1,2 @@
-classes/operands_of_an_operator_of_a_type_once	accepts invalid
 procedures/arrays_with_value_are_copies	accepts invalid
+texts/huge_intrinsic_2	wrong

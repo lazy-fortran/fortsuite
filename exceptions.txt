@@ -219,3 +219,14 @@ libgomp/appendix-a/a.22.7.f90 varies: which thread enters the critical region fi
 gcc/namelist_66.f90 varies: it prints components without a value
 gcc/gomp/omp_parse1.f90 invalid: a word in two lines without & in the second one, F2023 6.3.2.4. flang and ifx reject it
 lfortran/intrinsics_389 varies: prints addresses
+gcc/PR100914.f90 varies: the C part needs _Float128, which clang on ARM64 does not have
+gcc/c-interop/typecodes-scalar-float128.f90 varies: the C part needs _Float128, which clang on ARM64 does not have
+gcc/c-interop/typecodes-array-float128.f90 varies: the C part needs _Float128, which clang on ARM64 does not have
+gcc/finalize_51.f90 varies: prints a value of a function result that has none yet
+lfortran/functions_09 varies: prints variables without a value
+lfortran/select_type_05 varies: prints a variable without a value
+lfortran/save_41 varies: gfortran takes bounds from objects that it has not yet allocated, as the comment in the file says
+lfortran/save_42 varies: gfortran takes bounds from objects that it has not yet allocated, as the comment in the file says
+lfortran/intrinsics_24 varies: prints the clock
+lfortran/cpu_time_01 varies: prints the time that it needs
+lfortran/legacy_array_sections_14 varies: limits the stack of the system, and on macOS the system refuses that while a program uses one of its own

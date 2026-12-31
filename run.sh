@@ -16,7 +16,7 @@ suite=${SUITE:-*}
 # Changes only when ffc does, because a pass holds until then
 note_compiler() {
   [ -n "$FFC" ] || { echo "no ffc: build it as its README says, or name its folder bin in FFC" >&2; exit 1; }
-  cat "$FFC/../ffc" "$FFC/../fortran_to_a2" "$FFC/../library.x86_64" | sha256sum > compiler.txt.new
+  cat "$FFC/../ffc" "$FFC/../fortran_to_a2" "$FFC"/../library.* | sha256sum > compiler.txt.new
   if cmp -s compiler.txt.new compiler.txt; then rm compiler.txt.new; else mv compiler.txt.new compiler.txt; fi
 }
 
@@ -34,7 +34,7 @@ case ${1:-} in
   results) fo run summary gcc libgomp lfortran fortfront ;;
   groups)
     # shellcheck disable=SC2086
-    grep -arhvP '^right\t' build/verdicts/$suite | sed -E 's/line [0-9]+: //; s/, gfortran: .*//; s/[0-9]+/N/g' |
+    grep -arhv "^right$(printf '\t')" build/verdicts/$suite | sed -E 's/line [0-9]+: //; s/, gfortran: .*//; s/[0-9]+/N/g' |
       sed -E "s/'[^']*'/'...'/g; s|/[^ ]*/||g" | cut -c1-100 | sort | uniq -c | sort -rn | head -40 ;;
   *) sed -n '/^#   /s/^# *//p' "$0"; exit 1 ;;
 esac

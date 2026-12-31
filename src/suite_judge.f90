@@ -11,8 +11,8 @@ module suite_judge
     public :: test_suite, absolute, variable, VERDICTS, VERDICT_FOLDER
 
     character(*), parameter :: LINE_END = new_line('a'), TAB = achar(9)
-    character(*), parameter :: LIMIT = 'prlimit --as=16000000000 --fsize=100000000 --core=0 '
     character(*), parameter :: VERDICT_FOLDER = 'build/verdicts/', KEPT = 'build/gfortran/'
+    character(*), parameter :: BREAKDOWN = 'gfortran breaks down'
     character(*), parameter :: THREADS = 'env OMP_NUM_THREADS=4 '
     integer, parameter :: SECONDS = 20
 
@@ -97,9 +97,10 @@ contains
         type(answer_t) :: expected
         type(run_t) :: done
         integer :: at
-        logical :: is_right
+        logical :: is_right, is_judged_by_itself
         reason = ''
         call ask_gfortran(this, expected)
+        is_judged_by_itself = this%is_judged_by_itself .or. has_no_answer(expected)
         folder = work // '/ffc'
         call make_folder(folder)
         command = absolute(variable('FFC', '../ffc/build/ffc/bin')) // '/gfortran -w' // joined(this%options) // language_of(this)
@@ -110,7 +111,7 @@ contains
             verdict = merge(REJECTED, BROKEN, at > 0)
             reason = 'line ' // number(at) // ': ' // message
             if (at == 0) reason = 'status ' // number(done%status) // ' ' // message
-            if (at == 0 .or. expected%is_translated .or. this%is_judged_by_itself) return
+            if (at == 0 .or. expected%is_translated .or. is_judged_by_itself) return
             reason = reason // ', gfortran: line ' // first_line(expected%text)
             verdict = merge(RIGHT, OTHER_LINE, first_line(expected%text) == '' .or. &      ! gfortran names none
                 starts_with(expected%text, number(at) // ' ') .or. &
@@ -119,7 +120,7 @@ contains
         end if
         verdict = ACCEPTED_INVALID
         reason = 'gfortran: line ' // first_line(expected%text)
-        if (.not. (expected%is_translated .or. this%is_judged_by_itself)) return
+        if (.not. (expected%is_translated .or. is_judged_by_itself)) return
         verdict = RIGHT
         reason = ''
         if (.not. this%is_run) return
@@ -130,18 +131,21 @@ contains
             expected%text = done%output
         else
             is_right = done%status == expected%status .or. (this%may_fail .and. done%status /= 0 .and. expected%status /= 0)
-            if (any(expected%status == [124, 134, 136, 139]) .and. .not. this%may_fail) then
+            if (any(expected%status == [124, 134, 136, 138, 139]) .and. .not. this%may_fail) then
                 verdict = NO_JUDGE
                 reason = 'gfortran: status ' // number(expected%status)
             end if
         end if
         ! the program checks its results, and gfortran fails
-        if ((this%is_judged_by_itself .or. (verdict == NO_JUDGE .and. checks_itself(this))) .and. &
+        if ((is_judged_by_itself .or. (verdict == NO_JUDGE .and. checks_itself(this))) .and. &
             .not. this%may_fail .and. done%status == 0 .and. .not. is_right) then
             verdict = RIGHT
             return
         end if
         if (verdict == NO_JUDGE) return
+        ! gfortran fails in a program of its own suite
+        if (.not. is_right .and. contains_str(this%folder, 'sources/gcc') .and. .not. this%may_fail .and. &
+            done%status == 0 .and. checks_itself(this)) return
         if (.not. is_right) then
             verdict = WRONG
             reason = 'status ' // number(done%status) // ' instead of ' // number(expected%status) // ' ' // &
@@ -156,12 +160,21 @@ contains
         end if
     end subroutine judge
 
+    pure logical function has_no_answer(expected)
+        !! Whether gfortran rejects the program because this processor has no reals of 10 bytes, which ffc has everywhere, or breaks
+        !! down.
+        type(answer_t), intent(in) :: expected
+        has_no_answer = .not. expected%is_translated .and. (index(expected%text, 'ind 10 not supported') > 0 .or. &
+            index(expected%text, 'Invalid real kind 10 ') > 0 .or. index(expected%text, 'REAL*10 not supported') > 0 .or. &
+            index(expected%text, BREAKDOWN) > 0)
+    end function has_no_answer
+
     function start_of(this) result(command)
         !! In front of the program. fo sets one thread, with which no mistake of OpenMP can be seen.
         type(case_t), intent(in) :: this
         character(len=:), allocatable :: command
-        command = LIMIT
-        if (has_threads(this)) command = LIMIT // THREADS
+        command = 'sh ' // absolute('limited.sh') // ' '
+        if (has_threads(this)) command = command // THREADS
     end function start_of
 
     logical function has_threads(this)
@@ -319,6 +332,9 @@ contains
         answer%is_translated = done%status == 0
         if (.not. answer%is_translated) then
             answer%text = all_errors(done%error)
+            if (answer%text == '' .and. (contains_str(done%error, 'internal compiler error') .or. &
+                contains_str(done%error, 'is not available for') .or. &
+                contains_str(done%error, '-mcmodel='))) answer%text = BREAKDOWN // LINE_END
         else if (this%is_run) then
             done = run(start_of(this) // folder // '/a', folder=folder, seconds=SECONDS)
             answer%status = done%status

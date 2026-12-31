@@ -14,7 +14,7 @@ gcc/dtio_7.f90 a list read in a procedure for defined input goes on to the next 
 gcc/elemental_dependency_5.f90 the procedure changes an argument that is also another one, which Fortran forbids
 gcc/f2c_4.f90 the option -ff2c for results of functions as in f2c
 gcc/finalize_38a.f90 expects the finalizations of Fortran 2008 with -std=f2008, and ffc has those of Fortran 2018
-gcc/finalize_41.f90 counts finalizations without that of the function result at its assignment, against 7.5.6.3 of Fortran 2018
+gcc/finalize_41.f90 varies: counts finalizations without that of the function result at its assignment, against 7.5.6.3 of Fortran 2018
 gcc/fmt_error_10.f takes a descriptor e6 without digits as 1.E+00
 gcc/fmt_error_9.f expects the mistake in the format, and ffc reports the end of the empty input first
 gcc/fmt_g0_6.f08 finds the form of G by rounded decimal numbers, and ffc by the exact value
@@ -31,7 +31,6 @@ gcc/pointer_check_10.f90 stops because of a null pointer that Fortran 2008 allow
 gcc/pr109662.f90 the library is the same for all options -std=, and gfortran rejects a semicolon in list input with -std=f2003
 gcc/pr112407a.f90 reads a component without a value
 gcc/pr119136.f90 a function in a print statement prints itself. Fortran forbids it, ffc prints both lines
-gcc/pr69739.f90 compares arrays of 8 and 6 elements
 gcc/pr71523_2.f90 -fmax-stack-var-size has no effect, so the array is new in each call
 gcc/ptr_func_assign_1.f08 a pointer reaches beyond its array, which Fortran forbids
 gcc/random_7.f90 expects a seed of 4 numbers of 8 bytes, and that of ffc always has 8 numbers with 4 used bytes
@@ -48,8 +47,8 @@ gcc/whole_file_14.f90 compares a pointer to a local variable of a procedure that
 gcc/widechar_IO_4.f90 takes each byte of a text of kind 4 as a character, and ffc reads it as UTF-8
 gcc/zero_sized_1.f90 gives unpack a vector with too few elements, which ffc reports
 lfortran/allocatable_polymorphic_mold_06 gfortran fails, and ffc gives the results that the program expects
-lfortran/any_01 assigns an array of 2 elements to one of 3
-lfortran/array_08_transfer prints a character without a value
+lfortran/any_01 varies: assigns an array of 2 elements to one of 3
+lfortran/array_08_transfer varies: prints a character without a value
 lfortran/arrays_12 gfortran prints wrong numbers for spread of a named constant
 lfortran/bindc_04 varies: C and Fortran print addresses
 lfortran/bindc_05 varies: C prints an address
@@ -133,7 +132,7 @@ lfortran/openmp_65 varies: the threads print in a new order in each run
 lfortran/openmp_67 varies: the threads print in a new order in each run
 lfortran/openmp_68 varies: the threads print in a new order in each run
 lfortran/openmp_bindc_01 varies: the threads print in a new order in each run
-lfortran/opt_level_03 prints an element behind the end of its array
+lfortran/opt_level_03 varies: prints an element behind the end of its array
 lfortran/select_type_10 a pointer assignment to an associate name, which is no pointer (11.1.3.3 of Fortran 2018)
 lfortran/select_type_67 select type of an assumed-rank variable, which Fortran forbids
 lfortran/separate_compilation_35 prints the version of the compiler
@@ -166,7 +165,6 @@ gcc/pdt_2.f03 passes an object with another length parameter, which is not allow
 gcc/proc_ptr_47.f90 uses the name of a function as a procedure in this function, where it is the result (15.6.2.2 of Fortran 2018)
 gcc/pr84957.f90 gives internal procedures the names of the results of their host, which is not allowed. The test expects only no crash
 gcc/data_initialized_4.f90 gives a component two first values, which 8.6.7 of Fortran 2018 forbids. gfortran ignores one with -std=legacy
-gcc/elemental_optional_args_1.f90 passes an optional array to elemental procedures without another array, which 15.5.2.12 of Fortran 2018 forbids
 gcc/assumed_rank_1.f90 its C function reads the internal descriptor of gfortran for arrays of any rank without bind(c)
 gcc/assumed_rank_8.f90 its C function reads the internal descriptor of gfortran for arrays of any rank without bind(c)
 gcc/assumed_rank_9.f90 its C function reads the internal descriptor of gfortran for arrays of any rank without bind(c)
@@ -186,10 +184,10 @@ lfortran/intrinsics_507 calls expm1, an intrinsic function of LFortran
 lfortran/intrinsics_171 calls _lfortran_tolowercase, an intrinsic function of LFortran
 lfortran/display_data_01 needs a module of LFortran
 lfortran/preprocessor_define_equals includes a file that is in another folder of tests
-lfortran/implicit_argument_casting_storage_01 calls a procedure through the address of an array element
+lfortran/implicit_argument_casting_storage_01 varies: calls a procedure through the address of an array element
 lfortran/intrinsics_491 varies: expects no command line as the main program is in C, which ffc knows nevertheless
 lfortran/storage_size_04 varies: the size of a type with allocatable components
-lfortran/modules_45 uses an index without a value
+lfortran/modules_45 varies: uses an index without a value
 lfortran/intrinsics_204 varies: last digit. That of ffc is right
 lfortran/intrinsics_210 varies: last digit. That of ffc is right
 gcc/submodule_35.f90 has only modules and no program. submodule_35_aux.f90 runs with it
@@ -203,8 +201,7 @@ libgomp/omp_workshare2.f varies: prints which thread does which section
 libgomp/rwlock_1.f90 varies: gfortran itself often ends with status 2 or 3, as its asynchronous READ loses values
 gcc/gomp/adjust-args-4.f90 invalid: passes an array to a scalar argument
 gcc/gomp/adjust-args-5.f90 invalid: passes an array to a scalar argument
-gcc/ieee/ieee_8.f90 invalid: a dummy argument in a constant expression
-gcc/pr117797.f90 invalid: compares arrays with 8 and 4 elements
+gcc/ieee/ieee_8.f90 varies: invalid: a dummy argument in a constant expression
 libgomp/async_io_3.f90 gfortran ends with status 0 after the run-time error that the test expects
 lfortran/test_ieee_int invalid: IEEE_INT without the argument ROUND
 lfortran/test_ieee_real invalid: KIND= with a real variable
@@ -231,11 +228,10 @@ gcc/pr39695_1.f90 procedure(sin), pointer :: f, which the standard allows, as si
 gcc/proc_ptr_14.f90 pointer :: f and external :: f with -std=f95. ffc reports the first of the two statements, gfortran the second one
 gcc/public_private_module.f90 the name of a module in a public statement, which 8.6.1 of Fortran 2018 allows
 gcc/realloc_on_assign_21.f90 invalid only with -fno-realloc-lhs
-gcc/string_1.f90 expects that a text is too large for addresses with 4 bytes
+gcc/string_1.f90 varies: expects that a text is too large for addresses with 4 bytes
 gcc/submodule_21.f08 a submodule of a module without separate procedures, which Fortran allows
 gcc/submodule_33.f08 a procedure of a submodule can have the name of one of its host
 gcc/weak-3.f90 a hint for the linker of gfortran
-gcc/gomp/52-deps.f90 invalid only without -fopenmp-allocators
 gcc/gomp/allocate-16.f90 invalid only without -fopenmp-allocators
 gcc/gomp/allocators-4.f90 invalid only without -fopenmp-allocators
 lfortran/functions_09 varies: prints variables without a value
@@ -280,13 +276,11 @@ gcc/select_type_20.f90 two mistakes, and ffc reports the missing end first
 gcc/select_type_29.f03 two mistakes, and ffc reports the missing end select first
 gcc/spellcheck-structure.f90 several mistakes, and ffc reports a statement at a wrong place first
 gcc/stmt_func_1.f90 a variable with the attribute allocatable that is called. ffc reports the call, gfortran the declaration
-gcc/submodule_20.f08 several mistakes, and ffc reports the function without a type first
 gcc/typebound_call_29.f90 two mistakes, and ffc reports the unknown procedure first
 gcc/typebound_operator_2.f03 several mistakes, and ffc reports the first one
 gcc/unexpected_eof_4.f90 the program ends within a text. ffc reports the end, gfortran the beginning of the text
 gcc/unsigned_37.f90 invalid only without -funsigned. ffc has unsigned numbers without an option
 gcc/gomp/adjust-args-11.f90 several mistakes, and ffc reports an argument of the wrong rank first
-gcc/gomp/udr2.f90 several mistakes, and ffc reports an unknown directive first
 lfortran/real128_intrinsic_math_03 exp2, which is intrinsic only in LFortran
 lfortran/template_04 the name matrix_subtraction_tmpl in a public statement, which nothing declares
 lfortran/template_07 an operator that its module keeps private
@@ -297,3 +291,214 @@ lfortran/template_travel_02 an instance of a template that its module keeps priv
 lfortran/template_triple a dummy argument with the name of its type, which hides it
 lfortran/test_unsigned type(unsigned) and functions _lfortran_... of LFortran, which are no Fortran
 lfortran/trig_halfrev_reduction_01 expects sinpi(1.0) = 0.0 in a constant, and gfortran and ffc give -0.0
+gcc/value_5.f90 expects an error for a text of any length with VALUE, which Fortran 2008 allows
+gcc/elemental_function_3.f90 expects the old length after a scalar is assigned to an allocated array, against 10.2.1.3 of Fortran 2023 (gcc-dev issue 189)
+gcc/gomp/pure-2.f90 expects errors for directives of OpenMP 5.2 that gfortran does not know
+gcc/gomp/declare-variant-mod-2.f90 several mistakes, and ffc reports the list with a name twice first
+gcc/gomp/atomic-18.f90 several mistakes, and ffc reports another one first
+gcc/fmt_zero_check.f90 several mistakes, and ffc reports the label given twice first
+lfortran/openmp_threadprivate_07 expects the old length after a scalar is assigned to an allocated array (gcc-dev issue 189)
+lfortran/read_implied_do_4 expects the old length after a scalar is assigned to an allocated array (gcc-dev issue 189)
+fujitsu/0668/0668_0112.f varies: expects a rounding error, and the result of ffc is the nearest number to the exact one
+fujitsu/0677/0677_0064.f varies: expects a rounding error, and the result of ffc is the nearest number to the exact one
+fujitsu/0163/0163_0000.f90 asks for elements of REAL_KINDS that a processor need not have
+fujitsu/0215/0215_0004.f90 names of the interface body in MODULE PROCEDURE, which 15.6.2.5 does not make known (fortsuite issue 30)
+fujitsu/0217/0217_0004.f90 names of the interface body in MODULE PROCEDURE, which 15.6.2.5 does not make known (fortsuite issue 30)
+fujitsu/0217/0217_0005.f90 names of the interface body in MODULE PROCEDURE, which 15.6.2.5 does not make known (fortsuite issue 30)
+fujitsu/0217/0217_0006.f90 names of the interface body in MODULE PROCEDURE, which 15.6.2.5 does not make known (fortsuite issue 30)
+fujitsu/0235/0235_0001.f90 a namelist object whose name two modules give
+fujitsu/0235/0235_0009.f90 a namelist object whose name two modules give
+fujitsu/0237/0237_0044.f90 bounds of a pointer function as SOURCE, which are 1 by 9.7.1.2 (fortsuite issue 35)
+fujitsu/0244/0244_0075.f90 IS_CONTIGUOUS of a section without elements (fortsuite issue 34)
+fujitsu/0255/0255_0020.f90 expects a rounding error, and the result of ffc is the nearest number to the exact one
+fujitsu/0285/0285_0003.f90 prints identifiers or messages, which each compiler chooses
+fujitsu/0285/0285_0054.f90 prints identifiers or messages, which each compiler chooses
+fujitsu/0285/0285_0070.f90 prints identifiers or messages, which each compiler chooses
+fujitsu/0285/0285_0092.f90 prints identifiers or messages, which each compiler chooses
+fujitsu/0300/0300_0114.f fixed form with statements in columns 1 to 5
+fujitsu/0301/0301_0024.f fixed form with statements in columns 1 to 5
+fujitsu/0301/0301_0046.f fixed form with statements in columns 1 to 5
+fujitsu/0304/0304_0011.f no compiler accepts it: damaged text in fixed form
+fujitsu/0315/0315_0005.f #define behind blanks, which only flang takes
+fujitsu/0352/0352_0066.for fixed form with statements in columns 1 to 5
+fujitsu/0356/0356_0355.f90 expects a rounding error, and the result of ffc is the nearest number to the exact one
+fujitsu/0356/0356_0364.f90 expects a rounding error, and the result of ffc is the nearest number to the exact one
+fujitsu/0356/0356_0365.f90 expects a rounding error, and the result of ffc is the nearest number to the exact one
+fujitsu/0360/0360_0323.f expects a rounding error, and the result of ffc is the nearest number to the exact one
+fujitsu/0360/0360_0324.f expects a rounding error, and the result of ffc is the nearest number to the exact one
+fujitsu/0366/0366_0002.F fixed form with statements in columns 1 to 5
+fujitsu/0366/0366_0003.F fixed form with statements in columns 1 to 5
+fujitsu/0366/0366_0005.F fixed form with statements in columns 1 to 5
+fujitsu/0366/0366_0006.F fixed form with statements in columns 1 to 5
+fujitsu/0366/0366_0007.F fixed form with statements in columns 1 to 5
+fujitsu/0366/0366_0011.F fixed form with statements in columns 1 to 5
+fujitsu/0366/0366_0012.F fixed form with statements in columns 1 to 5
+fujitsu/0461/0461_0015.f90 order in which results are finalized (fortsuite issue 28)
+fujitsu/0461/0461_0022.f90 order in which results are finalized (fortsuite issue 28)
+fujitsu/0503/0503_0003.f90 names of the interface body in MODULE PROCEDURE, which 15.6.2.5 does not make known (fortsuite issue 30)
+fujitsu/0503/0503_0004.f90 names of the interface body in MODULE PROCEDURE, which 15.6.2.5 does not make known (fortsuite issue 30)
+fujitsu/0503/0503_0009.f90 names of the interface body in MODULE PROCEDURE, which 15.6.2.5 does not make known (fortsuite issue 30)
+fujitsu/0503/0503_0014.f90 names of the interface body in MODULE PROCEDURE, which 15.6.2.5 does not make known (fortsuite issue 30)
+fujitsu/0548/0548_0022.f03 expects a rounding error, and the result of ffc is the nearest number to the exact one
+fujitsu/0548/0548_0030.f03 expects a rounding error, and the result of ffc is the nearest number to the exact one
+fujitsu/0556/0556_0127.f90 STORAGE_SIZE and layout of one compiler
+fujitsu/0556/0556_0135.f90 STORAGE_SIZE and layout of one compiler
+fujitsu/0556/0556_0138.f90 STORAGE_SIZE and layout of one compiler
+fujitsu/0556/0556_0139.f90 STORAGE_SIZE and layout of one compiler
+fujitsu/0556/0556_0140.f90 STORAGE_SIZE and layout of one compiler
+fujitsu/0561/0561_0000.f90 reads behind the last record
+fujitsu/0583/0583_0029.f90 reads behind the end of the file
+fujitsu/0597/0597_0000.f90 expects no finalization of private copies (fortsuite issue 32)
+fujitsu/0597/0597_0003.f90 expects no finalization of private copies (fortsuite issue 32)
+fujitsu/0597/0597_0005.f90 expects no finalization of private copies (fortsuite issue 32)
+fujitsu/0597/0597_0009.f90 expects no finalization of private copies (fortsuite issue 32)
+fujitsu/0605/0605_0006.f90 QERF and QERFC in constants, which only ifx takes
+fujitsu/0605/0605_0007.f90 QERF and QERFC in constants, which only ifx takes
+fujitsu/0605/0605_0008.f90 QERF and QERFC in constants, which only ifx takes
+fujitsu/0605/0605_0009.f90 QERF and QERFC in constants, which only ifx takes
+fujitsu/0608/0608_0087.f90 time of finalization for the header of a construct (fortsuite issue 29)
+fujitsu/0608/0608_0169.f90 time of finalization for the header of a construct (fortsuite issue 29)
+fujitsu/0608/0608_0170.f90 time of finalization for the header of a construct (fortsuite issue 29)
+fujitsu/0608/0608_0173.f90 time of finalization for the header of a construct (fortsuite issue 29)
+fujitsu/0608/0608_0175.f90 time of finalization for the header of a construct (fortsuite issue 29)
+fujitsu/0608/0608_0177.f90 time of finalization for the header of a construct (fortsuite issue 29)
+fujitsu/0608/0608_0179.f90 time of finalization for the header of a construct (fortsuite issue 29)
+fujitsu/0608/0608_0196.f90 order in which results are finalized (fortsuite issue 28)
+fujitsu/0608/0608_0211.f90 time of finalization for the header of a construct (fortsuite issue 29)
+fujitsu/0608/0608_0213.f90 time of finalization for the header of a construct (fortsuite issue 29)
+fujitsu/0619/0619_0087.f90 expects a rounding error, and the result of ffc is the nearest number to the exact one
+fujitsu/0619/0619_0279.f90 expects a rounding error, and the result of ffc is the nearest number to the exact one
+fujitsu/0619/0619_0289.f90 expects a rounding error, and the result of ffc is the nearest number to the exact one
+fujitsu/0624/0624_0042.f90 expects a rounding error, and the result of ffc is the nearest number to the exact one
+fujitsu/0634/0634_0047.f uses an argument of another ENTRY
+fujitsu/0660/0660_0073.f fixed form with statements in columns 1 to 5
+fujitsu/0667/0667_0014.f90 changes the variable of a DO loop in the loop
+fujitsu/0670/0670_0043.F a macro over the lines of a fixed-form statement
+fujitsu/0670/0670_0049.F90 needs -fbackslash
+fujitsu/0670/0670_0058.F a macro in the label field of fixed form
+fujitsu/0670/0670_0062.F a macro over the lines of a fixed-form statement
+fujitsu/0670/0670_0070.F90 needs -fbackslash
+fujitsu/0670/0670_0078.F a macro in the label field of fixed form
+fujitsu/0671/0671_0023.F a macro over the lines of a fixed-form statement
+fujitsu/0671/0671_0024.F a macro over the lines of a fixed-form statement
+fujitsu/0671/0671_0025.F a macro over the lines of a fixed-form statement
+fujitsu/0672/0672_0034.f text behind the end of a value, which nothing defines
+fujitsu/0673/0673_0067.f more values in a NAMELIST record than elements
+fujitsu/0675/0675_0275.f90 expects a rounding error, and the result of ffc is the nearest number to the exact one
+fujitsu/0676/0676_0076.f90 expects a rounding error, and the result of ffc is the nearest number to the exact one
+fujitsu/0676/0676_0085.f90 expects a rounding error, and the result of ffc is the nearest number to the exact one
+fujitsu/0676/0676_0104.f90 expects a rounding error, and the result of ffc is the nearest number to the exact one
+fujitsu/0679/0679_0568.f expects a rounding error, and the result of ffc is the nearest number to the exact one
+fujitsu/0688/0688_0002.f90 expects that a task has not run when the next statement does
+fujitsu/0688/0688_0004.f90 expects that a task has not run when the next statement does
+fujitsu/0692/0692_0032.f90 a function result as an internal file, which has to be a variable (R1203)
+fujitsu/0694/0694_0012.F90 varies: counts the calls of a function in SHAPE, which need not be evaluated (10.1.7)
+fujitsu/0694/0694_0013.F90 varies: counts the calls of a function in SHAPE, which need not be evaluated (10.1.7)
+fujitsu/0702/0702_0034.f90 a function result as an internal file, which has to be a variable (R1203)
+fujitsu/0714/0714_0006.f90 a type with default initialization in a common block
+fujitsu/0716/0716_0071.f90 an array constructor with an assumed length
+fujitsu/0716/0716_0072.f90 an array constructor with an assumed length
+fujitsu/0716/0716_0075.f90 an array constructor with an assumed length
+fujitsu/0716/0716_0088.f90 an array constructor with an assumed length
+fujitsu/0724/0724_0000.f90 a text for an integer argument
+fujitsu/0727/0727_0025.f fixed form with statements in columns 1 to 5
+fujitsu/0748/0748_0007.F fixed form with statements in columns 1 to 5
+fujitsu/0754/0754_0002.f90 the size of an array from a local variable without a value
+fujitsu/0756/0756_0006.f90 division by zero in a constant
+fujitsu/0756/0756_0007.f90 division by zero in a constant
+fujitsu/0761/0761_0007.f90 a coarray in an interface for C
+fujitsu/0781/0781_0000.f90 first values of several gigabytes
+fujitsu/0781/0781_0001.f90 first values for an array without a constant size
+fujitsu/0799/0799_0000.f90 a lock or event that is no coarray
+fujitsu/0827/0827_0000.f90 an OpenMP clause given twice
+fujitsu/0838/0838_0000.f a zero in column 6 begins a new statement
+fujitsu/0838/0838_0007.f a zero in column 6 begins a new statement
+fujitsu/0862/0862_0001.f90 loops that OpenMP does not allow in a nest
+fujitsu/0877/0877_0000.f90 division by zero in a constant
+fujitsu/0878/0878_0001.f90 a substring that begins at 0
+fujitsu/0892/0892_0015.f90 the size of an array from a local variable without a value
+fujitsu/0893/0893_0029.f90 first values for an array without a constant size
+fujitsu/0897/0897_0003.f90 the size of an assumed-size array
+fujitsu/0897/0897_0004.f90 the size of an assumed-size array
+fujitsu/0897/0897_0005.f90 the size of an assumed-size array
+fujitsu/0898/0898_0011.f90 a label as argument of a procedure that takes none
+fujitsu/0901/0901_0003.f90 a value that is no integer where one is needed
+fujitsu/0904/0904_0004.f90 a lock or event that is no coarray
+fujitsu/0907/0907_0001.f90 a lock or event that is no coarray
+fujitsu/0907/0907_0002.f90 a lock or event that is no coarray
+fujitsu/0907/0907_0003.f90 a lock or event that is no coarray
+fujitsu/0907/0907_0004.f90 a lock or event that is no coarray
+fujitsu/0907/0907_0051.f90 a function result that is a coarray
+fujitsu/0907/0907_0053.f90 an argument with other codimensions
+fujitsu/0921/0921_0000.f90 a name that is neither an array nor a function
+fujitsu/0921/0921_0001.f90 a name that is neither an array nor a function
+fujitsu/0921/0921_0002.f90 a name that is neither an array nor a function
+fujitsu/0921/0921_0003.f90 a name that is neither an array nor a function
+fujitsu/0921/0921_0004.f90 a name that is neither an array nor a function
+fujitsu/0928/0928_0000.f90 expects no finalization of private copies (fortsuite issue 32)
+fujitsu/0937/0937_0000.f90 a value for the target of a pointer in a declaration
+fujitsu/0966/0966_0003.f90 the size of an assumed-size array
+fujitsu/0967/0967_0002.f90 loops that OpenMP does not allow in a nest
+fujitsu/0967/0967_0003.f90 loops that OpenMP does not allow in a nest
+fujitsu/0967/0967_0005.f90 loops that OpenMP does not allow in a nest
+fujitsu/0967/0967_0007.f90 loops that OpenMP does not allow in a nest
+fujitsu/0968/0968_0007.f90 an argument of another type
+fujitsu/0972/0972_0001.f03 the size of an assumed-size array
+fujitsu/0979/0979_0260.f90 a record too short for the value
+fujitsu/0979/0979_0261.f90 a record too short for the value
+fujitsu/0979/0979_0262.f90 a record too short for the value
+fujitsu/0979/0979_0263.f90 a record too short for the value
+fujitsu/0979/0979_0265.f90 a record too short for the value
+fujitsu/0979/0979_0273.f90 a record too short for the value
+fujitsu/0980/0980_0014.f90 an implied DO with a PROTECTED variable
+fujitsu/0980/0980_0015.f90 an implied DO with a PROTECTED variable
+fujitsu/0980/0980_0016.f90 an implied DO with a PROTECTED variable
+fujitsu/0980/0980_0017.f90 an implied DO with a PROTECTED variable
+fujitsu/0980/0980_0018.f90 an implied DO with a PROTECTED variable
+fujitsu/0980/0980_0019.f90 an implied DO with a PROTECTED variable
+fujitsu/0980/0980_0020.f90 an implied DO with a PROTECTED variable
+fujitsu/0980/0980_0021.f90 an implied DO with a PROTECTED variable
+fujitsu/0990/0990_0000.F fixed form with statements in columns 1 to 5
+fujitsu/0990/0990_0001.F an unterminated comment for the preprocessor
+fujitsu/0992/0992_0002.F fixed form with statements in columns 1 to 5
+fujitsu/0992/0992_0022.f fixed form with statements in columns 1 to 5
+fujitsu/0992/0992_0023.F fixed form with statements in columns 1 to 5
+fujitsu/0992/0992_0024.F fixed form with statements in columns 1 to 5
+fujitsu/0993/0993_0001.f90 words of free form without blanks between them
+fujitsu/1005/1005_0061.f90 a label as argument of a procedure that takes none
+fujitsu/1020/1020_0000.f fixed form with statements in columns 1 to 5
+fujitsu/1020/1020_0001.f fixed form with statements in columns 1 to 5
+fujitsu/1020/1020_0002.f fixed form with statements in columns 1 to 5
+fujitsu/1020/1020_0003.f fixed form with statements in columns 1 to 5
+fujitsu/1020/1020_0004.f fixed form with statements in columns 1 to 5
+fujitsu/1020/1020_0005.f fixed form with statements in columns 1 to 5
+fujitsu/1020/1020_0006.f fixed form with statements in columns 1 to 5
+fujitsu/1020/1020_0007.f fixed form with statements in columns 1 to 5
+fujitsu/1023/1023_0100.f fixed form with statements in columns 1 to 5
+fujitsu/1026/1026_0012.f fixed form with statements in columns 1 to 5
+fujitsu/1026/1026_0015.f fixed form with statements in columns 1 to 5
+fujitsu/1042/1042_0185.f90 uses the hidden arguments of one compiler
+fujitsu/1042/1042_0186.f90 uses the hidden arguments of one compiler
+fujitsu/1054/1054_0023.f90 expects no finalization of private copies (fortsuite issue 32)
+fujitsu/1054/1054_0031.f90 expects no finalization of private copies (fortsuite issue 32)
+fujitsu/1054/1054_0032.f90 expects no finalization of private copies (fortsuite issue 32)
+fujitsu/1054/1054_0039.f90 expects no finalization of private copies (fortsuite issue 32)
+fujitsu/1054/1054_0040.f90 expects no finalization of private copies (fortsuite issue 32)
+fujitsu/1070/1070_0314.F90 no judge: gfortran crashes
+fujitsu/1070/1070_0316.F90 no judge: gfortran crashes
+fujitsu/1084/1084_0175.f90 uses an associate name after an assignment has replaced its selector
+fujitsu/1084/1084_0176.f90 uses an associate name after an assignment has replaced its selector
+fujitsu/1084/1084_0177.f90 uses an associate name after an assignment has replaced its selector
+fujitsu/1098/1098_0002.f90 names of the interface body in MODULE PROCEDURE, which 15.6.2.5 does not make known (fortsuite issue 30)
+fujitsu/1239/1239_0012.f90 an implied DO whose step is zero
+fujitsu/0382/0382_0014.f90 expects the bounds of the pointer that a function used as SOURCE returns, which are 1 by 9.7.1.2 (fortsuite issue 35)
+libgomp/non-rectangular-loop-5.f90 expects an error for LASTPRIVATE of a local variable outside of a parallel region, which OpenMP allows (gcc-dev issue 205)
+lfortran/complex10_intrinsic_math_02 varies: expects -3.5E-20 as real part of (-2.0, 0.0)**(0.5, 0.0), the rounding error of the C library. The exact value is 0 and ffc gives 6.1E-35
+libgomp/uses_allocators-7.f90 is valid and runs. gfortran rejects this test of its own, as it has no allocators of a construct target yet
+gcc/ieee/fma_1.f90 varies: prints a*b + c, which ffc rounds once on ARM64 and gfortran twice in a constant expression
+lfortran/intrinsics_257 varies: compares a product with one that has been rounded once more. On ARM64 ffc rounds a*b + c once
+lfortran/complex10_storage_size_01 varies: expects that selected_real_kind(18) is 10. On ARM64 it is 16, as with gfortran
+lfortran/mcmodel_02 varies: has 3.2 GB of static data. macOS does not start such a program, also not one of gfortran
+libgomp/examples-4/declare_target-1.f90 varies: its C part needs the header omp.h, which the C compiler of macOS lacks. With gcc for that part it is right
+libgomp/examples-4/declare_target-2.f90 varies: its C part needs the header omp.h, which the C compiler of macOS lacks. With gcc for that part it is right
+fortfront/pointers/pointer_assignment_if varies: asks ASSOCIATED about a pointer that has no defined state

@@ -1,6 +1,6 @@
 module suite_judge
     !! One program of a suite with ffc and with gfortran. What gfortran says is kept in build/gfortran, so only the first run is slow.
-    use, intrinsic :: iso_fortran_env, only: int64, real128
+    use, intrinsic :: iso_fortran_env, only: int64, real32, real64, real128
     use fortstd_hash, only: sha256_string
     use fortstd_string, only: string_list_t, split, starts_with, ends_with, contains_str, to_lower
     use fortstd_system, only: file_exists
@@ -9,12 +9,13 @@ module suite_judge
     implicit none
     private
     public :: test_suite, absolute, variable, VERDICTS, VERDICT_FOLDER
+    public :: answer_t, ask, has_same_words, has_same_lines, is_unordered, shall_be_valid
 
     character(*), parameter :: LINE_END = new_line('a'), TAB = achar(9)
     character(*), parameter :: VERDICT_FOLDER = 'build/verdicts/', KEPT = 'build/gfortran/'
     character(*), parameter :: BREAKDOWN = 'gfortran breaks down'
     character(*), parameter :: THREADS = 'env OMP_NUM_THREADS=4 '
-    integer, parameter :: SECONDS = 20
+    integer, parameter :: SECONDS = 100                 ! some programs work with arrays of 2 GB
 
     enum, bind(c)
         enumerator :: RIGHT = 1, OTHER_OUTPUT, WRONG, REJECTED, BROKEN, ACCEPTED_INVALID, OTHER_LINE, NO_JUDGE
@@ -22,11 +23,12 @@ module suite_judge
     character(*), parameter :: VERDICTS(8) = [character(len=15) :: 'right', 'other output', 'wrong', 'rejected', 'broken', &
         'accepts invalid', 'other line', 'no judge']
 
-    type :: answer_t                                 ! of gfortran
+    type :: answer_t                                 ! of a compiler
         logical :: is_translated = .false.
         logical :: is_reversed = .false.             ! the files in the opposite order
-        integer :: status = 0
+        integer :: status = 0                        ! of the program, or of the compiler
         character(len=:), allocatable :: text        ! what the program prints, or a line `LINE MESSAGE` for each error
+        character(len=:), allocatable :: message     ! the first line of the standard error
     end type answer_t
 
 contains
@@ -97,14 +99,30 @@ contains
         type(answer_t) :: expected
         type(run_t) :: done
         integer :: at
-        logical :: is_right, is_judged_by_itself
+        logical :: is_right, is_judged_by_itself, has_words, is_of_flang
         reason = ''
+        call compare_with_suite(this, is_right, has_words)
+        if (is_right) then
+            verdict = RIGHT
+            return
+        end if
         call ask_gfortran(this, expected)
-        is_judged_by_itself = this%is_judged_by_itself .or. has_no_answer(expected) .or. &
+        if (has_words) then                          ! only the blanks of `print *` and the like differ, and gfortran differs more
+            is_right = .not. expected%is_translated .or. expected%status /= this%status
+            if (.not. is_right) is_right = .not. has_same_words(expected%text, this%output)
+            if (is_right) then
+                verdict = RIGHT
+                return
+            end if
+        end if
+        is_of_flang = contains_str(this%folder, 'fujitsu')     ! written for the extensions of Flang, not all of which gfortran has
+        is_judged_by_itself = this%is_judged_by_itself .or. is_of_flang .or. has_no_answer(expected) .or. &
             (.not. expected%is_translated .and. shall_be_valid(this))
         folder = work // '/ffc'
         call make_folder(folder)
-        command = absolute(variable('FFC', '../ffc/build/ffc/bin')) // '/gfortran -w' // joined(this%options) // language_of(this)
+        call copy_data(this, folder)
+        command = with_files_in(folder) // absolute(variable('FFC', '../ffc/build/ffc/bin')) // '/gfortran -w' // &
+            joined(this%options) // language_of(this)
         done = run(command // merge(' -o a', ' -c  ', this%is_run) // files_of(this, folder, expected%is_reversed), folder=folder, &
             seconds=SECONDS)
         if (done%status /= 0) then
@@ -116,7 +134,7 @@ contains
                 verdict = RIGHT                      ! though the installed gfortran does not find it yet
                 return
             end if
-            if (at == 0 .or. expected%is_translated .or. this%is_judged_by_itself) return
+            if (at == 0 .or. expected%is_translated .or. is_of_flang .or. this%is_judged_by_itself) return
             if (is_judged_by_itself .and. .not. is_named(at, expected%text)) return
             reason = reason // ', gfortran: line ' // first_line(expected%text)
             verdict = merge(RIGHT, OTHER_LINE, first_line(expected%text) == '' .or. is_named(at, expected%text)) ! gfortran can name none
@@ -128,7 +146,7 @@ contains
         verdict = RIGHT
         reason = ''
         if (.not. this%is_run) return
-        done = run(start_of(this) // folder // '/a', folder=folder, seconds=SECONDS)
+        done = run(start_of(this) // folder // '/a', input=input_of(this), folder=folder, seconds=SECONDS)
         if (.not. expected%is_translated) then
             is_right = (done%status /= 0) .eqv. this%may_fail
             expected%status = merge(1, 0, this%may_fail)
@@ -164,6 +182,100 @@ contains
         end if
     end subroutine judge
 
+    subroutine compare_with_suite(this, is_right, has_words)
+        !! `is_right`: ffc does what the suite says itself, so that nobody has to ask gfortran. `has_words`: up to blanks and digits.
+        type(case_t), intent(in) :: this
+        logical, intent(out) :: is_right, has_words
+        character(len=:), allocatable :: folder
+        type(run_t) :: done
+        is_right = .false.
+        has_words = .false.
+        if (.not. contains_str(this%folder, 'sources/fujitsu')) return
+        folder = work // '/stated'
+        call make_folder(folder)
+        call copy_data(this, folder)
+        done = run(with_files_in(folder) // absolute(variable('FFC', '../ffc/build/ffc/bin')) // '/gfortran -w' // &
+            joined(this%options) // merge(' -o a', ' -c  ', this%is_run) // files_of(this, folder, .false.), folder=folder, seconds=SECONDS)
+        if (done%status /= 0) return
+        is_right = .true.
+        if (.not. this%is_run) return
+        done = run(start_of(this) // folder // '/a', input=input_of(this), folder=folder, seconds=SECONDS)
+        is_right = done%status == this%status .and. done%output == this%output
+        if (is_right .or. done%status /= this%status) return
+        if (is_unordered(this)) is_right = has_same_lines(done%output, this%output)
+        has_words = has_same_words(done%output, this%output)
+    end subroutine compare_with_suite
+
+    logical function has_same_words(a, b)
+        !! Without regard to blanks, ends of lines and the digits behind those that a number of its kind has.
+        character(*), intent(in) :: a, b
+        type(string_list_t) :: words, others
+        integer :: i
+        words = split(squeezed(in_one_line(a)), ' ')
+        others = split(squeezed(in_one_line(b)), ' ')
+        has_same_words = words%n == others%n
+        if (.not. has_same_words) return
+        do i = 1, words%n
+            if (.not. is_same_number(words%items(i)%s, others%items(i)%s)) then
+                has_same_words = .false.
+                return
+            end if
+        end do
+    end function has_same_words
+
+    pure function in_one_line(text) result(line)
+        character(*), intent(in) :: text
+        character(len=len(text)) :: line
+        integer :: i
+        line = text
+        do i = 1, len(text)
+            if (line(i:i) == LINE_END) line(i:i) = ' '
+        end do
+    end function in_one_line
+
+    pure logical function is_same_number(a, b)
+        !! The same word, or a number that is the same in the kind with as many digits as `a` has, which ffc wrote.
+        character(*), intent(in) :: a, b
+        real(real128) :: x, y
+        integer :: status(2), digits, i
+        is_same_number = a == b
+        if (is_same_number .or. scan(a, '.') == 0 .or. scan(b, '.') == 0) return
+        if (verify(a, '0123456789+-.E') > 0 .or. verify(b, '0123456789+-.E') > 0) return
+        read (a, *, iostat=status(1)) x
+        read (b, *, iostat=status(2)) y
+        if (any(status /= 0)) return
+        digits = 0
+        do i = 1, len(a)
+            if (a(i:i) == 'E') exit
+            if (scan(a(i:i), '0123456789') > 0) digits = digits + 1
+        end do
+        if (digits <= 10) then
+            is_same_number = abs(real(x, real32) - real(y, real32)) <= 2 * spacing(real(x, real32))
+        else if (digits <= 19) then
+            is_same_number = abs(real(x, real64) - real(y, real64)) <= 2 * spacing(real(x, real64))
+        else
+            is_same_number = abs(x - y) <= 4 * spacing(x)
+        end if
+    end function is_same_number
+
+    function input_of(this) result(text)
+        type(case_t), intent(in) :: this
+        character(len=:), allocatable :: text
+        text = ''
+        if (allocated(this%input)) text = this%input
+    end function input_of
+
+    subroutine copy_data(this, folder)
+        type(case_t), intent(in) :: this
+        character(*), intent(in) :: folder
+        character(len=:), allocatable :: text
+        integer :: i
+        do i = 1, this%data%n
+            call read_file(this%folder // '/' // this%data%items(i)%s, text)
+            call write_file(folder // '/' // this%data%items(i)%s, text)
+        end do
+    end subroutine copy_data
+
     logical function is_named(at, errors)
         !! One of the errors stands at this line.
         integer, intent(in) :: at
@@ -177,16 +289,38 @@ contains
         integer, intent(in) :: at
         character(len=:), allocatable :: text
         type(string_list_t) :: lines
-        integer :: i
+        integer :: i, k
         is_expected = .false.
         if (at < 1 .or. .not. contains_str(this%folder, 'sources/gcc') .or. allocated(this%text)) return
         do i = 1, this%files%n                       ! the others are modules that it uses
             if (.not. ends_with(this%name, this%files%items(i)%s)) cycle
             call read_file(this%folder // '/' // this%files%items(i)%s, text)
             lines = split(text, LINE_END)
-            if (at <= lines%n) is_expected = contains_str(lines%items(at)%s, 'dg-error')
+            do k = 1, lines%n
+                if (contains_str(lines%items(k)%s, 'dg-error')) is_expected = is_expected .or. stated_line(lines%items(k)%s, k) == at
+            end do
         end do
     end function is_expected
+
+    pure integer function stated_line(line, at)
+        !! Of `{ dg-error "text" "" { target *-*-* } .-2 }`, or of the same with 12 instead of .-2. Otherwise the error is in this line.
+        character(*), intent(in) :: line
+        integer, intent(in) :: at
+        character(len=:), allocatable :: word
+        integer :: last
+        stated_line = at
+        last = index(line, '}', back=.true.)
+        if (last < 3) return
+        word = trim(line(:last - 1))
+        word = word(index(word, ' ', back=.true.) + 1:)
+        if (starts_with(word, '.-') .or. starts_with(word, '.+')) then
+            if (len(word) == 2 .or. verify(word(3:), '0123456789') > 0) return
+            read (word(2:), *) stated_line
+            stated_line = at + stated_line
+        else if (word /= '' .and. verify(word, '0123456789') == 0) then
+            read (word, *) stated_line
+        end if
+    end function stated_line
 
     logical function shall_be_valid(this)
         !! Whether a program of GCC expects no error, so that the installed gfortran only lacks something. Without the files that
@@ -211,6 +345,13 @@ contains
             index(expected%text, 'Invalid real kind 10 ') > 0 .or. index(expected%text, 'REAL*10 not supported') > 0 .or. &
             index(expected%text, BREAKDOWN) > 0)
     end function has_no_answer
+
+    function with_files_in(folder) result(words)
+        !! In front of a compiler. What it leaves when the time is up goes away with the folder.
+        character(*), intent(in) :: folder
+        character(len=:), allocatable :: words
+        words = 'env BLOCKS=2000000 TMPDIR=' // folder // ' sh ' // absolute('limited.sh') // ' '
+    end function with_files_in
 
     function start_of(this) result(command)
         !! In front of the program. fo sets one thread, with which no mistake of OpenMP can be seen.
@@ -248,10 +389,11 @@ contains
         varies = .false.
         folder = work // '/again'
         call make_folder(folder)
-        done = run('gfortran -w -O2 -finit-integer=77 -finit-real=inf -finit-character=66 -finit-derived' // joined(this%options) // &
-            ' -o a' // files_of(this, folder, expected%is_reversed), folder=folder, seconds=50)
+        call copy_data(this, folder)
+        done = run(with_files_in(folder) // 'gfortran -w -O2 -finit-integer=77 -finit-real=inf -finit-character=66 -finit-derived' // &
+            joined(this%options) // ' -o a' // files_of(this, folder, expected%is_reversed), folder=folder, seconds=50)
         if (done%status /= 0) return
-        done = run(start_of(this) // folder // '/a', folder=folder, seconds=SECONDS)
+        done = run(start_of(this) // folder // '/a', input=input_of(this), folder=folder, seconds=SECONDS)
         a = split(expected%text, LINE_END)
         b = split(done%output, LINE_END)
         c = split(got, LINE_END)
@@ -283,6 +425,7 @@ contains
     pure logical function are_close(a, b)
         !! The same number up to the last two of its digits. Elementary functions of gfortran are not rounded correctly.
         character(*), intent(in) :: a, b
+        integer, parameter :: own_digits(*) = [9, 17, 21, 36]        ! of the kinds 4, 8, 10 and 16
         integer :: i, first, digits
         real(real128) :: x, y
         integer :: status(2)
@@ -296,6 +439,9 @@ contains
             if (b(i:i) /= '.') digits = digits + 1
         end do
         if (digits < 7 .or. abs(len(a) - len(b)) > 1) return        ! as many digits, so the same kind
+        do i = 1, size(own_digits)                   ! gfortran writes one more for some numbers
+            if (digits == own_digits(i) + 1) digits = own_digits(i)
+        end do
         read (a, *, iostat=status(1)) x
         read (b, *, iostat=status(2)) y
         if (any(status /= 0)) return
@@ -306,16 +452,20 @@ contains
         !! One blank between the words.
         character(*), intent(in) :: line
         character(len=:), allocatable :: text
-        integer :: i
-        text = ''
+        character(len=len(line)) :: words
+        integer :: i, n
+        n = 0
         do i = 1, len(line)
             if (scan(line(i:i), ' (),') == 0) then           ! complex numbers become two
-                text = text // line(i:i)
-            else if (len(text) > 0) then
-                if (text(len(text):) /= ' ') text = text // ' '
+                n = n + 1
+                words(n:n) = line(i:i)
+            else if (n > 0) then
+                if (words(n:n) == ' ') cycle
+                n = n + 1
+                words(n:n) = ' '
             end if
         end do
-        text = trim(text)
+        text = trim(words(:n))
     end function squeezed
 
     logical function has_same_lines(a, b)
@@ -342,9 +492,9 @@ contains
     subroutine ask_gfortran(this, answer)
         type(case_t), intent(in) :: this
         type(answer_t), intent(out) :: answer
-        character(len=:), allocatable :: options, text, folder, key, part
+        character(len=:), allocatable :: options, key, part
         type(run_t) :: done
-        integer :: i, attempt
+        integer :: i
         logical :: is_kept
         done = run('gfortran -dumpfullversion')
         key = done%output
@@ -352,6 +502,7 @@ contains
         key = key // this%name // options // merge('r', 'c', this%is_run)
         if (this%is_run .and. has_threads(this)) key = key // THREADS
         if (allocated(this%text)) key = key // this%text
+        if (allocated(this%input)) key = key // this%input
         do i = 1, this%files%n
             if (.not. file_exists(this%folder // '/' // this%files%items(i)%s)) cycle
             call read_file(this%folder // '/' // this%files%items(i)%s, part)
@@ -362,15 +513,35 @@ contains
         key = sha256_string(key // ' both places')
         call read_kept(key, answer, is_kept)
         if (is_kept .and. (answer%is_translated .or. .not. answer%is_reversed)) return
-        folder = work // '/gfortran'
+        call ask(this, 'gfortran', answer)
+        call make_folder(KEPT)
+        call write_file(KEPT // key // '.' // work(index(work, '-', back=.true.) + 1:), &
+            merge('T', 'F', answer%is_translated) // ' ' // merge('1', '0', answer%is_reversed) // ' ' // number(answer%status) // &
+            LINE_END // answer%text)
+        done = run('mv ' // KEPT // key // '.' // work(index(work, '-', back=.true.) + 1:) // ' ' // KEPT // key)
+    end subroutine ask_gfortran
+
+    subroutine ask(this, compiler, answer)
+        !! What a compiler with the options of gfortran, and its program, say.
+        type(case_t), intent(in) :: this
+        character(*), intent(in) :: compiler         ! a command
+        type(answer_t), intent(out) :: answer
+        character(len=:), allocatable :: folder
+        type(run_t) :: done
+        integer :: attempt
+        folder = work // '/answer'
+        done = run('rm -rf ' // folder)              ! another compiler left its modules
         call make_folder(folder)
+        call copy_data(this, folder)
         do attempt = 0, 2                                    ! the mistakes are those in the first order
             answer%is_reversed = attempt == 1
-            done = run('gfortran' // options // merge(' -o a', ' -c  ', this%is_run) // &
+            done = run(with_files_in(folder) // compiler // ' -w' // joined(this%options) // merge(' -o a', ' -c  ', this%is_run) // &
                 files_of(this, folder, answer%is_reversed), folder=folder, seconds=50)
             if (done%status == 0 .or. this%files%n < 2) exit
         end do
         answer%is_translated = done%status == 0
+        answer%status = done%status
+        answer%message = first_line(done%error)
         if (.not. answer%is_translated) then
             answer%text = all_errors(done%error)
             if ((answer%text == '' .or. lacks_something(answer%text)) .and. (contains_str(done%error, 'internal compiler error') .or. &
@@ -379,18 +550,14 @@ contains
                 contains_str(done%error, 'is not available for') .or. &
                 contains_str(done%error, '-mcmodel='))) answer%text = answer%text // BREAKDOWN // LINE_END
         else if (this%is_run) then
-            done = run(start_of(this) // folder // '/a', folder=folder, seconds=SECONDS)
+            done = run(start_of(this) // folder // '/a', input=input_of(this), folder=folder, seconds=SECONDS)
             answer%status = done%status
             answer%text = done%output
+            answer%message = first_line(done%error)
         else
             answer%text = ''
         end if
-        call make_folder(KEPT)
-        call write_file(KEPT // key // '.' // work(index(work, '-', back=.true.) + 1:), &
-            merge('T', 'F', answer%is_translated) // ' ' // merge('1', '0', answer%is_reversed) // ' ' // number(answer%status) // &
-            LINE_END // answer%text)
-        done = run('mv ' // KEPT // key // '.' // work(index(work, '-', back=.true.) + 1:) // ' ' // KEPT // key)
-    end subroutine ask_gfortran
+    end subroutine ask
 
     logical function lacks_something(errors)
         !! Whether gfortran calls nothing a mistake, but is sorry for each error, since it does not have that yet.

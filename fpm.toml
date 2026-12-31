@@ -9,17 +9,22 @@ auto-examples = false
 auto-tests = true
 
 [dependencies]
-fortstd = { git = "https://github.com/lazy-fortran/fortstd.git", rev = "6ecef9d0ccc33817b6fc8398061ef749d118e2e1" }
+fortstd = { git = "https://github.com/lazy-fortran/fortstd.git", rev = "d2916a1fb772fe8fcf8c60c3f6aca780e56a3e8e" }
 
 [[executable]]
 name = "summary"
 source-dir = "app"
 main = "summary.f90"
 
+[[executable]]
+name = "compare"
+source-dir = "app"
+main = "compare.f90"
+
 [extra.fo]
 raise-pins = true
 test-retries = 0
-test-timeout = 60
+test-timeout = 300
 slow-test-timeout = 1500
 
 # names the build of ffc, so a pass holds until ffc changes

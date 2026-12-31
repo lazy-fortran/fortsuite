@@ -8,6 +8,7 @@ Runs the test suites of other Fortran compilers, and well-known projects, with [
 | `libgomp` | 594 | `libgomp.fortran` of GCC |
 | `lfortran` | 8,450 | `integration_tests` of LFortran |
 | `fortfront` | 1,840 | collection of [FortFront](https://github.com/lazy-fortran/fortfront) |
+| `fujitsu` | 78,897 | Fortran part of the [compiler test suite](https://github.com/fujitsu/compiler-test-suite) of Fujitsu |
 | projects | 23 | LAPACK, stdlib, fpm and others, in [projects.txt](projects.txt) |
 
 ## Use
@@ -42,11 +43,23 @@ Programs with OpenMP run with four threads, those of gfortran too. Programs that
 
 [reproducers](reproducers) has small programs on which gfortran, flang, ifx, nvfortran and LFortran disagree, with the right answers and links to the issues.
 
-[exceptions.txt](exceptions.txt) lists programs with which ffc shall not do what the suite expects, each with the reason. Such a case fails as soon as its entry is no longer needed. `varies: ` in front of the reason stands for cases that chance decides, such as the order of threads. Everything else that is not right is a defect of ffc and stands in [results](results), for macOS on ARM64 in [results/macos](results/macos).
+[exceptions.txt](exceptions.txt) lists programs with which ffc shall not do what the suite expects, each with the reason. Such a case fails as soon as its entry is no longer needed. `varies: ` in front of the reason stands for cases that chance or the machine decides, such as the order of threads or the rounding on ARM64. Everything else that is not right is a defect of ffc and stands in [results](results), for macOS on ARM64 in [results/macos](results/macos).
 
 A line is also right if a program of GCC expects an error there with `dg-error`, or if the message of gfortran names it as its second place. An error of gfortran does not make a program invalid if it only says that gfortran cannot do something, or if gfortran crashes. Such a program counts as valid, and so does a program of GCC in which no error is expected.
 
 Numbers may differ in their last two digits, and lines of several threads or of C and Fortran may come in another order. Where the output of gfortran itself changes when its variables get other first values, it does not count.
+
+## All compilers
+
+The folder [compare](compare) runs gfortran 13 to 16, flang 22 and 23, ifx, nvfortran, LFortran and ffc on all programs, on a cluster with Slurm and Singularity.
+
+```sh
+sbatch image_job.sh                                # compilers.sqfs from flake.nix, without Nix on the cluster
+IMAGE=none sh compare/images.sh FOLDER FFC FORTFRONT      # cases.sqfs and cases.txt, on a machine with fortsuite built
+PARTS=40 sbatch --array=0-39%8 job.sh              # answers in out/, one line for each program in tables/
+```
+
+ifx and nvfortran are under the licences of Intel and NVIDIA. [compilers.txt](reports/compilers.txt) has the counts for the suite of Fujitsu.
 
 ## Licences
 

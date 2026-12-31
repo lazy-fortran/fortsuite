@@ -1,8 +1,6 @@
-appendix-a/a.22.7.f90	other output
 appendix-a/a.28.4.f90	other output
 async_io_3.f90	wrong
-metadirective-6.f90	accepts invalid
 non-rectangular-loop-5.f90	accepts invalid
 omp_workshare1.f	other output
 omp_workshare2.f	other output
-uses_allocators-7.f90	other line
+uses_allocators-7.f90	accepts invalid

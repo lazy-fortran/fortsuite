@@ -4,7 +4,8 @@ program history
     use fortplot, only: wp, figure, plot, xlabel, ylabel, title, legend, savefig, xlim, ylim, grid
     implicit none
     integer, parameter :: MOST = 1000
-    real(wp), parameter :: BLUE(3) = [0.0_wp, 0.447_wp, 0.698_wp], ORANGE(3) = [0.835_wp, 0.369_wp, 0.0_wp]
+    real(wp), parameter :: BLUE(3) = [0.0_wp, 0.447_wp, 0.698_wp], ORANGE(3) = [0.835_wp, 0.369_wp, 0.0_wp], &
+                           GREEN(3) = [0.0_wp, 0.620_wp, 0.451_wp]
     character(8) :: suite(MOST)
     character(3) :: compiler(MOST)
     real(wp) :: day(MOST), share(MOST), right(MOST), programs(MOST)
@@ -16,6 +17,7 @@ program history
     call read_counts()
     call draw_all()
     call draw_new()
+    call draw_fujitsu()
     open (newunit=unit, file=trim(folder)//'/facts.typ', status='replace', action='write')
     call write_pace('old', 'gcc     ')
     call write_pace('old', 'lfortran')
@@ -85,13 +87,29 @@ contains
         call figure(figsize=[8.0_wp, 4.2_wp])
         call curve('new', 'lfortran', 'LFortran suite', BLUE, '-', 's', start, 24.0_wp)
         call curve('new', 'gcc', 'gfortran suite', ORANGE, '-', 'o', start, 24.0_wp)
+        call curve('new', 'fujitsu', 'Fujitsu suite', GREEN, '-', '^', start, 24.0_wp)
         call xlim(18.0_wp, 24*(maxval(day(:n)) - start) + 2)
-        call ylim(50.0_wp, 100.0_wp)
+        call ylim(50.0_wp, 101.0_wp)
         call xlabel('hours since 27 December, 0:00 UTC')
         call ylabel('programs with the right result (%)')
         call legend('lower right')
         call savefig(trim(folder)//'/new.png')
     end subroutine draw_new
+
+    subroutine draw_fujitsu()
+        !! The programs that are not right. The share is near 100 % from the first count.
+        real(wp) :: start
+        logical :: chosen(MOST)
+        start = day_of('2026-12-31T00:00')
+        chosen(:n) = compiler(:n) == 'new' .and. suite(:n) == 'fujitsu'
+        call figure(figsize=[8.0_wp, 4.2_wp])
+        call plot(24*(pack(day(:n), chosen(:n)) - start), pack(programs(:n) - right(:n), chosen(:n)), label='Fujitsu suite', &
+            color=GREEN, linestyle='-', linewidth=1.8_wp, marker='^', markersize=6.0_wp)
+        call ylim(0.0_wp, 3600.0_wp)
+        call xlabel('hours since 31 December, 0:00 UTC')
+        call ylabel('open programs')
+        call savefig(trim(folder)//'/fujitsu.png')
+    end subroutine draw_fujitsu
 
     subroutine write_pace(which, of)
         !! From the first count to the last one.

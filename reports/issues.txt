@@ -1,0 +1,52 @@
+# Issues on which compilers disagree: group, repository, number, title, report on Bugzilla
+wrong	krystophny/gcc-dev	187	Assignment between overlapping sections of a finalizable type loses allocatable components	
+wrong	krystophny/gcc-dev	188	Parenthesized character argument passed without a copy	
+wrong	krystophny/gcc-dev	189	Scalar assigned to an allocated deferred-length character array keeps the old length	
+wrong	krystophny/gcc-dev	190	Function results referenced in SELECT CASE, IF and DO are never finalized	
+wrong	krystophny/gcc-dev	191	Procedure pointer component with the interface LEN returns 0	
+wrong	krystophny/gcc-dev	192	IS_CONTIGUOUS false for a section with one element and a stride	
+wrong	krystophny/gcc-dev	193	List-directed WRITE to an internal array ends with End of record	
+regression	krystophny/gcc-dev	194	Component of the target of a PROTECTED pointer rejected as a variable	
+regression	krystophny/gcc-dev	195	External function with an implicitly typed RESULT rejected as an actual argument	
+rejected	krystophny/gcc-dev	196	VALUE rejected for dummy arrays	PR92702
+rejected	krystophny/gcc-dev	197	NULL() rejected for an optional dummy procedure	
+rejected	krystophny/gcc-dev	198	Array element of a named constant rejected as a repeat factor in DATA	
+rejected	krystophny/gcc-dev	199	Real and imaginary parts of a complex variable rejected in DATA	
+rejected	krystophny/gcc-dev	200	Structure constructor with a target for a pointer component rejected as an initial value	
+rejected	krystophny/gcc-dev	201	Positional MASK, KIND and BACK without DIM rejected for MINLOC, MAXLOC and FINDLOC	
+rejected	krystophny/gcc-dev	202	IMPLICIT TYPE(T) takes the type of the host although the scope defines T	
+rejected	krystophny/gcc-dev	203	Function reference with a pointer result rejected as an internal file	
+rejected	krystophny/gcc-dev	204	Constructor of an extended parameterized type with a value for its parent rejected	
+rejected	krystophny/gcc-dev	205	LASTPRIVATE of a local variable rejected in an orphaned worksharing construct	
+crash	krystophny/gcc-dev	206	ICE in gfc_conv_procedure_call for NULL() as an optional allocatable argument	
+crash	krystophny/gcc-dev	207	ICE in fold_convert_loc for an unallocated character component in a structure constructor	
+crash	krystophny/gcc-dev	208	ICE for a deferred-length function result as an allocatable component in a structure constructor	
+crash	krystophny/gcc-dev	209	ICE for a rank-2 deferred-length character pointer component assigned from a function	PR130138
+crash	krystophny/gcc-dev	210	ICE for a substring of an associate name whose selector is a character function	
+crash	krystophny/gcc-dev	211	ICE in gfc_conv_component_ref for SELECT TYPE on an associate name of a pointer function	
+crash	krystophny/gcc-dev	212	ICE in gimplify_expr for NULL(MOLD) with a polymorphic array pointer	
+crash	krystophny/gcc-dev	213	ICE in aggregate_value_p for a procedure pointer component with an automatic result	
+crash	krystophny/gcc-dev	214	ICE in conv_function_val for a polymorphic pointer result of a nested procedure pointer component	
+crash	krystophny/gcc-dev	215	ICE in gfc_trans_pointer_assignment for bounds of a character component in an assignment from a function	
+crash	krystophny/gcc-dev	216	ICE in wide_int_to_tree_1 for SAME_TYPE_AS with an unlimited polymorphic function	
+crash	krystophny/gcc-dev	217	ICE in gfc_conv_intrinsic_storage_size for a section of a polymorphic pointer	
+crash	krystophny/gcc-dev	218	Segmentation fault of f951 for SIZE(ADJUSTL(X)) with an assumed-length array	PR129195
+open	lazy-fortran/fortsuite	28	Order in which function results of one statement are finalized	
+open	lazy-fortran/fortsuite	29	Time at which a function result in the header of a construct is finalized	
+open	lazy-fortran/fortsuite	30	Names declared in the interface body of a separate module procedure within MODULE PROCEDURE	
+open	lazy-fortran/fortsuite	31	Specific intrinsic function that is elemental as the interface of a procedure pointer	
+open	lazy-fortran/fortsuite	32	Finalization of private copies in OpenMP	
+open	lazy-fortran/fortsuite	33	DEFAULT(NONE) and procedure pointers	
+open	lazy-fortran/fortsuite	34	IS_CONTIGUOUS of an array section without elements	
+open	lazy-fortran/fortsuite	35	Lower bounds after ALLOCATE with a pointer function as SOURCE	
+open	lazy-fortran/fortsuite	36	External procedure that uses a module with an interface body of its own name	
+open	lazy-fortran/fortsuite	37	Signs of zero and NaN for operations between complex and real numbers	
+open	lazy-fortran/fortsuite	38	Loops whose last value is the largest integer	
+open	lazy-fortran/fortsuite	39	Form of namelist output for structures and arrays	
+crash	krystophny/gcc-dev	219	ICE in gfc_omp_clause_default_ctor for REDUCTION of an allocatable array in TASKLOOP	
+crash	krystophny/gcc-dev	221	ICE in gfc_resolve_code for a selector in CHANGE TEAM that is no coarray	
+wrong	krystophny/gcc-dev	220	Silent end of the program at FORM TEAM and CHANGE TEAM with -fcoarray=single	
+compiler	lazy-fortran/fortsuite	41	nvfortran 26.11: 7 small programs with a wrong result, 15 rejected	
+compiler	lazy-fortran/fortsuite	42	LFortran 0.71.0: 10 small programs with a wrong result, 10 rejected	
+compiler	lazy-fortran/fortsuite	43	ifx 2026.2.0: 5 small programs rejected	
+compiler	lazy-fortran/fortsuite	44	flang 22.1.8 and 23.1.7: one small program with a wrong result, one rejected	

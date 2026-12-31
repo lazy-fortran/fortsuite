@@ -1,6 +1,7 @@
 # NAME URL COMMIT LICENCE LICENCE_FILE [FOLDERS that are fetched]
 gcc https://github.com/gcc-mirror/gcc.git 07578858f45e65f982c9c67c4246dda251c040e4 GPL-3.0-or-later COPYING3 /gcc/testsuite/gfortran.dg/ /libgomp/testsuite/libgomp.fortran/ /libgomp/testsuite/libgomp.c-c++-common/on_device_arch.h /include/gomp-constants.h /COPYING3 /README
 lfortran https://github.com/lfortran/lfortran.git 5acc1e301882cb881fa82c36d3e29b1251ac7f75 BSD-3-Clause LICENSE /integration_tests/ /LICENSE
+fujitsu https://github.com/fujitsu/compiler-test-suite.git a7488f85ed254bbc447e81158a6a959bc6dc0363 Apache-2.0_WITH_LLVM-exception LICENSE.TXT /Fortran/ /LICENSE.TXT /NOTICE.TXT /README.md /RUN.md /CMakeLists.txt /lit.local.cfg /scripts/
 assert https://github.com/BerkeleyLab/assert.git 1eb0cb9ce1421c76b6ab977370b6339918f20918 BSD-3-Clause LICENSE.txt
 dftatom https://github.com/certik/dftatom.git 9b678177f67e350b8a32e08cb61f51e6e708e87a MIT LICENSE
 fastGPT https://github.com/certik/fastGPT.git d3eef520c1be8e2db98a3c2189740af1ae7c3e06 MIT LICENSE

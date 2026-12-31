@@ -1,12 +1,11 @@
 # SUITE/NAME REASON: programs with which ffc shall not do what the suite expects. The reason is a decision, not a defect
 fortfront/procedures/arrays_with_value_are_copies gfortran rejects arrays with VALUE, which Fortran 2008 allows
+fortfront/texts/huge_intrinsic_2 prints a record of 2147483648 characters, and ffc ends with a message beyond 2147483646
 gcc/associate_32.f03 assigns an array of another shape, which Fortran forbids
 gcc/associate_42.f90 a pointer assignment to an associate name, which is no pointer (11.1.3.3 of Fortran 2018)
-gcc/block_6.f08 a variable without declaration in BLOCK belongs to the host, as the comment in the file says. gfortran fails here
 gcc/class_78.f90 uses the result of a function that does not allocate it, which Fortran forbids
 gcc/class_dummy_6.f90 uses the size of an assumed-size array, which has none
 gcc/class_transformational_1.f90 passes the value of reshape to an allocatable argument, which Fortran forbids
-gcc/coarray_critical_3.f90 expects a status of the library of gfortran
 gcc/cshift_bounds_1.f90 assigns an array of shape (0,2) to one of shape (2,0), which ffc reports with -fbounds-check
 gcc/der_io_5.f90 an array constructor has the declared type of its values (7.8 of Fortran 2018), so it is not polymorphic and can be printed
 gcc/do_check_11.f90 the loop is reported before its first step, and gfortran reports it after the last one
@@ -41,7 +40,6 @@ gcc/record_marker_3.f90 -frecord-marker=8 has no effect, the marks have 4 bytes
 gcc/round_3.f08 finds the form of G by rounded decimal numbers, and ffc by the exact value
 gcc/select_type_30.f03 passes an associate name, which is no pointer, to a pointer argument
 gcc/short_circuiting_2.f90 the order in which the operands of .and. and .or. are evaluated is free
-gcc/short_circuiting_3.f90 the order in which the operands of .and. and .or. are evaluated is free
 gcc/sizeof_6.f90 expects the bytes that the descriptors of gfortran have
 gcc/typebound_operator_15.f90 a private binding is overridden in another module, against 7.5.7.3 of Fortran 2023
 gcc/unformatted_subrecord_1.f90 -fmax-subrecord-length has no effect, records are not split
@@ -205,7 +203,6 @@ libgomp/omp_workshare2.f varies: prints which thread does which section
 libgomp/rwlock_1.f90 varies: gfortran itself often ends with status 2 or 3, as its asynchronous READ loses values
 gcc/gomp/adjust-args-4.f90 invalid: passes an array to a scalar argument
 gcc/gomp/adjust-args-5.f90 invalid: passes an array to a scalar argument
-gcc/gomp/warn_truncated.f90 invalid: a line with more than 132 characters, gfortran accepts it only with -w
 gcc/ieee/ieee_8.f90 invalid: a dummy argument in a constant expression
 gcc/pr117797.f90 invalid: compares arrays with 8 and 4 elements
 libgomp/async_io_3.f90 gfortran ends with status 0 after the run-time error that the test expects
@@ -219,3 +216,84 @@ libgomp/appendix-a/a.22.7.f90 varies: which thread enters the critical region fi
 gcc/namelist_66.f90 varies: it prints components without a value
 gcc/gomp/omp_parse1.f90 invalid: a word in two lines without & in the second one, F2023 6.3.2.4. flang and ifx reject it
 lfortran/intrinsics_389 varies: prints addresses
+gcc/PR100914.f90 varies: the C part needs _Float128, which clang on ARM64 does not have
+gcc/c-interop/typecodes-scalar-float128.f90 varies: the C part needs _Float128, which clang on ARM64 does not have
+gcc/c-interop/typecodes-array-float128.f90 varies: the C part needs _Float128, which clang on ARM64 does not have
+gcc/finalize_51.f90 varies: prints a value of a function result that has none yet
+gcc/cray_pointers_3.f90 invalid only without -fcray-pointer. ffc takes Cray pointers without an option
+gcc/dec_static_3.f90 invalid only without -fdec-static. ffc takes these attributes without an option
+gcc/dollar_sym_1.f90 invalid only without -fdollar-ok. ffc takes $ in names without an option
+gcc/dollar_sym_3.f invalid only without -fdollar-ok. ffc takes $ in names without an option
+gcc/equiv_pure.f90 a pure procedure can use a module whose variables share memory
+gcc/invalid_name.f90 a name with _ at its beginning, which LFortran takes
+gcc/pr122957.f90 only a limit of gfortran: defined output with -fdefault-integer-8
+gcc/pr39695_1.f90 procedure(sin), pointer :: f, which the standard allows, as sin is a specific name
+gcc/proc_ptr_14.f90 pointer :: f and external :: f with -std=f95. ffc reports the first of the two statements, gfortran the second one
+gcc/public_private_module.f90 the name of a module in a public statement, which 8.6.1 of Fortran 2018 allows
+gcc/realloc_on_assign_21.f90 invalid only with -fno-realloc-lhs
+gcc/string_1.f90 expects that a text is too large for addresses with 4 bytes
+gcc/submodule_21.f08 a submodule of a module without separate procedures, which Fortran allows
+gcc/submodule_33.f08 a procedure of a submodule can have the name of one of its host
+gcc/weak-3.f90 a hint for the linker of gfortran
+gcc/gomp/52-deps.f90 invalid only without -fopenmp-allocators
+gcc/gomp/allocate-16.f90 invalid only without -fopenmp-allocators
+gcc/gomp/allocators-4.f90 invalid only without -fopenmp-allocators
+lfortran/functions_09 varies: prints variables without a value
+lfortran/select_type_05 varies: prints a variable without a value
+lfortran/save_41 varies: gfortran takes bounds from objects that it has not yet allocated, as the comment in the file says
+lfortran/save_42 varies: gfortran takes bounds from objects that it has not yet allocated, as the comment in the file says
+lfortran/intrinsics_24 varies: prints the clock
+lfortran/cpu_time_01 varies: prints the time that it needs
+lfortran/legacy_array_sections_14 varies: limits the stack of the system, and on macOS the system refuses that while a program uses one of its own
+gcc/arithmetic_overflow_2.f90 prints -x with an infinite constant x, which gfortran takes outside of arrays
+gcc/assign_3.f90 a variable that shares its memory with the one of the statement assign, so it has the label, too
+gcc/associate_39.f90 two mistakes, and ffc reports the missing end associate first
+gcc/associate_4.f08 two mistakes, and ffc reports the missing end associate first
+gcc/bind_c_usage_6.f03 several mistakes, and ffc reports the procedure that is declared twice first
+gcc/bom_error.f90 a mark for UTF-16 in a file without it. ffc reports the first line, gfortran the second one
+gcc/common_3.f90 an equivalence that contradicts itself. ffc reports its line, gfortran the one of the common block
+gcc/continuation_2.f90 a statement in two lines. ffc reports the second one, where the mistake is
+gcc/do_check_16.f90 inquire (iolength=n) i does not change i
+gcc/do_concurrent_1.f90 several mistakes, and ffc reports a wrong end first
+gcc/equiv_1.f90 several mistakes, and ffc reports the first equivalence, gfortran the second one
+gcc/error_recovery_3.f90 the program ends in the middle of a statement. ffc reports the end, gfortran the statement
+gcc/extends_15.f90 two mistakes, and ffc reports the statement at a wrong place first
+gcc/external_implicit_none.f90 an external name without a type. ffc reports where a value of it is used
+gcc/func_decl_4.f90 two mistakes, and ffc reports the first one
+gcc/g77/980616-0.f two mistakes, and ffc reports the missing end first
+gcc/goacc/branch.f95 a construct and a directive that cross each other. ffc reports the end of the directive
+gcc/inline_matmul_1.f90 varies: assigns an array of shape (3,4) to one of shape (4,4), which Fortran forbids
+gcc/interface_24.f90 several mistakes, and ffc reports a wrong end first
+gcc/pr103286.f90 two mistakes, and ffc reports the first one
+gcc/pr103608.f90 several mistakes, and ffc reports the assignment first
+gcc/pr103694.f90 two mistakes, and ffc reports the division by zero first
+gcc/pr107423.f90 two mistakes, and ffc reports the first one
+gcc/pr107995.f90 n(n) = 1 for an integer n. ffc reports this line, gfortran the declaration
+gcc/pr56007.f90 several mistakes, and ffc reports the statement that is not complete first
+gcc/pr86551.f90 two mistakes, and ffc reports the declaration first
+gcc/pr87907.f90 two mistakes, and ffc reports the call first
+gcc/pr91960_2.f90 a constant without a constant value. ffc reports it, gfortran the variable that starts with it
+gcc/proc_ptr_result_8.f90 compares a procedure pointer with a number, which is no Fortran
+gcc/result_1.f90 several mistakes, and ffc reports a wrong end first
+gcc/result_2.f90 two mistakes, and ffc reports a wrong end first
+gcc/select_type_20.f90 two mistakes, and ffc reports the missing end first
+gcc/select_type_29.f03 two mistakes, and ffc reports the missing end select first
+gcc/spellcheck-structure.f90 several mistakes, and ffc reports a statement at a wrong place first
+gcc/stmt_func_1.f90 a variable with the attribute allocatable that is called. ffc reports the call, gfortran the declaration
+gcc/submodule_20.f08 several mistakes, and ffc reports the function without a type first
+gcc/typebound_call_29.f90 two mistakes, and ffc reports the unknown procedure first
+gcc/typebound_operator_2.f03 several mistakes, and ffc reports the first one
+gcc/unexpected_eof_4.f90 the program ends within a text. ffc reports the end, gfortran the beginning of the text
+gcc/unsigned_37.f90 invalid only without -funsigned. ffc has unsigned numbers without an option
+gcc/gomp/adjust-args-11.f90 several mistakes, and ffc reports an argument of the wrong rank first
+gcc/gomp/udr2.f90 several mistakes, and ffc reports an unknown directive first
+lfortran/real128_intrinsic_math_03 exp2, which is intrinsic only in LFortran
+lfortran/template_04 the name matrix_subtraction_tmpl in a public statement, which nothing declares
+lfortran/template_07 an operator that its module keeps private
+lfortran/template_array_01 changes an argument with intent(in), which Fortran forbids
+lfortran/template_array_03 a dummy argument with the attribute parameter, which Fortran forbids
+lfortran/template_sort_01 the name qsort in a public statement, which nothing declares
+lfortran/template_travel_02 an instance of a template that its module keeps private
+lfortran/template_triple a dummy argument with the name of its type, which hides it
+lfortran/test_unsigned type(unsigned) and functions _lfortran_... of LFortran, which are no Fortran
+lfortran/trig_halfrev_reduction_01 expects sinpi(1.0) = 0.0 in a constant, and gfortran and ffc give -0.0

@@ -25,8 +25,6 @@ real16_log_gamma_negzero_01	wrong
 real16_intrinsics_rounding_03	wrong
 storage_size_04	other output
 same_type_as_kind_01	wrong
-parameter_10	rejected
-parameter_13	rejected
 modules_45	wrong
 bindc_04	other output
 bindc_05	other output
@@ -35,7 +33,6 @@ bindc_15	rejected
 bindc_53	rejected
 select_type_10	rejected
 select_type_67	wrong
-associate_58	accepts invalid
 callback_09	wrong
 host_assoc_06	rejected
 inquire_02	wrong
@@ -57,15 +54,6 @@ template_triple	rejected
 template_array_01	rejected
 template_array_03	rejected
 template_sort_01	rejected
-template_instantiate_rename_01	rejected
-template_instantiate_rename_04	broken
-template_instantiate_rename_05	broken
-template_instantiate_rename_06	rejected
-template_host_var_07	rejected
-template_struct_ctor_import_01	rejected
-template_local_type_02	rejected
-template_operator_mod_01	broken
-template_operator_mod_02	broken
 external_38	rejected
 external_41	broken
 external_42	broken
@@ -76,8 +64,6 @@ character_11	accepts invalid
 implicit_argument_casting_storage_01	wrong
 implicit_argument_casting_storage_03	rejected
 cpp_pre_181	rejected
-matmul_01	other output
-matmul_02	other output
 legacy_array_sections_11	broken
 legacy_array_sections_18	rejected
 do_concurrent_08	wrong
@@ -85,7 +71,6 @@ do_concurrent_09	wrong
 do_concurrent_10	wrong
 allocatable_polymorphic_mold_06	wrong
 openmp_18	other output
-openmp_44	other output
 openmp_64	other output
 openmp_65	other output
 openmp_68	other output
@@ -144,7 +129,7 @@ gpu_metal_573	rejected
 real128_intrinsic_math_03	rejected
 complex10_intrinsic_math_02	wrong
 real10_ieee_support_01	wrong
-preprocessor_define_equals	broken
+preprocessor_define_equals	other line
 display_data_01	rejected
 monolithic_static_lib_01	broken
 opt_level_03	other output

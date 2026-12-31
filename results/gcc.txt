@@ -1,340 +1,116 @@
 ISO_Fortran_binding_17.f90	wrong
 PR100136.f90	wrong
-PR94104b.f90	accepts invalid
 actual_procedure_2.f	accepts invalid
-alloc_comp_init_expr.f03	accepts invalid
-allocate_alloc_opt_11.f90	accepts invalid
-allocate_assumed_charlen_2.f90	accepts invalid
-allocate_assumed_charlen_5.f90	accepts invalid
-allocate_error_8.f90	accepts invalid
-allocate_with_mold_5.f90	accepts invalid
-allocate_with_source_29.f90	accepts invalid
-allocate_with_typespec_5.f90	accepts invalid
 ambiguous_specific_1.f90	accepts invalid
-argument_checking_14.f90	other line
 argument_checking_7.f90	accepts invalid
 arithmetic_overflow_2.f90	accepts invalid
-array_constructor_2.f90	accepts invalid
-array_constructor_38.f90	accepts invalid
-array_constructor_type_13.f90	accepts invalid
-array_constructor_type_18.f03	accepts invalid
 assign_3.f90	accepts invalid
 associate_32.f03	wrong
 associate_39.f90	other line
 associate_4.f08	other line
 associate_42.f90	rejected
-associate_56.f90	accepts invalid
-associate_76.f90	accepts invalid
 assumed_rank_1.f90	broken
-assumed_rank_11.f90	accepts invalid
 assumed_rank_8.f90	broken
 assumed_rank_9.f90	broken
-assumed_type_6.f90	accepts invalid
-assumed_type_8.f90	accepts invalid
-asynchronous_1.f90	accepts invalid
-asynchronous_3.f03	accepts invalid
 bessel_5_redux.f90	accepts invalid
-bind_c_bool_1.f90	accepts invalid
-bind_c_procs_4.f90	other line
 bind_c_usage_6.f03	other line
-bind_c_usage_9.f03	accepts invalid
-binding_label_tests_10_main.f03	accepts invalid
 binding_label_tests_11_main.f03	accepts invalid
-binding_label_tests_13_main.f03	accepts invalid
-binding_label_tests_28.f90	other line
-binding_label_tests_34.f90	other line
-binding_label_tests_7.f03	other line
-block_6.f08	wrong
 bom_error.f90	other line
-c-interop/assumed-type-dummy.f90	accepts invalid
-c-interop/c1255-2.f90	accepts invalid
-c-interop/c1255a.f90	accepts invalid
-c-interop/c407c-1.f90	accepts invalid
-c-interop/c516.f90	accepts invalid
-c-interop/c535b-3.f90	accepts invalid
-c-interop/c535c-1.f90	accepts invalid
-c-interop/c535c-2.f90	accepts invalid
-c-interop/c535c-3.f90	accepts invalid
-c-interop/c535c-4.f90	accepts invalid
-c-interop/deferred-character-1.f90	accepts invalid
 c-interop/fc-descriptor-7.f90	wrong
 c_by_val_1.f	broken
-c_f_pointer_shape_tests_9.f90	accepts invalid
-c_f_pointer_tests_5.f90	accepts invalid
-c_f_pointer_tests_7.f90	accepts invalid
-c_f_pointer_tests_9.f90	other line
-c_funloc_tests_5.f03	accepts invalid
-c_loc_tests_11.f03	accepts invalid
-c_ptr_tests_5.f03	accepts invalid
 char_conversion.f90	accepts invalid
-char_pointer_assign_2.f90	accepts invalid
-char_pointer_assign_7.f90	accepts invalid
 char_result_18.f90	accepts invalid
 class_78.f90	wrong
 class_dummy_6.f90	wrong
 class_transformational_1.f90	rejected
-coarray/coindexed_4.f08	accepts invalid
 coarray/coindexed_5.f90	rejected
-coarray/data_1.f90	accepts invalid
-coarray/select_type_2.f90	accepts invalid
-coarray_14.f90	accepts invalid
-coarray_17.f90	accepts invalid
-coarray_24.f90	accepts invalid
-coarray_28.f90	accepts invalid
-coarray_33.f90	accepts invalid
-coarray_collectives_8.f90	accepts invalid
-coarray_critical_2.f90	accepts invalid
-coarray_critical_3.f90	wrong
-coarray_event_2.f08	accepts invalid
-coarray_lock_1.f90	accepts invalid
-coarray_lock_4.f90	accepts invalid
-coarray_lock_5.f90	accepts invalid
-coarray_sync.f90	accepts invalid
-common_15.f90	accepts invalid
 common_3.f90	other line
-common_30.f90	accepts invalid
-common_7.f90	accepts invalid
-common_8.f90	accepts invalid
-common_equivalence_2.f	accepts invalid
-common_equivalence_3.f	accepts invalid
 compiler-directive_1.f90	accepts invalid
-conditional_9.f90	accepts invalid
-conflicts_2.f90	other line
-constructor_4.f90	other line
-constructor_7.f90	other line
-contiguous_11.f90	accepts invalid
-contiguous_4.f90	accepts invalid
-contiguous_7.f90	accepts invalid
 continuation_2.f90	other line
 cray_pointers_3.f90	accepts invalid
-cray_pointers_4.f90	accepts invalid
 cshift_bounds_1.f90	wrong
 data_initialized_4.f90	rejected
-dec-comparison-character_3.f90	accepts invalid
 dec_static_3.f90	accepts invalid
-deferred_character_18.f90	accepts invalid
 der_io_5.f90	accepts invalid
-derived_result_2.f90	accepts invalid
 directive_unroll_5.f90	accepts invalid
-do_4.f	accepts invalid
 do_check_11.f90	other output
 do_check_12.f90	other output
 do_check_13.f90	accepts invalid
 do_check_16.f90	accepts invalid
 do_concurrent_1.f90	other line
-do_concurrent_12.f90	accepts invalid
-do_concurrent_9.f90	accepts invalid
-do_concurrent_assoc_default_none.f90	accepts invalid
-do_subscript_6.f90	accepts invalid
 dollar_sym_1.f90	accepts invalid
 dollar_sym_3.f	accepts invalid
 dtio_7.f90	wrong
-dummy_derived_typed.f90	other line
-dummy_optional_arg.f90	accepts invalid
-dummy_procedure_5.f90	accepts invalid
-dup_save_2.f90	accepts invalid
 elemental_dependency_5.f90	wrong
 elemental_intrinsic_1.f03	accepts invalid
 elemental_optional_args_1.f90	rejected
-elemental_subroutine_5.f90	accepts invalid
-empty_derived_type_2.f90	accepts invalid
-entry_24.f90	other line
-entry_25.f90	other line
 equiv_1.f90	other line
-equiv_constraint_1.f90	accepts invalid
-equiv_constraint_2.f90	accepts invalid
-equiv_constraint_3.f90	accepts invalid
-equiv_constraint_bind_c.f90	accepts invalid
 equiv_pure.f90	accepts invalid
 error_recovery_3.f90	other line
-error_recovery_4.f90	accepts invalid
-error_stop_4.f90	accepts invalid
 extends_15.f90	other line
 external_implicit_none.f90	other line
 f202y/generic_assumed_rank_3.f90	rejected
 f2c_4.f90	broken
-fimplicit_none_1.f90	accepts invalid
 finalize_38a.f90	wrong
 finalize_41.f90	other output
 fmt_error_10.f	wrong
 fmt_error_6.f90	accepts invalid
 fmt_error_9.f	wrong
 fmt_g0_6.f08	wrong
-fmt_nonchar_3.f90	accepts invalid
 fmt_zero_check.f90	other line
-func_decl_2.f90	other line
 func_decl_4.f90	other line
-func_result_7.f90	other line
-function_reference_1.f90	accepts invalid
 g77/980616-0.f	other line
-generic_11.f90	accepts invalid
-goacc/acc_on_device-1.f95	accepts invalid
 goacc/branch.f95	other line
-goacc/coarray.f95	accepts invalid
 goacc/coindexed-1.f90	accepts invalid
-goacc/common-block-1.f90	accepts invalid
-goacc/declare-1.f95	accepts invalid
-goacc/pr94120-2.f90	accepts invalid
-goacc/pr94120-3.f90	accepts invalid
 goacc/routine-4.f90	accepts invalid
 goacc/warn_truncated.f90	accepts invalid
 gomp/52-deps.f90	accepts invalid
-gomp/adjust-args-1.f90	accepts invalid
 gomp/adjust-args-11.f90	other line
-gomp/adjust-args-14.f90	accepts invalid
 gomp/adjust-args-15.f90	accepts invalid
-gomp/adjust-args-2.f90	accepts invalid
-gomp/adjust-args-2a.f90	accepts invalid
-gomp/adjust-args-3.f90	accepts invalid
 gomp/adjust-args-4.f90	rejected
 gomp/adjust-args-5.f90	rejected
-gomp/adjust-args-6.f90	accepts invalid
 gomp/affinity-clause-4.f90	accepts invalid
 gomp/affinity-clause-6.f90	other line
-gomp/allocate-12.f90	accepts invalid
-gomp/allocate-15.f90	accepts invalid
 gomp/allocate-16.f90	accepts invalid
-gomp/allocate-4.f90	accepts invalid
-gomp/allocate-static-2.f90	accepts invalid
-gomp/allocate-static-3.f90	accepts invalid
 gomp/allocators-3.f90	accepts invalid
 gomp/allocators-4.f90	accepts invalid
-gomp/append_args-1.f90	accepts invalid
-gomp/append_args-2.f90	accepts invalid
-gomp/appendix-a/a.22.5.f90	accepts invalid
 gomp/appendix-a/a.31.3.f90	accepts invalid
-gomp/assumes-1.f90	accepts invalid
-gomp/assumes-2.f90	accepts invalid
 gomp/atomic-18.f90	other line
 gomp/c_ptr_tests_21.f90	accepts invalid
-gomp/class-firstprivate-1.f90	accepts invalid
-gomp/class-firstprivate-2.f90	accepts invalid
-gomp/class-firstprivate-3.f90	accepts invalid
-gomp/class-firstprivate-4.f90	accepts invalid
-gomp/crayptr2.f90	accepts invalid
-gomp/declare-simd-1.f90	accepts invalid
-gomp/declare-simd-5.f90	accepts invalid
-gomp/declare-target-2.f90	accepts invalid
-gomp/declare-target-5.f90	accepts invalid
-gomp/declare-target-6.f90	accepts invalid
-gomp/declare-target-indirect-1.f90	accepts invalid
-gomp/declare-variant-18.f90	accepts invalid
-gomp/declare-variant-19.f90	accepts invalid
 gomp/declare-variant-20.f90	accepts invalid
-gomp/declare-variant-22.f90	accepts invalid
-gomp/declare-variant-2a.f90	accepts invalid
-gomp/declare-variant-6.f90	accepts invalid
-gomp/declare-variant-7.f90	accepts invalid
-gomp/declare-variant-any.f90	accepts invalid
-gomp/declare-variant-duplicates.f90	accepts invalid
 gomp/declare-variant-mod-2.f90	accepts invalid
-gomp/declare-variant-no-score.f90	accepts invalid
-gomp/defaultmap-2.f90	accepts invalid
 gomp/dispatch-11.f90	accepts invalid
-gomp/dispatch-6.f90	accepts invalid
 gomp/dispatch-9.f90	accepts invalid
-gomp/doacross-5.f90	accepts invalid
-gomp/dyn_groupprivate-1.f90	accepts invalid
-gomp/groupprivate-1.f90	accepts invalid
-gomp/groupprivate-2.f90	accepts invalid
-gomp/groupprivate-3.f90	accepts invalid
-gomp/groupprivate-4.f90	accepts invalid
-gomp/groupprivate-7.f90	accepts invalid
 gomp/imperfect5.f90	accepts invalid
-gomp/intentin1.f90	other line
-gomp/linear-3.f90	accepts invalid
-gomp/linear-6.f90	accepts invalid
-gomp/linear-7.f90	accepts invalid
 gomp/metadirective-8.f90	accepts invalid
 gomp/omp_parse1.f90	rejected
-gomp/omp_threadprivate2.f90	accepts invalid
-gomp/openmp-simd-8.f90	accepts invalid
-gomp/order-4.f90	accepts invalid
-gomp/polymorphic-mapping-4.f90	accepts invalid
-gomp/pr102430.f90	accepts invalid
-gomp/pr104428.f90	accepts invalid
-gomp/pr104827.f90	accepts invalid
-gomp/pr118965-2.f90	accepts invalid
 gomp/pr29759.f90	accepts invalid
-gomp/pr44085.f90	accepts invalid
-gomp/pr72716.f90	accepts invalid
-gomp/pr78866-2.f90	accepts invalid
-gomp/pure-1.f90	accepts invalid
 gomp/pure-2.f90	accepts invalid
-gomp/reduction3.f90	accepts invalid
-gomp/requires-11.f90	accepts invalid
-gomp/requires-2.f90	accepts invalid
-gomp/requires-3.f90	accepts invalid
-gomp/requires-5.f90	accepts invalid
-gomp/requires-7.f90	accepts invalid
-gomp/requires-8.f90	accepts invalid
-gomp/requires-self-maps.f90	accepts invalid
-gomp/scan-7.f90	accepts invalid
-gomp/strictly-structured-block-4.f90	accepts invalid
-gomp/target-device-ancestor-2a.f90	accepts invalid
-gomp/target-device-ancestor-3.f90	accepts invalid
-gomp/target-device-type-1.f90	accepts invalid
-gomp/tile-10.f90	accepts invalid
 gomp/udr2.f90	other line
-gomp/udr6.f90	accepts invalid
-gomp/unroll-non-rect-2.f90	accepts invalid
-gomp/warn_truncated.f90	rejected
-goto_3.f90	accepts invalid
-hollerith7.f90	accepts invalid
-host_assoc_call_2.f90	other line
 ieee/ieee_8.f90	wrong
-implicit_4.f90	accepts invalid
-impure_constructor_1.f90	accepts invalid
-initialization_30.f90	accepts invalid
-inquire_iolength.f90	accepts invalid
 int_conv_2.f90	accepts invalid
-interface_21.f90	accepts invalid
 interface_24.f90	other line
 interface_30.f90	accepts invalid
-interface_51.f90	other line
 interface_52.f90	accepts invalid
-interop_params.f03	accepts invalid
 intrinsic_signal.f90	rejected
 invalid_name.f90	accepts invalid
 io_real_boz2.f90	wrong
 io_real_boz_4.f90	wrong
 io_real_boz_5.f90	wrong
-iso_c_binding_class.f03	accepts invalid
-iso_c_binding_init_expr.f03	accepts invalid
-iso_fortran_env_4.f90	accepts invalid
 iso_fortran_env_8.f90	wrong
-label_1.f90	accepts invalid
 line_length_5.f90	accepts invalid
 matmul_5.f90	wrong
 mixed_io_1.f90	other output
-move_alloc_17.f90	accepts invalid
 move_alloc_20.f03	wrong
-move_alloc_22.f90	accepts invalid
-namelist_2.f90	accepts invalid
-namelist_92.f90	other line
-namelist_93.f90	other line
-namelist_94.f90	other line
-namelist_print_2.f	accepts invalid
 nan_2.f90	wrong
 noreturn-4.f90	broken
-null_1.f90	accepts invalid
-null_7.f90	accepts invalid
-null_actual_4.f90	accepts invalid
 open_errors_2.f90	wrong
-pdt_101.f90	accepts invalid
 pdt_2.f03	wrong
 pdt_64.f03	accepts invalid
-pdt_87.f03	accepts invalid
 pointer_check_10.f90	wrong
-pointer_init_7.f90	accepts invalid
-pointer_init_9.f90	accepts invalid
-pointer_intent_7.f90	accepts invalid
-pr101762.f90	accepts invalid
-pr102685.f90	accepts invalid
 pr103286.f90	other line
 pr103608.f90	other line
 pr103694.f90	other line
-pr106999.f90	accepts invalid
 pr107423.f90	other line
 pr107995.f90	other line
 pr108961.f90	rejected
@@ -342,73 +118,29 @@ pr109662.f90	wrong
 pr112407a.f90	wrong
 pr117797.f90	wrong
 pr119136.f90	wrong
-pr121627.f90	other line
 pr122957.f90	accepts invalid
-pr123375.f90	accepts invalid
-pr19936_1.f90	accepts invalid
-pr32601.f03	accepts invalid
-pr32601_1.f03	accepts invalid
 pr39695_1.f90	accepts invalid
-pr42651.f90	other line
 pr56007.f90	other line
-pr57553.f90	accepts invalid
-pr63514.f90	accepts invalid
-pr64925.f90	accepts invalid
 pr65045.f90	accepts invalid
-pr68627.f	accepts invalid
 pr69739.f90	wrong
 pr71523_2.f90	wrong
-pr71649.f90	other line
-pr71799.f90	accepts invalid
-pr77380.f90	accepts invalid
-pr77460.f90	accepts invalid
-pr77506.f90	accepts invalid
 pr84957.f90	rejected
-pr85895.f90	accepts invalid
 pr86551.f90	other line
 pr87907.f90	other line
-pr88169_3.f90	accepts invalid
-pr88328.f90	accepts invalid
 pr89943_3.f90	accepts invalid
 pr91960_2.f90	other line
-pr95342.f90	accepts invalid
-pr95611.f90	accepts invalid
-pr95612.f90	accepts invalid
-pr95614_1.f90	other line
-pr95614_2.f90	other line
-pr95708.f90	accepts invalid
-pr96085.f90	accepts invalid
-pr96102.f90	other line
-pr99368.f90	accepts invalid
-print_fmt_4.f	accepts invalid
-print_fmt_5.f90	other line
-proc_decl_11.f90	accepts invalid
-proc_decl_8.f90	accepts invalid
-proc_ptr_14.f90	accepts invalid
-proc_ptr_15.f90	accepts invalid
-proc_ptr_40.f90	accepts invalid
+proc_ptr_14.f90	other line
 proc_ptr_47.f90	rejected
 proc_ptr_7.f90	broken
-proc_ptr_comp_22.f90	accepts invalid
-proc_ptr_comp_33.f90	accepts invalid
-proc_ptr_comp_42.f90	other line
-proc_ptr_comp_43.f90	accepts invalid
 proc_ptr_comp_46.f90	accepts invalid
-proc_ptr_comp_48.f90	accepts invalid
 proc_ptr_result_2.f90	accepts invalid
 proc_ptr_result_8.f90	other line
-ptr-func-2.f90	accepts invalid
 ptr_func_assign_1.f08	wrong
-ptr_func_assign_2.f08	accepts invalid
 public_private_module.f90	accepts invalid
-pure_formal_3.f90	accepts invalid
-pure_initializer_2.f90	accepts invalid
 random_7.f90	wrong
 read_eof_all.f90	wrong
 real_const_3.f90	wrong
-realloc_on_assign_20.f90	accepts invalid
 realloc_on_assign_21.f90	accepts invalid
-realloc_on_assign_22.f90	accepts invalid
 record_marker_3.f90	wrong
 recursive_check_2.f90	accepts invalid
 recursive_statement_functions.f90	accepts invalid
@@ -416,23 +148,13 @@ restricted_expression_2.f90	other line
 result_1.f90	other line
 result_2.f90	other line
 round_3.f08	wrong
-save_result.f90	other line
-select_4.f90	other line
-select_rank_6.f90	accepts invalid
-select_type_17.f03	accepts invalid
 select_type_20.f90	other line
 select_type_29.f03	other line
 select_type_30.f03	rejected
-select_type_38.f03	accepts invalid
 short_circuiting_2.f90	wrong
-short_circuiting_3.f90	wrong
 sizeof_6.f90	wrong
 spellcheck-structure.f90	other line
-statement_function_4.f90	other line
-stfunc_2.f90	accepts invalid
 stfunc_3.f90	accepts invalid
-stfunc_5.f90	accepts invalid
-stfunc_7.f90	accepts invalid
 stmt_func_1.f90	other line
 string_1.f90	accepts invalid
 submodule_19.f08	accepts invalid
@@ -440,27 +162,16 @@ submodule_20.f08	other line
 submodule_21.f08	accepts invalid
 submodule_33.f08	accepts invalid
 submodule_35.f90	broken
-test_common_binding_labels_2_main.f03	accepts invalid
-test_common_binding_labels_3_main.f03	accepts invalid
 transfer_array_intrinsic_5.f90	accepts invalid
-transfer_simplify_15.f90	accepts invalid
 typebound_call_29.f90	other line
 typebound_operator_15.f90	wrong
 typebound_operator_2.f03	other line
-typed_subroutine_1.f90	other line
 unexpected_eof_4.f90	other line
 unformatted_subrecord_1.f90	wrong
 unsigned_37.f90	accepts invalid
-use_28.f90	accepts invalid
-use_rename_11.f90	other line
-use_rename_8.f90	other line
 used_before_typed_4.f90	accepts invalid
-used_dummy_types_3.f90	accepts invalid
 value_4.f90	broken
-volatile8.f90	accepts invalid
-warn_conversion.f90	accepts invalid
 weak-3.f90	accepts invalid
 whole_file_14.f90	other output
 widechar_IO_4.f90	wrong
-write_check5.f90	accepts invalid
 zero_sized_1.f90	wrong

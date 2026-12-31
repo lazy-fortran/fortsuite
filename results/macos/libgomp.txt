@@ -1,0 +1,10 @@
+appendix-a/a.28.3.f90	other output
+appendix-a/a.28.4.f90	other output
+async_io_3.f90	wrong
+examples-4/declare_target-1.f90	broken
+examples-4/declare_target-2.f90	broken
+metadirective-6.f90	accepts invalid
+non-rectangular-loop-5.f90	accepts invalid
+omp_workshare1.f	other output
+omp_workshare2.f	other output
+uses_allocators-7.f90	other line

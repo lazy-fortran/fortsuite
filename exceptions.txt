@@ -43,7 +43,7 @@ gcc/sizeof_6.f90 expects the bytes that the descriptors of gfortran have
 gcc/typebound_operator_15.f90 a private binding is overridden in another module, against 7.5.7.3 of Fortran 2023
 gcc/unformatted_subrecord_1.f90 -fmax-subrecord-length has no effect, records are not split
 gcc/value_4.f90 the option -ff2c for results of functions as in f2c
-gcc/whole_file_14.f90 compares a pointer to a local variable of a procedure that has ended
+gcc/whole_file_14.f90 varies: compares a pointer to a local variable of a procedure that has ended
 gcc/widechar_IO_4.f90 takes each byte of a text of kind 4 as a character, and ffc reads it as UTF-8
 gcc/zero_sized_1.f90 gives unpack a vector with too few elements, which ffc reports
 lfortran/allocatable_polymorphic_mold_06 gfortran fails, and ffc gives the results that the program expects

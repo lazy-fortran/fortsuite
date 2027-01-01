@@ -18,3 +18,8 @@ main = "history.f90"
 name = "bayes"
 source-dir = "app"
 main = "bayes.f90"
+
+[[executable]]
+name = "pareto"
+source-dir = "app"
+main = "pareto.f90"

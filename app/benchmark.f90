@@ -1,9 +1,10 @@
 program benchmark
     !! benchmark ROUND RUNS [CPU]: builds the programs of a round with all compilers of bench/compilers.txt, runs them by turns and
     !! prints a line for each: ROUND COMPILER PROGRAM AREA MCYCLES BUILD_MS VERDICT. The least of RUNS runs counts.
-    use, intrinsic :: iso_fortran_env, only: int64, real64, error_unit
+    use, intrinsic :: iso_fortran_env, only: int64, real64
+    use bench_tools, only: TEXT, read_lines, agree
     implicit none
-    integer, parameter :: MOST = 200, TEXT = 400
+    integer, parameter :: MOST = 200
     character(*), parameter :: WORK = 'build/benchmark/'
     character(16) :: compiler(MOST)
     character(TEXT) :: command(MOST)
@@ -39,7 +40,9 @@ program benchmark
     end do
     do i = 1, programs
         do c = 1, compilers
-            if (verdict(i, c) == 'right') call compare(i, c)
+            if (verdict(i, c) == 'right') then
+                if (.not. agree(folder(i, 2)//'output', folder(i, c)//'output', tolerance(i))) verdict(i, c) = 'wrong'
+            end if
             if (verdict(i, c) /= 'right') cycles(i, c) = 0
             print '(i0, 1x, a, 1x, a, 1x, a, 1x, f0.1, 1x, f0.0, 1x, a)', wanted, trim(compiler(c)), trim(name(i)), trim(area(i)), &
                 cycles(i, c), build_time(i, c), trim(verdict(i, c))
@@ -49,30 +52,22 @@ program benchmark
 contains
 
     subroutine read_lists()
-        character(TEXT) :: line
-        integer :: unit, status
-        open (newunit=unit, file='bench/compilers.txt', status='old', action='read')
-        compilers = 0
-        do
-            read (unit, '(a)', iostat=status) line
-            if (status /= 0) exit
-            if (line == '' .or. line(1:1) == '#') cycle
-            compilers = compilers + 1
-            compiler(compilers) = line(:index(line, ' '))
-            command(compilers) = line(index(line, ' ') + 1:)
+        character(TEXT), allocatable :: lines(:)
+        integer :: k
+        call read_lines('bench/compilers.txt', lines)
+        compilers = size(lines)
+        do k = 1, compilers
+            compiler(k) = lines(k)(:index(lines(k), ' '))
+            command(k) = lines(k)(index(lines(k), ' ') + 1:)
         end do
-        close (unit)
-        open (newunit=unit, file='bench/programs.txt', status='old', action='read')
+        if (compiler(2) /= 'gfortran') error stop 'gfortran has to be the second compiler'
+        call read_lines('bench/programs.txt', lines)
         programs = 0
-        do
-            read (unit, '(a)', iostat=status) line
-            if (status /= 0) exit
-            if (line == '' .or. line(1:1) == '#') cycle
+        do k = 1, size(lines)
             programs = programs + 1
-            read (line, *) name(programs), area(programs), round(programs), tolerance(programs)
+            read (lines(k), *) name(programs), area(programs), round(programs), tolerance(programs)
             if (round(programs) /= wanted) programs = programs - 1
         end do
-        close (unit)
         if (programs == 0) error stop 'no program in this round'
     end subroutine read_lists
 
@@ -132,41 +127,5 @@ contains
         close (unit)
         if (count <= 0) error stop 'perf counts no cycles here'
     end subroutine read_count
-
-    subroutine compare(i, c)                         ! with gfortran, which is second in the list
-        integer, intent(in) :: i, c
-        character(TEXT) :: one, two
-        integer :: first, second, status, end_of_two
-        if (compiler(2) /= 'gfortran') error stop 'gfortran has to be the second compiler'
-        open (newunit=first, file=folder(i, 2)//'output', status='old', action='read')
-        open (newunit=second, file=folder(i, c)//'output', status='old', action='read')
-        do
-            read (first, '(a)', iostat=status) one
-            read (second, '(a)', iostat=end_of_two) two
-            if ((status /= 0) .neqv. (end_of_two /= 0)) verdict(i, c) = 'wrong'
-            if (status /= 0 .or. end_of_two /= 0) exit
-            if (.not. are_same(one, two, tolerance(i))) verdict(i, c) = 'wrong'
-        end do
-        close (first)
-        close (second)
-    end subroutine compare
-
-    logical function are_same(one, two, most)
-        character(*), intent(in) :: one, two
-        real(real64), intent(in) :: most
-        real(real64) :: a(20), b(20)
-        integer :: n, status
-        are_same = one == two
-        if (are_same .or. most <= 0) return
-        do n = 1, 20
-            read (one, *, iostat=status) a(:n)
-            if (status /= 0) exit
-            read (two, *, iostat=status) b(:n)
-            if (status /= 0) return
-        end do
-        n = n - 1
-        if (n == 0) return
-        are_same = all(abs(a(:n) - b(:n)) <= most*max(abs(a(:n)), abs(b(:n))))
-    end function are_same
 
 end program benchmark

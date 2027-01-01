@@ -1,0 +1,34 @@
+# NAME LEVEL COMMAND: optimisation levels for the program levels. v3: with AVX2 and FMA. fast: real operations in any order.
+# ifx allows that from -O1 on unless -fp-model precise is given
+ffc O0 $FFC/ffc -O0
+ffc O1 $FFC/ffc -O1
+ffc O2 $FFC/ffc -O2
+ffc O3 $FFC/ffc -O3
+ffc O3-v3 $FFC/ffc -O3 -march=x86-64-v3
+ffc fast-v3 $FFC/ffc -Ofast -march=x86-64-v3
+gfortran O0 gfortran16 -O0
+gfortran O1 gfortran16 -O1
+gfortran O2 gfortran16 -O2
+gfortran O3 gfortran16 -O3
+gfortran O3-v3 gfortran16 -O3 -march=x86-64-v3
+gfortran fast-v3 gfortran16 -Ofast -march=x86-64-v3
+flang O0 flang23 -O0
+flang O1 flang23 -O1
+flang O2 flang23 -O2
+flang O3 flang23 -O3
+flang O3-v3 flang23 -O3 -march=x86-64-v3
+flang fast-v3 flang23 -O3 -ffast-math -march=x86-64-v3
+ifx O0 ifx -O0
+ifx O1 ifx -O1
+ifx O2 ifx -O2
+ifx O3 ifx -O3
+ifx O3-v3 ifx -O3 -march=core-avx2 -fp-model precise
+ifx fast-v3 ifx -O3 -march=core-avx2
+nvfortran O0 nvfortran -O0
+nvfortran O1 nvfortran -O1
+nvfortran O2 nvfortran -O2
+nvfortran O3 nvfortran -O3
+nvfortran O3-v3 nvfortran -O3 -tp=zen3 -Kieee
+nvfortran fast-v3 nvfortran -fast -tp=zen3
+lfortran O0 lfortran
+lfortran fast lfortran --fast

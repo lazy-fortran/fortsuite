@@ -21,6 +21,16 @@ name = "compare"
 source-dir = "app"
 main = "compare.f90"
 
+[[executable]]
+name = "benchmark"
+source-dir = "app"
+main = "benchmark.f90"
+
+[[executable]]
+name = "levels"
+source-dir = "app"
+main = "levels.f90"
+
 [extra.fo]
 raise-pins = true
 test-retries = 0

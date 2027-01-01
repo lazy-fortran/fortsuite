@@ -24,6 +24,12 @@ The order of the lot is that of the SHA-256 sums of `NAME 2026-12-30`. The first
 
 `benchmark ROUND RUNS` prints processor cycles in user mode (least of all runs), build time (least of three) and the verdict. A time counts only if the output agrees with that of gfortran within the tolerance in `bench/programs.txt`. The options in `bench/compilers.txt` allow no change of the order of real operations beyond the default of the compiler.
 
+## Compile time against speed
+
+`levels PROGRAM...` measures all optimisation levels in `bench/levels.txt`, and `bench/levels.sh` runs it for all programs on a node of a cluster. `bench/results/levels.txt` has the result. The times are those of the clock, without that of an empty command: the least of 3 for compiling and linking, the least of 5 for running.
+
+`reports/build.sh` draws the figure `pareto.pdf` from it with fortplot. Each point is one compiler at one level, with geometric means over the programs that all of them get right. lfortran is compared with gfortran `-O2` on those that it gets right. A level is on the Pareto front if no other one is at least as good in both measures and better in one.
+
 ## Model
 
 The ratio of two compilers for program $p$ is $r_p = t_{\mathrm{ffc},p}/t_{\mathrm{other},p}$, with

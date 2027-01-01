@@ -28,7 +28,9 @@ The order of the lot is that of the SHA-256 sums of `NAME 2026-12-30`. The first
 
 `levels PROGRAM...` measures all optimisation levels in `bench/levels.txt`, and `bench/levels.sh` runs it for all programs on a node of a cluster. `bench/results/levels.txt` has the result. The times are those of the clock, without that of an empty command: the least of 3 for compiling and linking, the least of 5 for running.
 
-`reports/build.sh` draws the figure `pareto.pdf` from it with fortplot. Each point is one compiler at one level, with geometric means over the programs that all of them get right. lfortran is compared with gfortran `-O2` on those that it gets right. A level is on the Pareto front if no other one is at least as good in both measures and better in one.
+`bench/milca.sh` does the same with [MILCA](https://github.com/itpplasma/MILCA) and the levels in `bench/milca.txt`: the build is that of the whole application with its libraries, about 2,000 Fortran files, on 16 cores. The programs are the 176 tests in `bench/milca_tests.txt`, each with one thread. All builds are on one node, one after the other, and each test runs with all of them in turn on one core. Compilers, sources and temporary files are in memory. `bench/results/milca.txt` has the result.
+
+`reports/build.sh` draws the figures `pareto.pdf` and `milca.pdf` from these results with fortplot. Each point is one compiler at one level, with geometric means over the programs that all of them get right. lfortran is compared with gfortran `-O2` on those that it gets right. A level is on the Pareto front if no other one is at least as good in both measures and better in one.
 
 ## Model
 

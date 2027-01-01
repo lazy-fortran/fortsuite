@@ -26,7 +26,8 @@ ffc, built with its command `make_command`, and FortFront stand beside this fold
 
 `SUITE=gcc` chooses one suite, `FFC=FOLDER` another ffc. A program runs alone with `fo test test_gcc::abstract_type_1.f90`.
 
-A pass holds until ffc changes.
+A pass holds until ffc changes. Then each program is translated again, but it is linked and run only if its object files, the runtime library or
+the answer of gfortran have changed. Programs with threads always run. Without the folder `build/right` everything runs.
 
 ## Verdicts
 

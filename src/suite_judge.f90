@@ -1,11 +1,12 @@
 module suite_judge
     !! One program of a suite with ffc and with gfortran. What gfortran says is kept in build/gfortran, so only the first run is slow.
+    !! A program that was right is neither linked nor run again while ffc makes the same object files of it, see find_mark.
     use, intrinsic :: iso_fortran_env, only: int64, real32, real64, real128
     use fortstd_hash, only: sha256_string
     use fortstd_string, only: string_list_t, split, starts_with, ends_with, contains_str, to_lower
     use fortstd_system, only: file_exists
     use suite_cases, only: case_t, list_cases, read_case, absolute, variable
-    use test_tools, only: begin, finish, fail, read_file, write_file, make_folder, run, run_t, number, work
+    use test_tools, only: begin, finish, fail, read_file, write_file, make_folder, files_in, run, run_t, number, work
     implicit none
     private
     public :: test_suite, absolute, variable, VERDICTS, VERDICT_FOLDER
@@ -13,6 +14,7 @@ module suite_judge
 
     character(*), parameter :: LINE_END = new_line('a'), TAB = achar(9)
     character(*), parameter :: VERDICT_FOLDER = 'build/verdicts/', KEPT = 'build/gfortran/'
+    character(*), parameter :: KNOWN = 'build/right/', LIBRARY = 'build/library.txt'
     character(*), parameter :: BREAKDOWN = 'gfortran breaks down'
     character(*), parameter :: THREADS = 'env OMP_NUM_THREADS=4 '
     integer, parameter :: SECONDS = 100                 ! some programs work with arrays of 2 GB
@@ -95,7 +97,7 @@ contains
         type(case_t), intent(in) :: this
         integer, intent(out) :: verdict
         character(len=:), allocatable, intent(out) :: reason
-        character(len=:), allocatable :: folder, command, message
+        character(len=:), allocatable :: folder, command, message, mark
         type(answer_t) :: expected
         type(run_t) :: done
         integer :: at
@@ -123,6 +125,13 @@ contains
         call copy_data(this, folder)
         command = with_files_in(folder) // absolute(variable('FFC', '../ffc/build/ffc/bin')) // '/gfortran -w' // &
             joined(this%options) // language_of(this)
+        call find_mark(this, command, files_of(this, folder, expected%is_reversed), expected, folder, mark)
+        if (mark /= '') then
+            if (file_exists(mark)) then
+                verdict = RIGHT
+                return
+            end if
+        end if
         done = run(command // merge(' -o a', ' -c  ', this%is_run) // files_of(this, folder, expected%is_reversed), folder=folder, &
             seconds=SECONDS)
         if (done%status /= 0) then
@@ -172,15 +181,52 @@ contains
             verdict = WRONG
             reason = 'status ' // number(done%status) // ' instead of ' // number(expected%status) // ' ' // &
                 first_line(done%error(last_start(done%error):)) // ' ' // difference(done%output, expected%text)
+            return
         else if (done%output == expected%text) then
-            return
+            continue
         else if (is_unordered(this) .and. has_same_lines(done%output, expected%text)) then
-            return
-        else if (.not. varies(this, expected, done%output)) then 
+            continue
+        else if (varies(this, expected, done%output)) then
+            return                                   ! only chance made it right
+        else
             verdict = OTHER_OUTPUT
             reason = difference(done%output, expected%text)
+            return
         end if
+        if (mark /= '') call write_file(mark, '')
     end subroutine judge
+
+    subroutine find_mark(this, command, files, expected, folder, mark)
+        !! The file that says that a program was right with these object files, this library and this answer of gfortran. Empty if the
+        !! program always runs: threads can go wrong by chance, and without the name of the library, which run.sh writes, nothing is
+        !! known about it.
+        type(case_t), intent(in) :: this
+        character(*), intent(in) :: command, files, folder
+        type(answer_t), intent(in) :: expected
+        character(len=:), allocatable, intent(out) :: mark
+        character(len=:), allocatable :: key, part
+        type(string_list_t) :: objects
+        type(run_t) :: done
+        integer :: i
+        mark = ''
+        if (.not. this%is_run .or. has_threads(this) .or. .not. file_exists(LIBRARY)) return
+        done = run(command // ' -c' // files, folder=folder, seconds=SECONDS)
+        if (done%status /= 0) return
+        call read_file(LIBRARY, key)
+        call files_in(folder, '.o', objects)
+        if (objects%n == 0) return
+        do i = 1, objects%n
+            call read_file(folder // '/' // objects%items(i)%s, part)
+            key = key // objects%items(i)%s // number(len(part)) // LINE_END // part
+        end do
+        do i = 1, this%data%n
+            call read_file(this%folder // '/' // this%data%items(i)%s, part)
+            key = key // part
+        end do
+        call make_folder(KNOWN)
+        mark = KNOWN // sha256_string(key // this%name // joined(this%options) // LINE_END // input_of(this) // LINE_END // &
+            number(expected%status) // merge('T', 'F', expected%is_translated) // expected%text)
+    end subroutine find_mark
 
     subroutine compare_with_suite(this, is_right, has_words)
         !! `is_right`: ffc does what the suite says itself, so that nobody has to ask gfortran. `has_words`: up to blanks and digits.

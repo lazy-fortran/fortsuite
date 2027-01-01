@@ -18,6 +18,8 @@ note_compiler() {
   [ -n "$FFC" ] || { echo "no ffc: build it as its README says, or name its folder bin in FFC" >&2; exit 1; }
   cat "$FFC/../ffc" "$FFC/../fortran_to_a2" "$FFC"/../library.* | sha256sum > compiler.txt.new
   if cmp -s compiler.txt.new compiler.txt; then rm compiler.txt.new; else mv compiler.txt.new compiler.txt; fi
+  mkdir -p build
+  cat "$FFC"/../library.* "$FFC"/../libffc.a | sha256sum > build/library.txt
 }
 
 case ${1:-} in

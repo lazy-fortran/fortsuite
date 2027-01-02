@@ -28,7 +28,7 @@ contains
     subroutine measure(name)
         character(*), intent(in) :: name
         character(TEXT), allocatable :: lines(:)
-        character(12), allocatable :: compiler(:), level(:), verdict(:)
+        character(16), allocatable :: compiler(:), level(:), verdict(:)
         real(real64), allocatable :: build(:), run(:)
         integer :: c, r, n, reference
         call read_lines('bench/levels.txt', lines)

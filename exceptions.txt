@@ -337,13 +337,10 @@ fujitsu/0503/0503_0003.f90 names of the interface body in MODULE PROCEDURE, whic
 fujitsu/0503/0503_0004.f90 names of the interface body in MODULE PROCEDURE, which 15.6.2.5 does not make known (fortsuite issue 30)
 fujitsu/0503/0503_0009.f90 names of the interface body in MODULE PROCEDURE, which 15.6.2.5 does not make known (fortsuite issue 30)
 fujitsu/0503/0503_0014.f90 names of the interface body in MODULE PROCEDURE, which 15.6.2.5 does not make known (fortsuite issue 30)
-fujitsu/0548/0548_0022.f03 expects a rounding error, and the result of ffc is the nearest number to the exact one
 fujitsu/0548/0548_0030.f03 expects a rounding error, and the result of ffc is the nearest number to the exact one
 fujitsu/0556/0556_0127.f90 STORAGE_SIZE and layout of one compiler
 fujitsu/0556/0556_0135.f90 STORAGE_SIZE and layout of one compiler
 fujitsu/0556/0556_0138.f90 STORAGE_SIZE and layout of one compiler
-fujitsu/0556/0556_0139.f90 STORAGE_SIZE and layout of one compiler
-fujitsu/0556/0556_0140.f90 STORAGE_SIZE and layout of one compiler
 fujitsu/0561/0561_0000.f90 reads behind the last record
 fujitsu/0583/0583_0029.f90 reads behind the end of the file
 fujitsu/0597/0597_0000.f90 expects no finalization of private copies (fortsuite issue 32)

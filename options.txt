@@ -1,0 +1,7 @@
+# SUITE/NAME OPTION REASON: programs whose expected output needs a further option
+fortfront/arrays/double_free_complex -fno-associative-math prints a sum with all digits of the order of the elements
+lfortran/do_concurrent_12 -fno-associative-math checks a sum to fewer digits than its rounding error
+lfortran/gpu_private_reduction_01 -fno-associative-math checks sums of large and small terms bit by bit against a loop
+lfortran/intrinsics_148 -fno-associative-math prints a sum with all digits of the order of the elements
+lfortran/intrinsics_179 -fno-associative-math prints sums with all digits of the order of the elements
+lfortran/tsunami -fno-associative-math checks a sum to its last digit

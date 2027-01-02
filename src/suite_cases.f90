@@ -174,7 +174,24 @@ contains
             if (file_exists(folder // '/' // name)) call read_directives(suite, folder, name, this)
         end select
         if (.not. allocated(this%name)) call fail(suite // ' has no case ' // name)
+        call add_option(suite // '/' // name, this)
     end subroutine read_case
+
+    subroutine add_option(name, this)
+        !! An option that the program needs for the output the suite expects, from a line `SUITE/NAME OPTION REASON`.
+        character(*), intent(in) :: name
+        type(case_t), intent(inout) :: this
+        type(string_list_t) :: lines
+        character(len=:), allocatable :: text, rest
+        integer :: i
+        call read_file('options.txt', text)
+        lines = split(text, LINE_END)
+        do i = 1, lines%n
+            if (.not. starts_with(lines%items(i)%s, name // ' ')) cycle
+            rest = lines%items(i)%s(len(name) + 2:)
+            call this%options%push(rest(:index(rest, ' ') - 1))
+        end do
+    end subroutine add_option
 
     function case_name(blocks, k) result(name)
         !! fo allows no blanks and no semicolons in the name of a case, and no name twice.

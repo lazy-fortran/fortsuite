@@ -1,9 +1,11 @@
-# NAME LEVEL FLAGS: levels for bench/milca.sh. fast-v3 has the flags of a release build of MILCA, with AVX2 and FMA instead of native
+# NAME LEVEL FLAGS: levels for bench/milca.sh. fast-v3 has the flags of a release build of MILCA, with AVX2 and FMA instead of native.
+# conventional: nothing that other compilers leave out, such as calls inlined from other files
 ffc O0 -O0
 ffc O1 -O1
 ffc O2 -O2
 ffc O3 -O3
 ffc O3-v3 -O3 -march=x86-64-v3
+ffc conventional-v3 -O3 -march=x86-64-v3 -fconventional
 ffc fast-v3 -O3 -march=x86-64-v3 -fno-math-errno -fno-trapping-math -fno-signed-zeros -fassociative-math -freciprocal-math -ffp-contract=fast -fno-protect-parens
 gfortran O0 -O0
 gfortran O1 -O1

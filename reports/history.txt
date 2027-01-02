@@ -88,3 +88,7 @@
 2026-12-31T17:57 new gcc 8447 8574 ffc#1207
 2026-12-31T17:57 new lfortran 8322 8450 ffc#1207
 2026-12-31T17:57 new fujitsu 78708 78897 ffc#1207
+# The release 0.3.0. Three exceptions are right now
+2027-01-02T15:50 new gcc 8447 8574 ffc#1255
+2027-01-02T15:50 new lfortran 8322 8450 ffc#1255
+2027-01-02T15:50 new fujitsu 78711 78897 ffc#1255

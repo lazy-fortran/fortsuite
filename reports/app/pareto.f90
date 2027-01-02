@@ -58,7 +58,7 @@ program pareto
     end do
     print '(a, i0, a, i0, a)', '# ', count(counts), ' of ', m, ' programs. COMPILER LEVEL COMPILE_MS SPEED (gfortran -O2 = 1) PROGRAMS'
     do c = 1, n
-        print '(a10, a9, f8.1, f7.3, i4, a)', compiler(c), level(c), compile(c), speed(c), &
+        print '(a10, 1x, a15, f8.1, f7.3, i4, a)', compiler(c), level(c), compile(c), speed(c), &
             merge(count(is_right(:m, c)), count(counts), compiler(c) == 'lfortran'), merge('  FRONT', '       ', is_front(c))
     end do
     call get_command_argument(2, file)

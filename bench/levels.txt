@@ -5,6 +5,7 @@ ffc O1 $FFC/ffc -O1
 ffc O2 $FFC/ffc -O2
 ffc O3 $FFC/ffc -O3
 ffc O3-v3 $FFC/ffc -O3 -march=x86-64-v3
+ffc conventional-v3 $FFC/ffc -O3 -march=x86-64-v3 -fconventional
 ffc fast-v3 $FFC/ffc -Ofast -march=x86-64-v3
 gfortran O0 gfortran16 -O0
 gfortran O1 gfortran16 -O1

@@ -23,3 +23,8 @@ main = "bayes.f90"
 name = "pareto"
 source-dir = "app"
 main = "pareto.f90"
+
+[[executable]]
+name = "ratios"
+source-dir = "app"
+main = "ratios.f90"

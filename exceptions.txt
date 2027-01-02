@@ -1,7 +1,6 @@
 # SUITE/NAME REASON: programs with which ffc shall not do what the suite expects. The reason is a decision, not a defect
 fortfront/procedures/arrays_with_value_are_copies gfortran rejects arrays with VALUE, which Fortran 2008 allows
 fortfront/texts/huge_intrinsic_2 prints a record of 2147483648 characters, and ffc ends with a message beyond 2147483646
-gcc/associate_32.f03 assigns an array of another shape, which Fortran forbids
 gcc/associate_42.f90 a pointer assignment to an associate name, which is no pointer (11.1.3.3 of Fortran 2018)
 gcc/class_78.f90 uses the result of a function that does not allocate it, which Fortran forbids
 gcc/class_dummy_6.f90 uses the size of an assumed-size array, which has none
@@ -32,7 +31,6 @@ gcc/pr109662.f90 the library is the same for all options -std=, and gfortran rej
 gcc/pr112407a.f90 reads a component without a value
 gcc/pr119136.f90 a function in a print statement prints itself. Fortran forbids it, ffc prints both lines
 gcc/pr71523_2.f90 -fmax-stack-var-size has no effect, so the array is new in each call
-gcc/ptr_func_assign_1.f08 a pointer reaches beyond its array, which Fortran forbids
 gcc/random_7.f90 expects a seed of 4 numbers of 8 bytes, and that of ffc always has 8 numbers with 4 used bytes
 gcc/read_eof_all.f90 reads two characters from an empty record with pad='no', which is an error in Fortran
 gcc/record_marker_3.f90 -frecord-marker=8 has no effect, the marks have 4 bytes
